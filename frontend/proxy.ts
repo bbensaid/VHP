@@ -123,6 +123,10 @@ export async function proxy(request: NextRequest) {
     // one-time ?code and broke the link. Neither shows platform content.
     pathname.startsWith("/auth/callback") ||
     pathname === "/reset-password" ||
+    // A link /auth/callback could not use is explained on /login; gating it
+    // showed the access-code screen instead of the explanation. Everything
+    // after signing in is still gated.
+    (pathname === "/login" && request.nextUrl.searchParams.get("error") === "auth_callback_failed") ||
     pathname.startsWith("/studio") ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||

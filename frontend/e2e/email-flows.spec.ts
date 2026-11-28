@@ -8,7 +8,7 @@
  *
  *   EMAIL_FLOW_STATE=<json file> EMAIL_FLOW_STEP=signup   npx playwright test e2e/email-flows.spec.ts
  *     -> read the "Confirm your signup" email, then
- *   EMAIL_FLOW_LINK=<link> EMAIL_FLOW_STEP=confirm ...
+ *   EMAIL_FLOW_LINK=<link> EMAIL_FLOW_STEP=confirm ...   (same browser as signup)
  *   EMAIL_FLOW_STEP=login ...
  *   EMAIL_FLOW_STEP=forgot ...
  *     -> read the "Reset your password" email, then
@@ -61,9 +61,13 @@ async function passGate(page: Page) {
 const submitOf = (page: Page, field: string) =>
   page.locator("form", { has: page.locator(field) }).locator("button[type=submit]");
 
-async function freshPage(browser: import("@playwright/test").Browser, baseURL: string) {
-  const ctx = await browser.newContext({ baseURL, storageState: undefined });
-  await ctx.clearCookies();
+/** The browser a step ran in is saved here, so a later step can click the
+ * emailed link in the SAME browser, as a real person does (PKCE links need it). */
+const BROWSER_FILE = () => `${STATE_FILE}.browser.json`;
+
+async function freshPage(browser: import("@playwright/test").Browser, baseURL: string, sameBrowser = false) {
+  const ctx = await browser.newContext({ baseURL, storageState: sameBrowser ? BROWSER_FILE() : undefined });
+  if (!sameBrowser) await ctx.clearCookies();
   await ctx.addInitScript(() => { try { localStorage.setItem("htr-user-role", "all"); } catch {} });
   return { ctx, page: await ctx.newPage() };
 }
@@ -90,14 +94,15 @@ test("signup form sends a confirmation email", async ({ browser, baseURL }) => {
   expect(u, "account not created").toBeTruthy();
   expect(u!.email_confirmed_at, "should not be confirmed before the link is clicked").toBeFalsy();
   expect(u!.confirmation_sent_at, "Supabase did not record sending the email").toBeTruthy();
+  await ctx.storageState({ path: BROWSER_FILE() });
   await ctx.close();
 });
 
-test("confirmation link (opened in a new browser, no access code) signs you in", async ({ browser, baseURL }) => {
+test("confirmation link, clicked in the browser that signed up, confirms and signs you in", async ({ browser, baseURL }) => {
   test.skip(STEP !== "confirm");
   const s = load();
   expect(LINK).toMatch(/^https:\/\//);
-  const { ctx, page } = await freshPage(browser, baseURL!);
+  const { ctx, page } = await freshPage(browser, baseURL!, true);
   await page.goto(LINK, { waitUntil: "load" });
   await page.waitForTimeout(4000);
   const landed = new URL(page.url());
@@ -135,14 +140,26 @@ test("forgot-password form sends a reset email", async ({ browser, baseURL }) =>
   await expect(page.locator("body")).not.toContainText(/error|rate limit/i);
   const u = await userByEmail(s.email);
   expect(u!.recovery_sent_at, "Supabase did not record sending the reset email").toBeTruthy();
+  await ctx.storageState({ path: BROWSER_FILE() });
   await ctx.close();
 });
 
-test("reset link (new browser, no access code) sets a new password that works", async ({ browser, baseURL }) => {
+test("reset link opened in a DIFFERENT browser is refused with an explanation", async ({ browser, baseURL }) => {
+  test.skip(STEP !== "reset-other-browser");
+  expect(LINK).toMatch(/^https:\/\//);
+  const { ctx, page } = await freshPage(browser, baseURL!);
+  await page.goto(LINK, { waitUntil: "load" });
+  await page.waitForTimeout(3000);
+  expect(new URL(page.url()).pathname, `landed on ${page.url()}`).toBe("/login");
+  await expect(page.getByText(/That password-reset link could not be used/)).toBeVisible();
+  await ctx.close();
+});
+
+test("reset link, clicked in the browser that asked for it, sets a new password that works", async ({ browser, baseURL }) => {
   test.skip(STEP !== "reset");
   const s = load();
   expect(LINK).toMatch(/^https:\/\//);
-  const { ctx, page } = await freshPage(browser, baseURL!);
+  const { ctx, page } = await freshPage(browser, baseURL!, true);
   await page.goto(LINK, { waitUntil: "load" });
   await page.waitForTimeout(4000);
   expect(new URL(page.url()).pathname, `reset link landed on ${page.url()}`).toBe("/reset-password");
@@ -152,6 +169,7 @@ test("reset link (new browser, no access code) sets a new password that works", 
   await submitOf(page, "input[type=password]").click();
   await page.waitForTimeout(4000);
   await expect(page.locator("body")).not.toContainText(/expired or was opened in a different browser|Auth session missing/);
+  expect(page.url(), "after saving, the reset page sends you to /account").toContain("/account?reset=success");
   await ctx.close();
 
   // The new password works on the real login form; the old one does not.

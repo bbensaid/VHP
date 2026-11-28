@@ -123,6 +123,10 @@ test("email links are not swallowed by the beta gate", async ({ playwright, base
   const req = await playwright.request.newContext({ baseURL, storageState: undefined });
   const cb = await req.get("/auth/callback?code=invalid", { maxRedirects: 0 });
   expect(cb.headers()["location"] ?? "", "/auth/callback must reach its handler, not /beta").toContain("/login?error=auth_callback_failed");
+  const lf = await req.get("/login?error=auth_callback_failed&next=%2Freset-password", { maxRedirects: 0 });
+  expect(lf.status(), "a failed link's explanation on /login must not be hidden behind /beta").toBe(200);
+  const lg = await req.get("/login", { maxRedirects: 0 });
+  expect(lg.status(), "plain /login stays gated").toBe(307);
   const rp = await req.get("/reset-password", { maxRedirects: 0 });
   expect(rp.status(), "/reset-password must not redirect to /beta").toBe(200);
   await req.dispose();
