@@ -1,5 +1,6 @@
 "use client";
 
+import { friendlyAuthError } from "@/lib/authErrors";
 import { useState } from "react";
 import Link from "next/link";
 import { createBrowserClient } from "@supabase/ssr";
@@ -24,7 +25,7 @@ export default function ForgotPasswordPage() {
       // before /reset-password loads.
       redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
     });
-    if (error) { setError(error.message); setLoading(false); return; }
+    if (error) { setError(friendlyAuthError(error.message)); setLoading(false); return; }
     setSent(true);
     setLoading(false);
   }

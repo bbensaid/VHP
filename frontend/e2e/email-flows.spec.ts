@@ -137,7 +137,7 @@ test("forgot-password form sends a reset email", async ({ browser, baseURL }) =>
   await page.locator("main input[type=email], form input[type=email]").first().fill(s.email);
   await submitOf(page, "input[type=email]").click();
   await page.waitForTimeout(3000);
-  await expect(page.locator("body")).not.toContainText(/error|rate limit/i);
+  await expect(page.locator("body")).not.toContainText(/error|rate limit|too many emails/i);
   const u = await userByEmail(s.email);
   expect(u!.recovery_sent_at, "Supabase did not record sending the reset email").toBeTruthy();
   await ctx.storageState({ path: BROWSER_FILE() });

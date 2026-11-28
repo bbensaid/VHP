@@ -1,5 +1,6 @@
 "use client";
 
+import { friendlyAuthError } from "@/lib/authErrors";
 import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -53,7 +54,7 @@ function SignupForm() {
       },
     });
 
-    if (error) { setError(error.message); setLoading(false); return; }
+    if (error) { setError(friendlyAuthError(error.message)); setLoading(false); return; }
 
     // Record referral sign-up immediately if we have the user ID
     if (refCode && data.user) {
