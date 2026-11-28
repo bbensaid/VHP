@@ -290,14 +290,29 @@ def _resolve_hospital(name: str) -> Optional[str]:
     return None
 
 
-def query_vermont_hospital_financials(hospital_name: str) -> str:
+def query_vermont_hospital_financials(hospital_name: str = "all") -> str:
     """
-    Retrieve financial performance data for a specific Vermont hospital from the
-    Act 167 Oliver Wyman report and GMCB records.
+    Retrieve financial performance data for a Vermont hospital (or all of them)
+    from the Act 167 Oliver Wyman report and GMCB records.
 
     Args:
-        hospital_name: Name or abbreviation (e.g. "UVMMC", "Gifford", "North Country").
+        hospital_name: Name or abbreviation (e.g. "UVMMC", "Gifford", "North Country"),
+            or "all" for every hospital ranked weakest-first in one call.
     """
+    if not hospital_name or hospital_name.strip().lower() in ("all", "*", "every", "all hospitals"):
+        # One call instead of one per hospital: comparing hospitals used to take
+        # 6 tool rounds and hit the agent's iteration cap (measured 2026-11-28).
+        rows = sorted(_VT_HOSPITAL_FINANCIALS.values(), key=lambda h: h["operating_margin_pct"])
+        out = ["## Vermont hospitals ranked by 2023 operating margin, weakest first (Act 167 / GMCB)",
+               "| Hospital | Margin | Annual loss | Projected 2028 loss | Category |",
+               "|---|---|---|---|---|"]
+        for h in rows:
+            m = h["operating_margin_pct"]
+            out.append(f"| {h['name']} | {'+' if m >= 0 else ''}{m}% | "
+                       f"{'$' + str(h['annual_loss_m']) + 'M' if h['annual_loss_m'] > 0 else 'gain'} | "
+                       f"${h['projected_loss_2028_m']}M | {h['category']} |")
+        out.append("\nSource: Oliver Wyman Act 167 report and GMCB records.")
+        return "\n".join(out)
     key = _resolve_hospital(hospital_name)
     if not key or key not in _VT_HOSPITAL_FINANCIALS:
         available = ", ".join(sorted(set(_HOSPITAL_ALIASES.values())))
@@ -807,7 +822,9 @@ VT_HOSPITAL_FINANCIALS_TOOL = FunctionTool.from_defaults(
         "Get financial data for a specific Vermont hospital from Act 167 / GMCB records: "
         "operating margin, annual loss, 2028 projection, restructuring category, strategic notes. "
         "Use for ANY question about a Vermont hospital's financial situation. "
-        "Input: hospital name or abbreviation (e.g. 'Gifford', 'UVMMC', 'North Country')."
+        "Input: hospital name or abbreviation (e.g. 'Gifford', 'UVMMC', 'North Country'), "
+        "or 'all' to get EVERY hospital ranked weakest-first in one call: use 'all' for any "
+        "comparison or 'which hospitals' question instead of calling once per hospital."
     ),
 )
 

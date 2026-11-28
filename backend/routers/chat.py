@@ -492,7 +492,8 @@ async def _rewrite_query(
     )
 
     try:
-        fast_llm = GroqLLM(model=MODEL_FREE, api_key=GROQ_API_KEY)
+        fast_llm = GroqLLM(model=MODEL_FREE, api_key=GROQ_API_KEY, max_retries=0, timeout=15.0,
+                           additional_kwargs={"reasoning_effort": "low"})
         response = await fast_llm.acomplete(prompt)
         rewritten = response.text.strip().strip('"\'')
         if rewritten and len(rewritten) > 5:
@@ -535,6 +536,60 @@ async def _persist_conversation_turn(
     except Exception as e:
         log.warning(f"Failed to persist conversation: {e}")
         return conversation_id or ""
+
+
+def _retrieve_nodes(is_medicaid: bool, supabase, index, query_bundle: QueryBundle,
+                    retrieval_query: str, pillar: Optional[str]) -> List[NodeWithScore]:
+    """Library search + re-ranking. Synchronous (embedding call, Supabase RPC,
+    FlashRank on CPU), so chat() runs it in a worker thread: run inline it froze
+    the server's event loop and stalled every other user's answer meanwhile."""
+    nodes: List[NodeWithScore] = []
+
+    if is_medicaid:
+        # ── Medicaid-scoped retrieval ──────────────────────────────────────
+        if supabase:
+            nodes = HybridRetriever(
+                supabase=supabase,
+                top_k=25,
+                filter_pillar=MEDICAID_PILLAR,
+            ).retrieve(query_bundle)
+            log.info(f"  Medicaid retrieval: {len(nodes)} nodes with pillar filter")
+
+        if len(nodes) < 3:
+            log.info("  Medicaid scoped retrieval thin — retrying without pillar filter")
+            if supabase:
+                nodes = HybridRetriever(supabase=supabase, top_k=25).retrieve(query_bundle)
+            if not nodes:
+                nodes = index.as_retriever(similarity_top_k=25).retrieve(query_bundle)
+
+        nodes = boost_vermont_nodes(retrieval_query, nodes)
+        nodes = rerank_nodes(retrieval_query, nodes, top_k=8)
+
+    else:
+        # ── Standard retrieval ─────────────────────────────────────────────
+        if supabase:
+            nodes = HybridRetriever(
+                supabase=supabase,
+                top_k=20,
+                filter_pillar=pillar,
+            ).retrieve(query_bundle)
+
+        if pillar and len(nodes) < 3 and supabase:
+            log.info(f"Pillar '{pillar}' returned {len(nodes)} nodes — retrying without filter")
+            nodes = HybridRetriever(supabase=supabase, top_k=20).retrieve(query_bundle)
+
+        if not nodes:
+            log.info("Falling back to vector-only retrieval")
+            nodes = index.as_retriever(similarity_top_k=20).retrieve(query_bundle)
+
+        nodes = MetadataReplacementNodePostprocessor(
+            target_metadata_key="window"
+        ).postprocess_nodes(nodes, query_bundle=query_bundle)
+
+        # Boost Vermont docs before reranking for Vermont queries
+        nodes = boost_vermont_nodes(retrieval_query, nodes)
+        nodes = rerank_nodes(retrieval_query, nodes, top_k=5)
+    return nodes
 
 
 # ── Endpoints ──────────────────────────────────────────────────────────────────
@@ -660,52 +715,10 @@ async def chat(
         retrieval_query = await _rewrite_query(request.message, request.history or [])
         query_bundle    = QueryBundle(query_str=retrieval_query)
 
-        nodes: List[NodeWithScore] = []
-
-        if is_medicaid_query:
-            # ── Medicaid-scoped retrieval ──────────────────────────────────────
-            if supabase:
-                nodes = HybridRetriever(
-                    supabase=supabase,
-                    top_k=25,
-                    filter_pillar=MEDICAID_PILLAR,
-                ).retrieve(query_bundle)
-                log.info(f"  Medicaid retrieval: {len(nodes)} nodes with pillar filter")
-
-            if len(nodes) < 3:
-                log.info("  Medicaid scoped retrieval thin — retrying without pillar filter")
-                if supabase:
-                    nodes = HybridRetriever(supabase=supabase, top_k=25).retrieve(query_bundle)
-                if not nodes:
-                    nodes = index.as_retriever(similarity_top_k=25).retrieve(query_bundle)
-
-            nodes = boost_vermont_nodes(retrieval_query, nodes)
-            nodes = rerank_nodes(retrieval_query, nodes, top_k=8)
-
-        else:
-            # ── Standard retrieval ─────────────────────────────────────────────
-            if supabase:
-                nodes = HybridRetriever(
-                    supabase=supabase,
-                    top_k=20,
-                    filter_pillar=request.pillar,
-                ).retrieve(query_bundle)
-
-            if request.pillar and len(nodes) < 3 and supabase:
-                log.info(f"Pillar '{request.pillar}' returned {len(nodes)} nodes — retrying without filter")
-                nodes = HybridRetriever(supabase=supabase, top_k=20).retrieve(query_bundle)
-
-            if not nodes:
-                log.info("Falling back to vector-only retrieval")
-                nodes = index.as_retriever(similarity_top_k=20).retrieve(query_bundle)
-
-            nodes = MetadataReplacementNodePostprocessor(
-                target_metadata_key="window"
-            ).postprocess_nodes(nodes, query_bundle=query_bundle)
-
-            # Boost Vermont docs before reranking for Vermont queries
-            nodes = boost_vermont_nodes(retrieval_query, nodes)
-            nodes = rerank_nodes(retrieval_query, nodes, top_k=5)
+        nodes = await asyncio.to_thread(
+            _retrieve_nodes, is_medicaid_query, supabase, index, query_bundle,
+            retrieval_query, request.pillar,
+        )
 
         nodes = trim_llm_metadata(nodes)
         citations = extract_citations(nodes)
@@ -739,7 +752,7 @@ async def chat(
                 system_prompt=system_prompt + ("\n\nRETRIEVED LIBRARY CONTEXT:\n" + context if context else ""),
             )
             try:
-                handler = agent.run(user_msg=request.message, memory=memory, max_iterations=6)
+                handler = agent.run(user_msg=request.message, memory=memory, max_iterations=4)
                 async for ev in handler.stream_events():
                     if isinstance(ev, ToolCallResult):
                         log.info(f"Agent tool call: {ev.tool_name}({str(ev.tool_kwargs)[:120]})")

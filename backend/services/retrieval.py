@@ -4,6 +4,7 @@ backend/services/retrieval.py
 Hybrid BM25+vector retrieval with FlashRank re-ranking.
 """
 
+import functools
 import json
 import logging
 from typing import List, Optional
@@ -41,7 +42,7 @@ class HybridRetriever(BaseRetriever):
     def _retrieve(self, query_bundle: QueryBundle) -> List[NodeWithScore]:
         query = query_bundle.query_str
         try:
-            embedding = Settings.embed_model.get_text_embedding(query)
+            embedding = embed_query(query)
             rpc_args: dict = {
                 "query_text":      query,
                 "query_embedding": embedding,
@@ -74,6 +75,17 @@ class HybridRetriever(BaseRetriever):
         except Exception as e:
             log.warning(f"Hybrid search failed: {e} — falling back to vector-only")
             return []
+
+
+@functools.lru_cache(maxsize=256)
+def _embed_cached(text: str) -> tuple:
+    return tuple(Settings.embed_model.get_text_embedding(text))
+
+
+def embed_query(text: str) -> list:
+    """The question's embedding, computed once per distinct text (the tool
+    finder and the library search both need it for the same question)."""
+    return list(_embed_cached(text))
 
 
 class StaticNodeRetriever(BaseRetriever):

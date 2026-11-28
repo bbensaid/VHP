@@ -59,8 +59,20 @@ def _is_retryable(exc: Exception) -> bool:
     return False
 
 
+# max_retries=0: on a 429 the OpenAI-compatible client used to SLEEP for Groq's
+# retry-after (10-36 s, several times per answer: measured 2026-11-28, admin
+# answers took 31-205 s). Failing fast lets FallbackLLM move to the next model.
+# reasoning_effort=low: gpt-oss "thinks" before answering and those hidden
+# tokens count against the per-minute token limit; low cuts them sharply.
+GROQ_FAST_KWARGS = {"max_retries": 0, "timeout": 60.0}
+
+
 def _groq(model: str, **kwargs) -> LLM:
-    return GroqLLM(model=model, api_key=GROQ_API_KEY, context_window=GROQ_CONTEXT_WINDOW, **kwargs)
+    extra = {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss") else {}
+    return GroqLLM(
+        model=model, api_key=GROQ_API_KEY, context_window=GROQ_CONTEXT_WINDOW,
+        additional_kwargs=extra, **{**GROQ_FAST_KWARGS, **kwargs},
+    )
 
 
 def groq_with_openai_fallback(model: str, **kwargs) -> LLM:

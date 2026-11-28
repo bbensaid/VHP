@@ -98,7 +98,8 @@ def find_relevant_tools_semantic(
         return []
 
     try:
-        q_embedding = Settings.embed_model.get_text_embedding(question)
+        from services.retrieval import embed_query
+        q_embedding = embed_query(question)
     except Exception as e:
         log.warning(f"Question embedding failed in catalog search: {e}")
         return []
