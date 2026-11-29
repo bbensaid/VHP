@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import FromTheBook from "@/components/FromTheBook";
 import ShortfallPropagation from "@/components/framework/ShortfallPropagation";
@@ -64,10 +65,12 @@ function scoreToDirection(s: number): Direction {
   return "critical";
 }
 
+// Same bands as scoreLabel(): the colour once used 40/−10/−40 while the words used 20/−20/−60,
+// so a +30 card read "Positive" in amber (2026-11-29).
 function scoreToColor(s: number) {
-  if (s >= 40)  return "text-emerald-700 bg-emerald-50 border-emerald-200";
-  if (s >= -10) return "text-amber-700 bg-amber-50 border-amber-200";
-  if (s >= -40) return "text-orange-700 bg-orange-50 border-orange-200";
+  if (s >= 20)  return "text-emerald-700 bg-emerald-50 border-emerald-200";
+  if (s >= -20) return "text-amber-700 bg-amber-50 border-amber-200";
+  if (s >= -60) return "text-orange-700 bg-orange-50 border-orange-200";
   return "text-red-700 bg-red-50 border-red-200";
 }
 
@@ -688,6 +691,7 @@ export default function ImpactSimulationPage() {
             {/* Pillar cards */}
             <div>
               <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Cross-pillar impact</h3>
+              <HowToRead id="impact.pillars" className="mb-4" />
               <div className="grid sm:grid-cols-2 gap-4">
                 {pillarImpacts.map((impact) => <PillarCard key={impact.pillar} impact={impact} />)}
               </div>

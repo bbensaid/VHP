@@ -1,4 +1,5 @@
 import CategoryPage from "@/components/CategoryPage";
+import HowToRead from "@/components/ui/HowToRead";
 
 export const metadata = {
   title: "Digital Health & Telemedicine | HTR Technology",
@@ -37,6 +38,7 @@ function DigitalHealthBody() {
         <div className="grid grid-cols-1 gap-8">
           <div>
             <h4 className="text-sm font-bold text-slate-700 mb-4">Annual Investment ($B)</h4>
+            <HowToRead id="digital.funding" className="mb-4" />
             <div className="space-y-3">
               {[
                 { year: "2021 (Peak)", amount: 29.1, color: "bg-indigo-600" },

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import { ArrowTopRightOnSquareIcon, CheckCircleIcon, XCircleIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 
@@ -543,6 +544,7 @@ function FPLIndicator({ annualIncome, householdSize }: { annualIncome: number; h
       <p className="text-[11px] text-slate-400 mt-2">
         2026 FPL for household of {householdSize}: ${fpl.toLocaleString("en-US")}/year
       </p>
+      <HowToRead id="medicaid.fpl" className="mt-3" />
     </div>
   );
 }

@@ -5,6 +5,7 @@
 // figures below are CMS's own (press release, December 29, 2025; book-audit/deep/sources/cms_rht_fy26_awards.json).
 
 import { useMemo, useState } from 'react'
+import HowToRead from "@/components/ui/HowToRead";
 import Link from 'next/link'
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 
@@ -142,6 +143,7 @@ export default function CMSRuralSimulatorClient() {
               </p>
             </div>
             <div className="lg:col-span-2 space-y-1.5">
+              <HowToRead id="cmsrural.awards" className="mb-3" />
               {ranked.map((s, i) => (
                 <button key={s.name} onClick={() => setSelected(s.name)} className="w-full flex items-center gap-3 text-left">
                   <span className="w-6 text-[11px] text-slate-400 text-right">{i + 1}</span>

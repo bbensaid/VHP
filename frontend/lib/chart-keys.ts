@@ -178,6 +178,59 @@ export const CHART_KEYS = {
       "Ring colour is the **direction** HTR assigns the impact: **green** positive, **amber** mixed, **red** negative. A high number in red means a large negative effect.",
     ],
   },
+  // ── Other tools and pages ────────────────────────────────────────────────────
+  "digital.funding": {
+    where: "/technology/digital",
+    chart: "Annual US digital health venture investment ($B)",
+    items: [
+      "Each bar is one year's US venture funding for digital health (Rock Health). Bar length is relative to the 2021 peak ($29.1B = full bar); the dollar figure is printed beside each year.",
+    ],
+  },
+  "medicaid.fpl": {
+    where: "/medicaid-eligibility-simulator (result)",
+    chart: "Your income as a percentage of the Federal Poverty Level",
+    items: [
+      "Your household income divided by the 2026 Federal Poverty Level for your household size (shown under the bar). The bar runs from 0 to 320% FPL; incomes above that fill it.",
+      "The **thin white lines** are Vermont's income limits, listed under the bar: Aged, Blind & Disabled 100%, adult Medicaid 138%, pregnancy 213%, Dr. Dynasaur (children) 317%. If your bar stops short of a line, your income is under that program's limit; other rules (age, pregnancy, disability, citizenship) still apply.",
+      "The figure turns **green** at 138% or below, **amber** up to 317%.",
+    ],
+  },
+  "impact.pillars": {
+    where: "/impact-simulation (Cross-pillar impact)",
+    chart: "Pillar impact cards for a scenario",
+    items: [
+      "Each card scores the scenario's effect on one pillar from −100 to +100. The score is this simulator's rule for the scenario: a starting value plus or minus points for your settings (hospitals included, timeline, transport and so on). The starting values and increments are HTR's assumptions, set to show direction and trade-offs, not measured or forecast.",
+      "The badge names the band: **Strong positive** 60+, **Positive** 20–59, **Neutral / mixed** −20 to 19, **Negative** −60 to −21, **Critical risk** below −60; its colour follows the same bands. The bar's length is the size of the score; it turns red when the score is negative.",
+      "**Binding constraint** marks the pillar the scenario cannot get past. Equity is judged separately below the cards, never as a sixth score.",
+    ],
+  },
+  "m4a.table": {
+    title: "How to read this table",
+    where: "/policy/medicare-for-all/modeler (Hospital by hospital)",
+    chart: "Revenue change and operating margin per Vermont hospital",
+    items: [
+      "**Revenue change** is what the hospital would gain (blue) or lose (red) per year under the settings above. In the **rate** lens, its patient revenue is re-priced to the chosen % of Medicare: commercial revenue is scaled from the price level it is paid today to the new rate; the rest is split between Medicare and Medicaid by inpatient days and scaled the same way (Medicaid from what it pays today, as a % of Medicare); uncompensated care is added if you tick it, and critical access hospitals are paid at cost if you tick that. In the **global budget** lens, revenue is set equal to operating expense (an upper bound).",
+      "The **bar** shows the same change: the grey centre line is zero, blue to the right is a gain, red to the left a loss; it is scaled to the largest change in the table.",
+      "**Margin FY27** is each hospital's submitted FY2027 operating income divided by its operating revenue (Green Mountain Care Board budget filings). **Margin after** = (revenue + change − operating expense) ÷ (revenue + change). A dagger (†) carries a note on that hospital's data; hover it.",
+    ],
+  },
+  "calaim.scores": {
+    where: "/california-calaim/simulator and /oregon-cco/simulator (Pillar Scores and timeline)",
+    chart: "Pillar score rings, cost/savings/complexity and the implementation timeline",
+    items: [
+      "Each initiative you select carries HTR-assigned scores, 0–100, for four areas (Policy, Financial, Equity, Clinical). Each **ring** is the average across the initiatives you selected; the number is that average. Ring colour: **green** 70 or more, **amber** 50–69, **red** under 50. These scores, and every cost, savings, complexity and plan figure, are illustrative model assumptions, not DHCS or OHA estimates.",
+      "**Net** = the selected initiatives' assumed annual savings minus their assumed annual cost. **Complexity** is the average of their assumed implementation complexity (0–100).",
+      "In the timeline, each bar is one selected initiative's assumed months to implement, relative to the longest one selected (full bar).",
+    ],
+  },
+  "cmsrural.awards": {
+    where: "/dashboard/simulator (CMS Rural Health Transformation awards)",
+    chart: "FY2026 award by state",
+    items: [
+      "One bar per state, ranked by its FY2026 Rural Health Transformation award; the bar's length is relative to the largest award, and the amount is printed on the right. The selected state is highlighted in red; click any state to select it.",
+      "Every state's award is an equal share (half of the $10B, divided by 50) plus a scored share; the panel beside the chart splits the selected state's award into those two parts.",
+    ],
+  },
   // ── RHT Program Review ───────────────────────────────────────────────────────
   "rht.stateCategories": {
     where: "/rht-review/<state> (all 50 states; Vermont under “Vermont against the other 49 states”)",

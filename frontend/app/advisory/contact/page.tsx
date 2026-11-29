@@ -18,9 +18,10 @@ export default async function ContactPage() {
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
-        style={{ transform: "rotate(-30deg)" }}
       >
-        <div className="text-center select-none">
+        {/* Rotate the text, not the full-screen box: a rotated box's corners ran past the
+            screen and made the page scroll sideways (site sweep, 2026-11-29). */}
+        <div className="text-center select-none" style={{ transform: "rotate(-30deg)" }}>
           <p
             className="font-black uppercase tracking-widest text-slate-300 whitespace-nowrap"
             style={{ fontSize: "clamp(1.2rem, 3.5vw, 3rem)", lineHeight: 1.2 }}

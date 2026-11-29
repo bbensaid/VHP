@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import { COMMERCIAL_PRICE_PRESETS, SOURCE_LINKS } from "@/lib/m4a/vermont-hospitals";
 import {
@@ -205,6 +206,7 @@ export default function ModelerClient() {
       {/* ── TABLE ── */}
       <section>
         <h2 className="text-lg font-black text-slate-900 mb-3">Hospital by hospital</h2>
+        <HowToRead id="m4a.table" className="mb-3" />
         <HospitalTable rows={rows} showCommercial={lens === "rate"} />
         {lens === "rate" && (
           <div className="mt-4 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed">

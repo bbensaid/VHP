@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import HowToRead from "@/components/ui/HowToRead";
 import Link from 'next/link'
 import { CheckCircleIcon, ExclamationTriangleIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 import { StickyOutputPanel } from '@/components/StickyOutputPanel'
@@ -179,6 +180,7 @@ export default function OregonCCOSimulatorClient() {
             <div className="space-y-4">
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-4">Pillar Scores</h3>
+                <HowToRead id="calaim.scores" className="mb-4" />
                 <div className="grid grid-cols-2 gap-4">
                   {PILLARS.map(p => (
                     <div key={p.key} className="flex flex-col items-center gap-1">
