@@ -51,6 +51,7 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
     if (!el) return;
     let t: ReturnType<typeof setTimeout> | undefined;
     const record = () => {
+      if (!currentKey.current) return; // between pages: the URL and the content disagree
       positions.current[currentKey.current] = el.scrollTop;
       save(positions.current);
     };
@@ -82,14 +83,40 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
     const el = scrollRef.current;
     if (!el) return;
     cancelRestore.current();
+    const popped = isPop.current;
+    isPop.current = false;
+    const wasFirst = first.current;
+    first.current = false;
+
+    // Next.js can commit the new page a moment BEFORE it updates the address bar.
+    // Reading location then gives the old URL — no #anchor, wrong key — which sent
+    // a /book#chapter-2 link to the top of /book. So pause recording, wait until
+    // the URL matches the rendered page (max 1s), then decide.
+    currentKey.current = "";
+    let cancelled = false;
+    let waitRaf = 0;
+    let stopRun: () => void = () => {};
+    const waitStart = performance.now();
+    const urlMatches = () => {
+      try { return location.pathname === pathname || decodeURI(location.pathname) === pathname; }
+      catch { return location.pathname === pathname; }
+    };
+    const waitForUrl = () => {
+      if (cancelled) return;
+      if (!urlMatches() && performance.now() - waitStart < 1000) { waitRaf = requestAnimationFrame(waitForUrl); return; }
+      stopRun = run(el);
+    };
+    const cancel = () => { cancelled = true; cancelAnimationFrame(waitRaf); stopRun(); };
+    cancelRestore.current = cancel;
+    waitForUrl();
+    return cancel;
+
+    function run(el: HTMLElement): () => void {
     const key = urlKey();
     currentKey.current = key;
 
     const navType = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
-    const restoring = isPop.current || (first.current && (navType === "reload" || navType === "back_forward"));
-    isPop.current = false;
-    const wasFirst = first.current;
-    first.current = false;
+    const restoring = popped || (wasFirst && (navType === "reload" || navType === "back_forward"));
 
     const hash = decodeURIComponent(location.hash.slice(1));
     const saved = positions.current[key];
@@ -105,7 +132,7 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
         return el.scrollTop + a.getBoundingClientRect().top - el.getBoundingClientRect().top - mt;
       };
     } else if (wasFirst) {
-      return; // a fresh visit: the browser already opened it at the top
+      return () => {}; // a fresh visit: the browser already opened it at the top
     } else {
       target = () => 0;
     }
@@ -140,8 +167,8 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
       raf = requestAnimationFrame(tick);
     };
     tick();
-    cancelRestore.current = stop;
     return stop;
+    }
   }, [pathname, scrollRef]);
 
   return null;
