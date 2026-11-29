@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import HowToRead from "@/components/ui/HowToRead";
 import {
-  HOSPITALS, RECOMMENDATIONS, PILLARS,
+  HOSPITALS, RECOMMENDATIONS, PILLARS, EQUITY,
   CATEGORY_LABELS, CATEGORY_COLORS,
   type PillarKey,
 } from "../data";
@@ -27,20 +27,22 @@ export function ScenarioBuilder({ selected, onToggle, onSelectAll, onClearAll, o
 
   const totals = useMemo(() => {
     const active = RECOMMENDATIONS.filter((r) => selected.has(r.id));
-    const pillars: Record<PillarKey, number> = { policy: 0, technology: 0, financial: 0, equity: 0, clinical: 0 };
+    const pillars: Record<PillarKey, number> = { policy: 0, technology: 0, economics: 0, clinical: 0, operations: 0 };
+    let equity = 0;
     let totalInvestment = 0;
     let totalSavings = 0;
     active.forEach((r) => {
       PILLARS.forEach(({ key }) => {
         pillars[key] += r.pillars[key].score;
       });
+      equity += r.pillars.equity.score;
       PILLARS.forEach(({ key }) => {
         totalInvestment += r.pillars[key].investmentM ?? 0;
         totalSavings += r.pillars[key].annualSavingsM ?? 0;
       });
     });
     const n = active.length || 1;
-    return { pillars: Object.fromEntries(Object.entries(pillars).map(([k, v]) => [k, Math.round(v / n)])) as Record<PillarKey, number>, totalInvestment: Math.round(totalInvestment), totalSavings: Math.round(totalSavings), count: active.length };
+    return { pillars: Object.fromEntries(Object.entries(pillars).map(([k, v]) => [k, Math.round(v / n)])) as Record<PillarKey, number>, equity: Math.round(equity / n), totalInvestment: Math.round(totalInvestment), totalSavings: Math.round(totalSavings), count: active.length };
   }, [selected]);
 
   return (
@@ -93,6 +95,16 @@ export function ScenarioBuilder({ selected, onToggle, onSelectAll, onClearAll, o
               color={color}
             />
           ))}
+        </div>
+        {/* The Equity Imperative: its own row, never averaged into the pillars. */}
+        <div className="mt-3 flex items-center justify-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
+          <PillarGauge
+            score={totals.equity}
+            direction={totals.equity >= 70 ? "positive" : totals.equity >= 45 ? "mixed" : "negative"}
+            label="Equity"
+            color={EQUITY.color}
+          />
+          <p className="text-[11px] text-violet-800 max-w-xs">The Equity Imperative — is it just? A test of the selected recommendations, not a sixth pillar; never averaged into the five.</p>
         </div>
       </StickyOutputPanel>
 
@@ -155,8 +167,8 @@ export function ScenarioBuilder({ selected, onToggle, onSelectAll, onClearAll, o
 
                     {/* Expanded Pillar Details */}
                     {isExpanded && (
-                      <div className="border-t border-slate-200 p-4 grid grid-cols-1 md:grid-cols-5 gap-3">
-                        {PILLARS.map(({ key, label, bgColor, color }) => {
+                      <div className="border-t border-slate-200 p-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                        {[...PILLARS, EQUITY].map(({ key, label, bgColor, color }) => {
                           const p = rec.pillars[key];
                           return (
                             <div key={key} className={`rounded-lg p-3 ${bgColor}`}>

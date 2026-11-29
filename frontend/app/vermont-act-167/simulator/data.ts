@@ -5,7 +5,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type HospitalUrgency = "urgent" | "major" | "significant" | "modest";
-export type PillarKey = "policy" | "technology" | "financial" | "equity" | "clinical";
+// The book's five pillars, in its execution order. Equity is NOT a pillar: it is the Equity
+// Imperative, a test every recommendation must pass, kept as its own field and never averaged in
+// (aligned with the book 2026-11-29; this simulator used to score Financial and Equity as pillars
+// and had no Operations).
+export type PillarKey = "policy" | "technology" | "economics" | "clinical" | "operations";
 
 export interface Hospital {
   id: string;
@@ -229,7 +233,8 @@ export interface Recommendation {
   sourceHospitals: string[]; // hospital IDs
   priority: "critical" | "high" | "medium";
   implementationYears: [number, number]; // start, end year from 2025
-  pillars: Record<PillarKey, PillarImpact>;
+  /** The five book pillars, plus `equity`: the Equity Imperative test (shown separately, never averaged). */
+  pillars: Record<PillarKey, PillarImpact> & { equity: PillarImpact };
   syntheticNote?: string;
 }
 
@@ -267,7 +272,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2 (2025–2027)", riskLevel: "low",
       },
-      financial: {
+      economics: {
         score: 55, direction: "positive",
         headline: "Coordination savings expected once fully operational (impact not quantified: no published estimate)",
         actions: [
@@ -297,6 +302,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 2–3", riskLevel: "low",
       },
+      operations: {
+        score: 85, direction: "positive",
+        headline: "The PMO is the management infrastructure the transformation runs on",
+        actions: [
+          "Fund and staff the AHS/GMCB Project Management Office",
+          "Provide analytic and facilitation support to hospitals and regions",
+          "Track every recommendation's milestones in one place",
+        ],
+        timeline: "Year 1 (2025–2026)", riskLevel: "medium",
+      },
     },
   },
 
@@ -323,7 +338,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         actions: [],
         timeline: "Year 1–2", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 68, direction: "positive",
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
@@ -340,6 +355,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
         timeline: "Year 2–3", riskLevel: "high",
+      },
+      operations: {
+        score: 80, direction: "mixed",
+        headline: "Closing inpatient units and running Springfield as a Brattleboro subunit is a major operational transition",
+        actions: [
+          "Transition inpatient staff to ambulatory, surgery-center and diagnostic roles",
+          "Stand up shared management with Brattleboro Memorial Hospital",
+          "Set transfer arrangements for patients who still need inpatient care",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "high",
       },
     },
   },
@@ -365,7 +390,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         actions: [],
         timeline: "Year 1–2", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 62, direction: "positive",
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
@@ -382,6 +407,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
         timeline: "Year 1–2", riskLevel: "high",
+      },
+      operations: {
+        score: 80, direction: "mixed",
+        headline: "Closing inpatient units and moving obstetrics to Rutland and/or CVMC requires new staffing and transfer arrangements",
+        actions: [
+          "Transition inpatient staff to ambulatory, diagnostic and infusion services",
+          "Arrange obstetric coverage and transfers with Rutland and/or CVMC",
+          "Stand up subunit management with the receiving hospital",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "high",
       },
     },
   },
@@ -407,7 +442,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         actions: [],
         timeline: "Year 1–2", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 55, direction: "positive",
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
@@ -424,6 +459,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
         timeline: "Year 2–3", riskLevel: "high",
+      },
+      operations: {
+        score: 80, direction: "mixed",
+        headline: "Closing inpatient units and running North Country as an NVRH subunit is a major operational transition",
+        actions: [
+          "Transition inpatient staff to ambulatory, surgery-center, diagnostic and infusion roles",
+          "Arrange routine obstetrics at St. Johnsbury",
+          "Stand up shared management with NVRH",
+        ],
+        timeline: "Years 2–3 (2026–2028)", riskLevel: "high",
       },
     },
   },
@@ -449,7 +494,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         actions: [],
         timeline: "Year 1", riskLevel: "low",
       },
-      financial: {
+      economics: {
         score: 58, direction: "positive",
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
@@ -466,6 +511,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
         headline: "See Oliver Wyman's final recommendation above",
         actions: [],
         timeline: "Year 1–3", riskLevel: "medium",
+      },
+      operations: {
+        score: 80, direction: "mixed",
+        headline: "Converting Grace Cottage to urgent care and eldercare beds changes almost every role",
+        actions: [
+          "Retrain or redeploy inpatient staff for urgent care and eldercare (geriatric psychiatry, memory care)",
+          "Set inpatient transfer arrangements with Brattleboro Memorial Hospital",
+          "Plan the subunit option's shared management",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "high",
       },
     },
   },
@@ -505,7 +560,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 2–4", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 72, direction: "positive",
         headline: "Surgical consolidation expected to lower cost per case (impact not quantified: no published estimate)",
         actions: [
@@ -535,6 +590,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Academic evidence: 20% lower mortality at high-volume vs. low-volume centers (Birkmeyer et al.)",
         ],
         timeline: "Year 2–4", riskLevel: "low",
+      },
+      operations: {
+        score: 75, direction: "mixed",
+        headline: "Redirecting surgical volume concentrates staff, rooms and transfers at six sites",
+        actions: [
+          "Match surgical staffing and operating-room capacity at the COE sites to redirected volume",
+          "Arrange patient transfers and follow-up care closer to home",
+          "Plan the transition for surgical teams at low-volume sites",
+        ],
+        timeline: "Years 2–4 (2026–2029)", riskLevel: "medium",
       },
     },
   },
@@ -572,7 +637,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 58, direction: "mixed",
         headline: "Psychiatric beds have higher margin than acute; mental health ED reduces boarding costs",
         actions: [
@@ -603,6 +668,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Workforce: recruit 12 additional psychiatrists statewide over 3 years",
         ],
         timeline: "Year 2–4", riskLevel: "medium",
+      },
+      operations: {
+        score: 75, direction: "positive",
+        headline: "Psychiatric capacity depends on staffing repurposed units and new mental health ED locations",
+        actions: [
+          "Recruit and train staff for repurposed psychiatric beds",
+          "Open and staff mental health ED locations",
+          "Coordinate capacity with the Brattleboro Retreat",
+        ],
+        timeline: "Years 1–3 (2025–2028)", riskLevel: "high",
       },
     },
   },
@@ -640,7 +715,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2", riskLevel: "low",
       },
-      financial: {
+      economics: {
         score: 88, direction: "positive",
         headline: "System-wide savings expected from shared services (impact not quantified: no published estimate)",
         actions: [
@@ -669,6 +744,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Track: nurse vacancy rates, radiology turnaround times, infection rates",
         ],
         timeline: "Year 1–2", riskLevel: "low",
+      },
+      operations: {
+        score: 85, direction: "positive",
+        headline: "Shared services and group purchasing are operational consolidation",
+        actions: [
+          "Set up the consortium's governance and group purchasing",
+          "Centralize laundry, kitchen, central sterile and radiology interpretation",
+          "Share executive, HR and IT staff across hospitals",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "medium",
       },
     },
   },
@@ -709,7 +794,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2 (FY2026 target)", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 75, direction: "positive",
         headline: "Eliminates duplicate testing, improves care coordination, reduces unnecessary admissions",
         actions: [
@@ -739,6 +824,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Track: duplicate test rate, medication error rate, care gap closure rate",
         ],
         timeline: "Year 2–3", riskLevel: "medium",
+      },
+      operations: {
+        score: 45, direction: "positive",
+        headline: "New exchange capabilities only pay off if clinical and IT staff are trained to use them",
+        actions: [
+          "Train staff on single sign-on, analytics and real-time exchange",
+          "Adjust workflows to use pharmacy and clinical data at the point of care",
+          "Staff the interface and data-quality work",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "medium",
       },
     },
   },
@@ -773,7 +868,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–3", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 70, direction: "positive",
         headline: "Hospital-at-home cut direct costs 38% in a randomized trial (Levine et al., Annals of Internal Medicine, 2020)",
         actions: [
@@ -803,6 +898,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Safety protocols for Hospital-at-Home: 2 daily clinician visits (Medicare requirement)",
         ],
         timeline: "Year 2–3", riskLevel: "low",
+      },
+      operations: {
+        score: 60, direction: "positive",
+        headline: "Telehealth sites, tele-pharmacy and Hospital at Home need staff and logistics",
+        actions: [
+          "Staff telehealth kiosks, tele-pharmacy and specialist tele-rounding",
+          "Build Hospital at Home and ED at Home logistics",
+          "Train clinicians and community sites on the new services",
+        ],
+        timeline: "Years 1–3 (2025–2028)", riskLevel: "medium",
       },
     },
   },
@@ -841,7 +946,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2", riskLevel: "low",
       },
-      financial: {
+      economics: {
         score: 62, direction: "positive",
         headline: "EMS investment is prerequisite for safe hospital restructuring; also reduces costly ED admissions",
         actions: [
@@ -872,6 +977,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Track: EMS response time by town, ALS capability rate, inter-facility transfer time",
         ],
         timeline: "Year 1–3", riskLevel: "low",
+      },
+      operations: {
+        score: 85, direction: "positive",
+        headline: "EMS regionalization and paramedicine are workforce and transport capacity",
+        actions: [
+          "Regionalize EMS agencies and dispatch",
+          "Train and credential an advanced paramedicine workforce",
+          "Run a regional transport network for inter-facility transfers",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "medium",
       },
     },
   },
@@ -912,7 +1027,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 2–3", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 80, direction: "positive",
         headline: "Lower UVMMC commercial prices would reduce costs for Vermont employers and patients (impact not quantified: no published estimate)",
         actions: [
@@ -943,6 +1058,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Track: clinical outcomes by payer type, access to care by payment model",
         ],
         timeline: "Year 3–5", riskLevel: "high",
+      },
+      operations: {
+        score: 50, direction: "mixed",
+        headline: "Reference-based pricing changes contracting and revenue-cycle operations",
+        actions: [
+          "Retool contracting and billing for reference-based rates",
+          "Build reporting for the quality and equity metrics linked to payment",
+          "Plan staffing and service changes as revenue adjusts over the 3–5 years",
+        ],
+        timeline: "Years 2–5 (2026–2030)", riskLevel: "medium",
       },
     },
   },
@@ -984,7 +1109,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–3", riskLevel: "medium",
       },
-      financial: {
+      economics: {
         score: 85, direction: "positive",
         headline: "Administrative cost reduction target (impact not quantified: no published estimate)",
         actions: [
@@ -1018,6 +1143,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Accept all patient referrals from VT hospitals — improve transfer acceptance rate",
         ],
         timeline: "Year 1–3", riskLevel: "medium",
+      },
+      operations: {
+        score: 85, direction: "positive",
+        headline: "Productivity and administrative cost are operational levers",
+        actions: [
+          "Review the 203 of 654 physician FTEs (31%) on non-clinical work",
+          "Raise clinical productivity where FTEs are below the 50th percentile",
+          "Reduce administrative cost through role and process redesign",
+        ],
+        timeline: "Years 1–2 (2025–2027)", riskLevel: "medium",
       },
     },
   },
@@ -1058,7 +1193,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
         ],
         timeline: "Year 1–2", riskLevel: "low",
       },
-      financial: {
+      economics: {
         score: 55, direction: "mixed",
         headline: "Transportation investment is primarily a public health cost (impact not quantified: no published estimate)",
         actions: [
@@ -1087,6 +1222,16 @@ export const RECOMMENDATIONS: Recommendation[] = [
           "Integrate transportation screening into all discharge planning workflows",
         ],
         timeline: "Year 1–2", riskLevel: "low",
+      },
+      operations: {
+        score: 75, direction: "positive",
+        headline: "A statewide medical transportation network is new operating capacity",
+        actions: [
+          "Coordinate ambulatory transport, EMS inter-facility transport and rides for patients without vehicles",
+          "Set up scheduling and dispatch across regions",
+          "Fund and staff the network",
+        ],
+        timeline: "Years 1–3 (2025–2028)", riskLevel: "medium",
       },
     },
   },
@@ -1154,12 +1299,15 @@ export const STATE_BENCHMARKS: StateBenchmark[] = [
 // ── Pillar definitions ─────────────────────────────────────────────────────
 
 export const PILLARS: { key: PillarKey; label: string; color: string; bgColor: string; description: string }[] = [
-  { key: "policy", label: "Policy & Governance", color: "text-blue-700", bgColor: "bg-blue-100", description: "Legislative actions, regulatory approvals, governance changes required" },
-  { key: "technology", label: "Technology & Infrastructure", color: "text-indigo-700", bgColor: "bg-indigo-100", description: "IT systems, capital projects, digital infrastructure needed" },
-  { key: "financial", label: "Financial Impact", color: "text-emerald-700", bgColor: "bg-emerald-100", description: "Cost savings, investment required, ROI timeline" },
-  { key: "equity", label: "Equity & Access", color: "text-violet-700", bgColor: "bg-violet-100", description: "Impact on vulnerable populations, travel time, demographic disparities" },
-  { key: "clinical", label: "Clinical Quality", color: "text-red-700", bgColor: "bg-red-100", description: "Patient outcomes, volume thresholds, safety, quality improvement" },
+  { key: "policy", label: "Policy", color: "text-blue-700", bgColor: "bg-blue-100", description: "Legislative actions, regulatory approvals, governance changes required" },
+  { key: "technology", label: "Technology", color: "text-indigo-700", bgColor: "bg-indigo-100", description: "Data, IT systems and digital infrastructure needed" },
+  { key: "economics", label: "Economics", color: "text-emerald-700", bgColor: "bg-emerald-100", description: "Payment, cost savings, investment required" },
+  { key: "clinical", label: "Clinical", color: "text-red-700", bgColor: "bg-red-100", description: "Patient outcomes, volume thresholds, safety, quality improvement" },
+  { key: "operations", label: "Operations", color: "text-amber-700", bgColor: "bg-amber-100", description: "Staffing, capacity, management infrastructure and transitions" },
 ];
+
+/** The Equity Imperative ("Is it just?"): a test applied to every recommendation, not a sixth pillar. */
+export const EQUITY = { key: "equity" as const, label: "Equity Imperative", color: "text-violet-700", bgColor: "bg-violet-100", description: "Impact on vulnerable populations, travel time, demographic disparities" };
 
 export const CATEGORY_LABELS: Record<RecommendationCategory, string> = {
   governance: "Governance",

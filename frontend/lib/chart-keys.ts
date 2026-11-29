@@ -113,8 +113,8 @@ export const CHART_KEYS = {
     where: "/vermont-act-167/simulator → Scenario builder",
     chart: "Scenario impact gauges",
     items: [
-      "Tick the Oliver Wyman / Act 167 recommendations to include. Each recommendation carries an **HTR-assigned impact score, 0–100,** in five areas (Policy & Governance, Technology & Infrastructure, Financial Impact, Equity & Access, Clinical Quality): a judgement of how strongly it moves that area, not a measurement.",
-      "Each **ring** shows the average of those scores across the recommendations you selected; the number in the middle is the average and the ring fills to it. Ring colour: **green** 70 or more, **amber** 45–69, **red** under 45.",
+      "Tick the Oliver Wyman / Act 167 recommendations to include. Each recommendation carries an **HTR-assigned impact score, 0–100,** for each of the book's five pillars (Policy, Technology, Economics, Clinical, Operations) and for the Equity Imperative: a judgement of how strongly it moves that pillar, not a measurement. (Operations scores were added on 2026-11-29 from each recommendation's own description, when the simulator was aligned with the book.)",
+      "Each of the five **rings** shows the average of that pillar's scores across the recommendations you selected; the number in the middle is the average and the ring fills to it. Ring colour: **green** 70 or more, **amber** 45–69, **red** under 45. The **Equity** ring sits in its own row: it tests the same selection and is never averaged into the five.",
       "No dollar impact is shown: no published source estimates costs or savings per recommendation.",
     ],
   },
@@ -123,7 +123,7 @@ export const CHART_KEYS = {
     chart: "Simulation outputs (five-dimension analysis) for one hospital",
     items: [
       "Pick a hospital, a restructuring option and three sliders (transport investment, telehealth scope, timeline speed). The hospital's admissions, beds, losses, 65+ share and distance to the next hospital are sourced; **every coefficient that turns sliders into outputs is the model's assumption**, there to show direction and trade-offs, not to forecast.",
-      "**Regulatory complexity** = 5 + timeline speed × 0.05, out of 10. **Timeline** = 18 months, shortened by up to 40% at full speed. **Telehealth coverage** is the slider itself.",
+      "Cards follow the book's pillars, with the Equity Imperative in its own row below. **Policy — regulatory complexity** = 5 + timeline speed × 0.05, out of 10. **Technology — telehealth coverage** is the slider itself. **Operations — timeline** = 18 months, shortened by up to 40% at full speed; it also shows beds converted and the discharges the receiving hospitals must absorb.",
       "**Loss reduction** starts from an assumed figure per option (REH 58%, critical-access 50%, critical-access + mental health 56%, close inpatient 75%), plus up to 8% for speed (less above 70% speed), capped at 95%. The new loss is the hospital's annual loss × (1 − that share); the 2028 line applies it to the projected 2028 loss.",
       "**Equity risk score** = 2 points per percentage point of residents 65+ above 18%, plus 40 × (km to the next hospital ÷ 60), reduced by transport (up to 65%) and telehealth (up to 20%), raised or lowered 7.5% by timeline speed. Colour: green 30 or less, amber 31–50, red above 50.",
       "**Transfer safety score** = 100 − transfer risk, where transfer risk = (km to next hospital ÷ 45) × 100, cut by up to 70% with transport investment and moved ±6% by speed. **Psych beds**: the mental-health option converts 72% of beds; REH 15%.",
@@ -174,7 +174,7 @@ export const CHART_KEYS = {
     where: "/vermont-act-167/simulator → Hospital deep-dive (recommendations for this hospital)",
     chart: "Small rings beside each recommendation",
     items: [
-      "One ring per area, in the order Policy & Governance, Technology & Infrastructure, Financial Impact, Equity & Access, Clinical Quality. The number is HTR's 0–100 impact score for that area.",
+      "One ring per pillar in the book's order (Policy, Technology, Economics, Clinical, Operations), then, set apart, the Equity Imperative. The number is HTR's 0–100 impact score.",
       "Ring colour is the **direction** HTR assigns the impact: **green** positive, **amber** mixed, **red** negative. A high number in red means a large negative effect.",
     ],
   },

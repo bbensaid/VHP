@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import HowToRead from "@/components/ui/HowToRead";
 import {
-  HOSPITALS, RECOMMENDATIONS, PILLARS,
+  HOSPITALS, RECOMMENDATIONS, PILLARS, EQUITY,
   CATEGORY_LABELS, CATEGORY_COLORS,
   type Hospital, kmToNearestHospital } from "../data";
 import { Badge, InfoCard, PillarGauge, HBar, UrgencyBadge } from "../atoms";
@@ -177,44 +177,45 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
         defaultCollapsed={false}
         compactSummary={
           <span className="flex items-center gap-3 flex-wrap text-[11px]">
-            <span className="font-black uppercase tracking-widest text-slate-700">5-Dimension Analysis</span>
+            <span className="font-black uppercase tracking-widest text-slate-700">Five pillars + Equity</span>
             <span className="text-violet-700">Policy {Math.round(5 + timelineAggressiveness * 0.05)}/10</span>
             <span className="text-blue-700">Tech {telehealthScope}%</span>
-            <span className="text-emerald-700">Financial {Math.round(outcomes.financialImprovement * 100)}%</span>
+            <span className="text-emerald-700">Economics {Math.round(outcomes.financialImprovement * 100)}%</span>
             <span className={outcomes.mitigatedEquityRisk > 50 ? "text-red-600" : outcomes.mitigatedEquityRisk > 30 ? "text-amber-600" : "text-emerald-600"}>Equity {Math.round(outcomes.mitigatedEquityRisk)}</span>
             <span className="text-rose-700">Clinical {Math.max(0, Math.round(100 - outcomes.transferRisk))}</span>
+            <span className="text-amber-700">Operations {outcomes.implementationMonths} mo</span>
           </span>
         }
       >
-        <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Simulation Outputs — 5-Dimension Analysis</div>
+        <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Simulation Outputs — Five Pillars + the Equity Imperative</div>
         <HowToRead id="act167.hospital" className="mb-3" />
+        {/* The book's five pillars in execution order; Equity is a separate test below (aligned 2026-11-29). */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           {/* Policy */}
           <InfoCard variant="default">
-            <div className="text-[10px] font-black uppercase tracking-widest text-violet-700 mb-2">Policy</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-blue-700 mb-2">Policy</div>
             <div className="space-y-2">
               {/* Faster timelines increase regulatory complexity (more approvals needed in less time) */}
-              <HBar value={Math.round(5 + timelineAggressiveness * 0.05)} max={10} color="bg-violet-500" label="Regulatory Complexity" sublabel={`${Math.round(5 + timelineAggressiveness * 0.05)}/10`} />
+              <HBar value={Math.round(5 + timelineAggressiveness * 0.05)} max={10} color="bg-blue-500" label="Regulatory Complexity" sublabel={`${Math.round(5 + timelineAggressiveness * 0.05)}/10`} />
               <div className="text-[10px] text-slate-500 leading-relaxed">
                 <strong>Key actions:</strong> CMS REH designation, GMCB budget renegotiation, CON amendment, transfer agreement with the regional center ({kmToNearestHospital(hospital)} km away)
               </div>
-              <div className="text-[10px] text-amber-700 font-bold">Timeline: {outcomes.implementationMonths} months</div>
             </div>
           </InfoCard>
 
           {/* Technology */}
           <InfoCard variant="default">
-            <div className="text-[10px] font-black uppercase tracking-widest text-blue-700 mb-2">Technology</div>
-            <HBar value={telehealthScope} max={100} color="bg-blue-500" label="Telehealth Coverage" sublabel={`${telehealthScope}%`} />
+            <div className="text-[10px] font-black uppercase tracking-widest text-indigo-700 mb-2">Technology</div>
+            <HBar value={telehealthScope} max={100} color="bg-indigo-500" label="Telehealth Coverage" sublabel={`${telehealthScope}%`} />
             <div className="text-[10px] text-slate-500 leading-relaxed">
               <strong>Priority:</strong> Broadband, telehealth ED backup, remote monitoring, EHR integration with regional center
             </div>
-            <div className="text-[10px] text-blue-700 font-bold mt-1">Est. IT cost: $1.4–2.8M</div>
+            <div className="text-[10px] text-indigo-700 font-bold mt-1">Est. IT cost: $1.4–2.8M</div>
           </InfoCard>
 
-          {/* Financial */}
+          {/* Economics */}
           <InfoCard variant={outcomes.newLoss < hospital.annualLossM * 0.5 ? "success" : "warn"}>
-            <div className="text-[10px] font-black uppercase tracking-widest text-emerald-700 mb-2">Financial</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-emerald-700 mb-2">Economics</div>
             <div className="text-2xl font-black text-emerald-700 mb-0.5">
               {Math.round(outcomes.financialImprovement * 100)}%
             </div>
@@ -226,35 +227,40 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
             <div className="text-[10px] text-slate-400 mt-0.5">2028 projection: ${(hospital.projectedLoss2028M * (1 - outcomes.financialImprovement)).toFixed(1)}M vs. ${hospital.projectedLoss2028M}M baseline</div>
           </InfoCard>
 
-          {/* Equity */}
-          <InfoCard variant={outcomes.transferRisk > 60 ? "warn" : "default"}>
-            <div className="text-[10px] font-black uppercase tracking-widest text-violet-700 mb-2">Equity & Access</div>
-            <div className={`text-2xl font-black mb-0.5 ${outcomes.mitigatedEquityRisk > 50 ? "text-red-600" : outcomes.mitigatedEquityRisk > 30 ? "text-amber-600" : "text-emerald-600"}`}>
-              {Math.round(outcomes.mitigatedEquityRisk)}
-            </div>
-            <div className="text-[10px] text-slate-500 mb-2">equity risk score</div>
-            <div className="text-[10px] text-slate-600">
-              {outcomes.transfersPerYear} discharges/yr (FY2023) · {outcomes.avgTransferKm} km to next hospital
-            </div>
-            <div className="text-[10px] text-slate-600 mt-1">
-              {hospital.popOver65Pct}% age 65+ · CMS stars: {hospital.cmsStarRating ?? "not rated"}
-            </div>
-            {outcomes.transferRisk > 60 && (
-              <div className="text-[10px] text-red-600 font-bold mt-1">⚠ High transfer risk — transport investment required</div>
-            )}
-          </InfoCard>
-
           {/* Clinical */}
           <InfoCard variant="default">
             <div className="text-[10px] font-black uppercase tracking-widest text-rose-700 mb-2">Clinical</div>
-            {outcomes.psychiatricBeds > 0 && (
-              <div className="text-sm font-black text-emerald-700 mb-1">+{outcomes.psychiatricBeds} psych beds</div>
-            )}
             <HBar value={Math.max(0, 100 - outcomes.transferRisk)} max={100} color="bg-rose-400" label="Transfer Safety Score" />
             <div className="text-[10px] text-slate-500 leading-relaxed">
               Stop low-volume procedures. Maintain 24/7 emergency coverage. Clinical protocol for all ED-to-transfer cases.
             </div>
           </InfoCard>
+
+          {/* Operations */}
+          <InfoCard variant="default">
+            <div className="text-[10px] font-black uppercase tracking-widest text-amber-700 mb-2">Operations</div>
+            <div className="text-2xl font-black text-amber-700 mb-0.5">{outcomes.implementationMonths} mo</div>
+            <div className="text-[10px] text-slate-500 mb-2">implementation timeline</div>
+            {outcomes.psychiatricBeds > 0 && (
+              <div className="text-sm font-black text-emerald-700 mb-1">+{outcomes.psychiatricBeds} psych beds converted</div>
+            )}
+            <div className="text-[10px] text-slate-600">
+              {outcomes.transfersPerYear} discharges/yr (FY2023) to absorb · {outcomes.avgTransferKm} km to next hospital
+            </div>
+          </InfoCard>
+        </div>
+
+        {/* The Equity Imperative: a test of the option, not a sixth pillar. */}
+        <div className={`mt-3 rounded-xl border px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-1 ${outcomes.transferRisk > 60 ? "bg-amber-50 border-amber-200" : "bg-violet-50 border-violet-200"}`}>
+          <div className="text-[10px] font-black uppercase tracking-widest text-violet-700">Equity Imperative — is it just?</div>
+          <div className="flex items-baseline gap-2">
+            <span className={`text-2xl font-black ${outcomes.mitigatedEquityRisk > 50 ? "text-red-600" : outcomes.mitigatedEquityRisk > 30 ? "text-amber-600" : "text-emerald-600"}`}>{Math.round(outcomes.mitigatedEquityRisk)}</span>
+            <span className="text-[10px] text-slate-500">equity risk score</span>
+          </div>
+          <div className="text-[10px] text-slate-600">{hospital.popOver65Pct}% age 65+ · CMS stars: {hospital.cmsStarRating ?? "not rated"}</div>
+          {outcomes.transferRisk > 60 && (
+            <div className="text-[10px] text-red-600 font-bold">⚠ High transfer risk — transport investment required</div>
+          )}
         </div>
       </StickyOutputPanel>
 
@@ -279,6 +285,9 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
                     {PILLARS.map(({ key, color }) => (
                       <PillarGauge key={key} score={rec.pillars[key].score} direction={rec.pillars[key].direction} label="" color={color} />
                     ))}
+                    <div className="pl-2 ml-1 border-l border-violet-200">
+                      <PillarGauge score={rec.pillars.equity.score} direction={rec.pillars.equity.direction} label="" color={EQUITY.color} />
+                    </div>
                   </div>
                 </div>
               </div>
