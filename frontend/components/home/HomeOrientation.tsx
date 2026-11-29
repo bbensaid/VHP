@@ -23,46 +23,46 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
   const roleLabel = role ? ROLES.find((r) => r.id === role)?.label : null;
 
   return (
-    <section aria-label="Start here" className="rounded-2xl border border-slate-200 bg-white shadow-sm mb-4 overflow-hidden">
+    <section aria-label="Start here" className="@container rounded-2xl border border-slate-200 bg-white shadow-sm mb-4 overflow-hidden">
       {visit && (
         <Link
           href={visit.href}
-          className="group grid grid-cols-[minmax(0,1fr)_auto] sm:flex items-center gap-x-3 gap-y-0.5 px-4 md:px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors"
+          className="group flex flex-wrap items-center gap-x-3 gap-y-0.5 px-4 @2xl:px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors"
         >
-          <span className="col-start-1 shrink-0 text-[10px] font-black uppercase tracking-widest text-slate-400">Pick up where you left off</span>
-          <span className="col-start-1 min-w-0 truncate text-sm font-semibold">
+          <span className="basis-full @xl:basis-auto shrink-0 text-xs font-black uppercase tracking-widest text-slate-400">Pick up where you left off</span>
+          <span className="flex-1 min-w-0 truncate text-sm font-semibold">
             <span className="text-slate-400 font-medium">{VISIT_LABEL[visit.kind]}: </span>
             {visit.title}
             {visit.detail && <span className="text-slate-400 font-normal"> · {visit.detail}</span>}
           </span>
-          <span className="col-start-2 row-start-1 row-span-2 ml-auto shrink-0 text-sm font-bold group-hover:translate-x-0.5 transition-transform" aria-hidden>→</span>
+          <span className="shrink-0 text-sm font-bold group-hover:translate-x-0.5 transition-transform" aria-hidden>→</span>
         </Link>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 md:gap-6 items-center p-4 md:px-6 md:py-4">
-        <div className="min-w-0">
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Health Transformation Review</p>
-          <p className="text-lg lg:text-[1.3rem] 2xl:text-2xl font-black leading-snug tracking-tight text-slate-800 text-balance">
+      <div className="flex flex-col @xl:flex-row @xl:items-center gap-3 @2xl:gap-6 p-4 @2xl:px-6">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1.5">Health Transformation Review</p>
+          <p className="ty-fluid-title font-black tracking-tight text-slate-800 text-balance">
             The five pillars of health transformation, in sequence.
           </p>
           {!visit && (
-            <p className="hidden sm:block text-[13.5px] leading-relaxed text-slate-600 mt-1 max-w-[62ch]">
+            <p className="hidden @xl:block text-sm leading-relaxed text-slate-600 mt-1 max-w-prose">
               Policy, Technology, Economics, Clinical and Operations, in the order the book argues they must move: set out in the book, taught in the Academy, tested in the Research Lab.
             </p>
           )}
           <div className="flex flex-wrap gap-2 mt-2.5">
-            <Link href="/book" className="px-3.5 py-1.5 rounded-lg text-[13px] font-bold text-white bg-slate-900 hover:bg-slate-700 transition-colors">
+            <Link href="/book" className="px-3.5 py-1.5 rounded-lg text-sm font-bold text-white bg-slate-900 hover:bg-slate-700 transition-colors">
               Read the book
             </Link>
-            <Link href="/academy" className="px-3 py-1.5 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
+            <Link href="/academy" className="px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
               Start learning
             </Link>
-            <Link href="/research-lab" className="px-3 py-1.5 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
+            <Link href="/research-lab" className="px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
               Explore the tools
             </Link>
           </div>
           {forYou && roleLabel && (
-            <p className="mt-2.5 text-[12.5px] text-slate-500">
+            <p className="mt-2.5 text-xs text-slate-500">
               <span className="font-semibold text-slate-400">For a {roleLabel}:</span>{" "}
               <Link href={forYou.href} className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-slate-900">{forYou.label} →</Link>
               <Link href="/welcome" className="ml-2 text-slate-400 underline decoration-slate-200 underline-offset-2 hover:text-slate-600">change</Link>
@@ -70,14 +70,14 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
           )}
         </div>
 
-        <div className="flex sm:flex-col items-center gap-3 sm:gap-0">
-          <div className="flex items-end gap-2 shrink-0">
-            <FrameworkMapDiagram selected={selected} onSelect={onSelect} idPrefix="home-map" className="w-[96px] sm:w-[120px] lg:w-[140px] h-auto" />
-            <Link href="/book" aria-label="Transforming Healthcare, the book" className="hidden md:block w-9 mb-1 rounded-sm overflow-hidden shadow-md ring-1 ring-slate-900/10 hover:-translate-y-0.5 transition-transform">
+        <div className="flex @xl:flex-col items-center gap-3 @xl:gap-1 @xl:w-1/4 @5xl:w-1/6 shrink-0">
+          <div className="flex items-end gap-2 w-1/4 @xl:w-full shrink-0">
+            <FrameworkMapDiagram selected={selected} onSelect={onSelect} idPrefix="home-map" className="flex-1 min-w-0 h-auto" />
+            <Link href="/book" aria-label="Transforming Healthcare, the book" className="hidden @3xl:block w-1/5 shrink-0 mb-1 rounded-sm overflow-hidden shadow-md ring-1 ring-slate-900/10 hover:-translate-y-0.5 transition-transform">
               <Image src="/book-cover.jpg" alt="" width={96} height={144} className="w-full h-auto" />
             </Link>
           </div>
-          <p className="text-[10.5px] text-slate-400 sm:text-center sm:mt-1 sm:max-w-[190px]">
+          <p className="text-xs text-slate-400 @xl:text-center">
             The Five-Pillar Map, as on the book cover · <Link href="/about/framework#how-to-read" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-600">How to read the map</Link>
           </p>
         </div>

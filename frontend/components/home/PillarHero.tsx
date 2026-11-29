@@ -47,7 +47,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
   const course = b.courses[0];
 
   const [lead, ...more] = b.facts;
-  const btn = "px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 bg-white border border-slate-200 hover:border-slate-300";
+  const btn = "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:border-slate-300";
   const sourcesList = heroSources.map((id, i) => (
     <span key={id}>
       {i > 0 && " · "}
@@ -60,7 +60,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
     <>
       <dt className="sr-only">{f.label}</dt>
       <dd>
-        <span className="block text-xl md:text-[1.4rem] font-extrabold tabular-nums tracking-tight leading-tight" style={{ color: pillar.hexStrong }}>
+        <span className="block ty-fluid-figure font-extrabold tabular-nums tracking-tight" style={{ color: pillar.hexStrong }}>
           {f.value}
           <Cite ns={f.cite.map((c) => numbers[c])} hrefFor={toBriefing} className="text-slate-400" />
         </span>
@@ -78,23 +78,23 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
       aria-label={`${index + 1} of ${BRIEFINGS.length}: ${pillar.label}`}
       aria-hidden={!active}
       inert={!active}
-      className={`transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${active ? "relative opacity-100 visible" : "absolute inset-x-0 top-0 opacity-0 invisible"}`}
+      className={`transition-opacity duration-500 motion-reduce:transition-none ${active ? "relative opacity-100 visible" : "absolute inset-x-0 top-0 opacity-0 invisible"}`}
       style={{ ["--p" as string]: pillar.hexStrong }}
     >
-      <div className="p-4 md:px-7 md:pt-5 md:pb-3 xl:px-10">
+      <div className="p-4 @2xl:px-7 @2xl:pt-5 @2xl:pb-3 @5xl:px-10">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
-          <span className="px-2 py-0.5 rounded text-[10.5px] font-black uppercase tracking-[0.14em] text-white" style={{ background: pillar.hexStrong }}>
+          <span className="px-2 py-0.5 rounded text-xs font-black uppercase tracking-widest text-white" style={{ background: pillar.hexStrong }}>
             {pillar.label}
           </span>
-          <span className="text-[13px] font-semibold" style={{ color: pillar.hexStrong }}>{PILLAR_QUESTION[b.pillar]}</span>
-          <span className="text-[11px] font-semibold text-slate-400 tracking-wide">As of {formatAsOf(b.asOf)}</span>
+          <span className="text-sm font-semibold" style={{ color: pillar.hexStrong }}>{PILLAR_QUESTION[b.pillar]}</span>
+          <span className="text-xs font-semibold text-slate-400 tracking-wide">As of {formatAsOf(b.asOf)}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,13rem)] gap-2 md:gap-6 items-start mb-3">
-          <h2 className="text-xl lg:text-[1.4rem] 2xl:text-[1.7rem] font-black leading-[1.15] tracking-tight text-slate-800 text-balance">
+        <div className="grid grid-cols-1 @2xl:grid-cols-3 gap-2 @2xl:gap-6 items-start mb-3">
+          <h2 className="@2xl:col-span-2 ty-fluid-title font-black tracking-tight text-slate-800 text-balance">
             {b.headline}
           </h2>
-          {lead && <dl className="md:border-l md:pl-6 border-slate-200 min-w-0">{factBlock(lead)}</dl>}
+          {lead && <dl className="@2xl:border-l @2xl:pl-6 border-slate-200 min-w-0">{factBlock(lead)}</dl>}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -105,40 +105,40 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
           >
             Read the {pillar.label} briefing →
           </Link>
-          <Link href={`/book#chapter-${b.chapters[0]}`} className={`hidden sm:inline-flex ${btn}`}>
+          <Link href={`/book#chapter-${b.chapters[0]}`} className={`hidden @md:inline-flex ${btn}`}>
             <span className="text-slate-400 font-bold mr-1">Book</span>{chapterLabel(b.chapters)}
           </Link>
-          <Link href={`/academy/tracks/${course.slug}`} className={`hidden sm:inline-flex ${btn}`}>
+          <Link href={`/academy/tracks/${course.slug}`} className={`hidden @md:inline-flex ${btn}`}>
             <span className="text-slate-400 font-bold mr-1">Course</span>{course.title.split(":")[0]}
           </Link>
-          <Link href={tool.href} className={`hidden lg:inline-flex ${btn}`}>
+          <Link href={tool.href} className={`hidden @3xl:inline-flex ${btn}`}>
             <span className="text-slate-400 font-bold mr-1">Tool</span>{tool.label}
           </Link>
         </div>
 
         {/* The Equity Imperative, deliberately quiet (author, 2026-10-04). */}
-        <p className="mt-3 text-[12.5px] font-light italic leading-snug text-slate-400">
+        <p className="mt-3 text-xs font-light italic leading-snug text-slate-400">
           <span className="font-medium text-violet-400">Is it just?</span> {b.equityLine}
         </p>
 
         <details className="mt-2">
-          <summary className="text-[12px] font-semibold text-slate-500 cursor-pointer select-none hover:text-slate-700">
+          <summary className="text-xs font-semibold text-slate-500 cursor-pointer select-none hover:text-slate-700">
             More on this pillar: the summary{more.length ? `, ${more.length} more figure${more.length > 1 ? "s" : ""}` : ""} and the {heroSources.length} sources
           </summary>
-          <p className="text-[14px] leading-relaxed text-slate-600 max-w-[70ch] mt-2 mb-3">
+          <p className="text-sm leading-relaxed text-slate-600 max-w-prose mt-2 mb-3">
             <CitedText text={b.dek} numbers={numbers} hrefFor={toBriefing} supClassName="text-slate-400" />
           </p>
           {more.length > 0 && (
-            <dl className="grid grid-cols-1 sm:grid-cols-2 border-y border-slate-200">
+            <dl className="grid grid-cols-1 @md:grid-cols-2 border-y border-slate-200">
               {more.map((f, i) => (
-                <div key={f.value} className={`py-3 min-w-0 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-slate-200 sm:pl-4" : ""} sm:pr-4`}>
+                <div key={f.value} className={`py-3 min-w-0 ${i > 0 ? "border-t @md:border-t-0 @md:border-l border-slate-200 @md:pl-4" : ""} @md:pr-4`}>
                   {factBlock(f)}
                 </div>
               ))}
             </dl>
           )}
           {/* Sources folded in here (2026-11-29) so the first view fits one screen; every figure still links to its source. */}
-          <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">Sources: {sourcesList}</p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-400">Sources: {sourcesList}</p>
         </details>
 
       </div>
@@ -193,7 +193,7 @@ export default function PillarHero() {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="The five pillars in 2026"
-      className="relative w-full overflow-hidden rounded-2xl bg-slate-50 border border-slate-200 shadow-sm mb-6 md:mb-8"
+      className="@container relative w-full overflow-hidden rounded-2xl bg-slate-50 border border-slate-200 shadow-sm mb-6 md:mb-8"
       onMouseEnter={() => setHoverOrFocus(true)}
       onMouseLeave={() => setHoverOrFocus(false)}
       onFocus={() => setHoverOrFocus(true)}
@@ -212,7 +212,7 @@ export default function PillarHero() {
       </div>
 
       {/* Sequence navigation: the dots are the book's execution order. */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-7 xl:px-10 py-2 border-t border-slate-200/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 @2xl:px-7 @5xl:px-10 py-2 border-t border-slate-200/70">
         <ol className="flex flex-wrap gap-1" aria-label="Execution sequence">
           {BRIEFINGS.map((b, i) => {
             const p = getPillar(b.pillar);
@@ -225,28 +225,28 @@ export default function PillarHero() {
                   onClick={() => go(i)}
                   aria-current={isOn ? "step" : undefined}
                   aria-label={`${i + 1}. ${p.label}`}
-                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-bold transition-colors ${isOn ? "bg-white text-slate-800 ring-1 ring-slate-200" : "text-slate-400 hover:text-slate-600"}`}
+                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-bold transition-colors ${isOn ? "bg-white text-slate-800 ring-1 ring-slate-200" : "text-slate-400 hover:text-slate-600"}`}
                 >
                   <span
-                    className="inline-grid place-items-center w-[18px] h-[18px] rounded-full text-[10px] text-white"
+                    className="inline-grid place-items-center size-5 rounded-full text-xs text-white"
                     style={{ background: isOn || done ? p.hexStrong : "#cbd5e1", opacity: done ? 0.55 : 1 }}
                   >
                     {i + 1}
                   </span>
-                  <span className="hidden md:inline">{p.label}</span>
+                  <span className="hidden @2xl:inline">{p.label}</span>
                 </button>
               </li>
             );
           })}
         </ol>
         <div className="flex items-center gap-1.5">
-          <button type="button" onClick={() => setUserPaused((v) => !v)} aria-label={userPaused ? "Play slideshow" : "Pause slideshow"} className="p-1.5 md:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+          <button type="button" onClick={() => setUserPaused((v) => !v)} aria-label={userPaused ? "Play slideshow" : "Pause slideshow"} className="p-1.5 @2xl:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
             {userPaused ? <PlayIcon className="w-4 h-4" /> : <PauseIcon className="w-4 h-4" />}
           </button>
-          <button type="button" onClick={() => go(index - 1)} aria-label="Previous pillar" className="p-1.5 md:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+          <button type="button" onClick={() => go(index - 1)} aria-label="Previous pillar" className="p-1.5 @2xl:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
             <ChevronLeftIcon className="w-4 h-4" />
           </button>
-          <button type="button" onClick={() => go(index + 1)} aria-label="Next pillar" className="p-1.5 md:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+          <button type="button" onClick={() => go(index + 1)} aria-label="Next pillar" className="p-1.5 @2xl:p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
             <ChevronRightIcon className="w-4 h-4" />
           </button>
         </div>
