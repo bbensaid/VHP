@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronRight, Info, AlertTriangle } from "lucide-react";
 import { SYNTHETIC_PATIENTS, type SyntheticPatient } from "@/lib/syntheticPatients";
@@ -339,6 +340,7 @@ function PopulationTierView() {
       {/* Risk pyramid visualization */}
       <div className="mb-6 flex flex-col items-center gap-2 py-4">
         <p className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Risk Stratification Pyramid</p>
+        <div className="w-full max-w-2xl"><HowToRead id="risk.pyramid" className="mb-2" /></div>
         {tierConfig.map((t, i) => {
           const pts = tiers[t.key];
           const width = 30 + i * 17;

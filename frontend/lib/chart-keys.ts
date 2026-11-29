@@ -496,6 +496,45 @@ export const CHART_KEYS = {
       "The model is a standard SIR (susceptible → infected → recovered) simulation driven by R₀. Herd immunity is reached when effective vaccine coverage is at least 1 − 1/R₀. Where shown, the hospital-capacity marker is the number of active infections the hospital beds could absorb at the model's hospitalization rate.",
     ],
   },
+  "risk.raf": {
+    where: "Research Lab → Interoperability → Risk Stratification Engine → HCC Risk Score Calculator",
+    chart: "RAF score and contributing conditions",
+    items: [
+      "The **RAF** (risk adjustment factor) is the demographic base plus the coefficient of each condition you tick (simplified CMS-HCC V24 coefficients, for teaching). The bar runs from 0 to 4.0; the **white line** at 1.0 is the average beneficiary, so a RAF of 1.5 predicts about 50% higher cost.",
+      "**Contributing conditions**: each bar is one condition's coefficient (full at 3.0), largest first; the number is what it adds to the RAF.",
+    ],
+  },
+  "risk.tiers": {
+    where: "Research Lab → Interoperability → Risk Stratification Engine → Population Risk Segmentation",
+    chart: "Population by risk tier, and cost by tier",
+    items: [
+      "The **segmentation bar** is your population split into tiers by the shares you set with the sliders (adds up to 100%); hover a segment for its share.",
+      "**Cost by risk tier**: each bar is that tier's share of total cost (members × cost per member ÷ total). A small high-risk tier usually carries a large share of cost.",
+    ],
+  },
+  "risk.custom": {
+    where: "Research Lab → Interoperability → Risk Stratification Engine → Custom Risk Model Builder",
+    chart: "Composite risk score and top drivers",
+    items: [
+      "Each variable's value is scaled to 0–1 and multiplied by its weight's share of all weights; the **composite** is the sum × 100 (0–100). Bands: **Very Low** under 20, **Low** 20–39, **Moderate** 40–59, **High** 60–79, **Very High** 80+.",
+      "**Top score drivers**: the five variables contributing the most points; each bar is full at 40 points.",
+    ],
+  },
+  "risk.comorbidity": {
+    where: "Research Lab → Interoperability → Risk Stratification Engine → Comorbidity Clustering",
+    chart: "Elixhauser readmission risk and Charlson 10-year survival",
+    items: [
+      "**30-day readmission risk** = 5% + 1.8 points per point of the Elixhauser score from the conditions you tick, kept between 2% and 55%; the bar is full at 55%.",
+      "**10-year survival** comes from the Charlson index of the conditions ticked plus 0.9 points per decade of age over 40, looked up in an approximation of the original 1987 Charlson cohort (score 0 ≈ 98% down to 21% at 5). Teaching estimates, not clinical predictions.",
+    ],
+  },
+  "risk.pyramid": {
+    where: "Research Lab → VBC & Clinical Quality → Risk Stratification Methodology (pyramid)",
+    chart: "Risk stratification pyramid",
+    items: [
+      "One band per tier, highest risk at the top. The **widths only show the order**, not the size of each tier; the sizes are the figures in each band. Each band gives the tier's RAF range, the typical (illustrative) share of a population and of its costs, and on the right how many of the synthetic panel's patients fall in it and their average annual cost.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

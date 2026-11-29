@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Activity,
   Users,
@@ -270,6 +271,7 @@ function HCCCalculator() {
       {/* Results */}
       <div className="bg-gradient-to-br from-rose-700 to-rose-900 rounded-xl p-6 text-white shadow-lg">
         <h3 className="font-bold text-lg mb-5">RAF Score Results</h3>
+          <HowToRead id="risk.raf" className="mb-4" />
 
         {/* Score bar */}
         <div className="mb-5">
@@ -643,7 +645,8 @@ function PopulationSegmentation() {
             </div>
           ))}
 
-          {/* Visual segmentation bar */}
+          <HowToRead id="risk.tiers" className="mt-4" />
+            {/* Visual segmentation bar */}
           <div className="mt-4 h-6 flex rounded-full overflow-hidden">
             {(Object.entries(tierDist) as [keyof TierDist, number][]).map(([label, pct]) => (
               <div
@@ -1225,6 +1228,7 @@ function CustomModelBuilder() {
       {/* Score output */}
       <div className="bg-gradient-to-br from-rose-700 to-rose-900 rounded-xl p-6 text-white shadow-lg">
         <h3 className="font-bold text-lg mb-5">Composite Risk Score</h3>
+        <HowToRead id="risk.custom" className="mb-4" />
         <div className="flex items-end gap-6 mb-6">
           <div>
             <div className="text-5xl font-bold">{compositeScore.toFixed(1)}</div>
@@ -1611,6 +1615,7 @@ function ComorbidityVisualizer() {
             </label>
           ))}
         </div>
+        <HowToRead id="risk.comorbidity" />
         <div className="grid grid-cols-2 gap-4 bg-rose-50 border border-rose-200 rounded-lg p-4">
           <div>
             <div className="text-xs text-rose-600 font-semibold uppercase mb-1">
