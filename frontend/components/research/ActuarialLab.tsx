@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Calculator,
   TrendingUp,
@@ -429,6 +430,7 @@ function AVCalculator() {
           {/* ACA Metallic Tier Reference */}
           <div className="bg-gray-50 rounded-xl border border-gray-200 p-4">
             <h4 className="text-sm font-semibold text-slate-700 mb-3">ACA Metallic Tier Targets</h4>
+            <HowToRead id="act.tiers" className="mb-3" />
             <div className="space-y-2">
               {[
                 { tier: "Bronze", target: 60, color: "bg-amber-400", range: "target 60%" },
@@ -690,6 +692,7 @@ function PremiumRating() {
           {/* Premium build-up */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <h3 className="text-base font-semibold text-slate-800 mb-4">Premium Build-Up (PMPM)</h3>
+            <HowToRead id="act.buildup" className="mb-4" />
             <div className="space-y-2">
               {[
                 { label: "Expected Claims", value: inputs.expectedClaimsPMPM, color: "bg-emerald-500", pct: (inputs.expectedClaimsPMPM / result.basePMPM) * 100 },
@@ -954,6 +957,7 @@ function AdverseSelection() {
           {/* Visual trend bars */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <h3 className="text-base font-semibold text-slate-800 mb-4">Premium Trend (Year-over-Year)</h3>
+            <HowToRead id="act.trend" className="mb-4" />
             <div className="space-y-2">
               {simulation.slice(1).map((row) => (
                 <div key={row.year} className="flex items-center gap-3">
@@ -1122,6 +1126,7 @@ function MedicareDrugPricing() {
                 <span className="font-bold text-emerald-800">{fmtPct(drug.mfpReduction * 100, 0)} off list price</span>
               </div>
               <div className="h-px bg-gray-200" />
+              <HowToRead id="act.mfp" />
               <div>
                 <div className="flex justify-between text-xs text-slate-500 mb-1">
                   <span>List Price</span>

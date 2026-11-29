@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Activity,
   Star,
@@ -562,6 +563,7 @@ function HedisTab() {
         </div>
       </div>
 
+      <HowToRead id="cqo.measures" />
       {/* Measure Table */}
       <div className="space-y-2">
         {results.map((r) => (
@@ -793,6 +795,7 @@ function StarsTab() {
         {/* Domain Stars Summary */}
         <div className="md:col-span-2 bg-white rounded-xl border border-violet-100 p-4">
           <div className="text-xs font-bold text-violet-700 mb-3">Domain Performance</div>
+          <HowToRead id="cqo.domains" className="mb-3" />
           <div className="space-y-2">
             {domainResults.map((d) => (
               <div key={d.id} className="flex items-center gap-3">

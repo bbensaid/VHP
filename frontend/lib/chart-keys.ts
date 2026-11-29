@@ -317,6 +317,50 @@ export const CHART_KEYS = {
       "A bar to the **left** means that change lowers the ICER (better value); to the **right**, raises it. Bar length is how far the ICER moves, relative to the largest move of any input; the exact ICERs are printed above each row.",
     ],
   },
+  "act.tiers": {
+    where: "Research Lab → Policy & Quality → Actuarial Lab → AV Calculator (ACA Metallic Tier Targets)",
+    chart: "ACA metal tiers",
+    items: [
+      "Each bar is the tier's target **actuarial value**: the share of an average enrollee's covered costs the plan pays (Bronze 60%, Silver 70%, Gold 80%, Platinum 90%). The rest is paid by the enrollee through deductibles, copays and coinsurance.",
+    ],
+  },
+  "act.buildup": {
+    where: "Research Lab → Policy & Quality → Actuarial Lab → Premium Rating (Premium Build-Up)",
+    chart: "What the base premium is made of, per member per month",
+    items: [
+      "The **base premium** = expected claims ÷ the target medical loss ratio (MLR), × the geographic factor. Each bar is one component's dollars as a share of that base premium: expected claims, the administrative load (base × admin %) and the profit margin (base × profit %). The dollars are on the right.",
+    ],
+  },
+  "act.trend": {
+    where: "Research Lab → Policy & Quality → Actuarial Lab → Adverse Selection (Premium Trend)",
+    chart: "Year-over-year premium increase in the adverse-selection simulation",
+    items: [
+      "Year 1 uses the increase you set. Each later year's increase = the larger of 5% and (your year-1 increase × (the pool's health score − 0.9) × 1.5): as healthier members leave, the pool gets sicker and premiums rise faster. These rules are the model's, to show the death-spiral mechanism, not to forecast a market.",
+      "The bar is the year's increase, full at 50%: **green** 10% or less, **amber** 10–20%, **red** above 20%.",
+    ],
+  },
+  "act.mfp": {
+    where: "Research Lab → Policy & Quality → Actuarial Lab → Medicare Drug (IRA), Section A",
+    chart: "List price vs Maximum Fair Price",
+    items: [
+      "The whole bar is the drug's list price. The **red** part is the Medicare negotiated discount; the **green** remainder is the Maximum Fair Price as a share of list.",
+    ],
+  },
+  "cqo.measures": {
+    where: "Research Lab → Policy & Quality → Clinical Quality Optimizer (HEDIS measures)",
+    chart: "Each measure's rate against the 50th and 90th percentiles",
+    items: [
+      "Each card is one HEDIS measure. The **violet fill** is the rate you set with the slider (0–100%). The **yellow line** marks the 50th percentile and the **green line** the 90th; the label says where your rate falls.",
+      "**Composite HEDIS score** = the measures' rates averaged with their weights; the 50th and 90th composites beside it are the same average of the percentiles. The percentiles and star cut points are illustrative approximations, not licensed NCQA benchmarks.",
+    ],
+  },
+  "cqo.domains": {
+    where: "Research Lab → Policy & Quality → Clinical Quality Optimizer (Star ratings — Domain Performance)",
+    chart: "Star rating per domain",
+    items: [
+      "Each measure earns 1–5 stars from where its rate falls against the measure's (illustrative) cut points; for measures where lower is better, the scale is reversed. A **domain's** stars are its measures' stars averaged with their weights; the bar is that average out of 5.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",
