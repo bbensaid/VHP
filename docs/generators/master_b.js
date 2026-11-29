@@ -47,7 +47,7 @@ module.exports = ({ D, S, T, SC, H, add }) => {
     N("The program asks OpenAI (text-embedding-3-small) to turn the question into an embedding."),
     N("It searches Supabase two ways at once, by meaning (pgvector) and by keywords, and takes the best 20 passages."),
     N("A small re-ranking model inside the program (FlashRank) keeps the best 5."),
-    N("Groq writes the answer (openai/gpt-oss-120b; quick tasks use gpt-oss-20b). If Groq refuses or is over its free limit, OpenAI gpt-4o-mini writes it."),
+    N("Groq writes the answer (openai/gpt-oss-120b; free accounts and quick tasks use gpt-oss-20b). If Groq refuses or is over its free limit (8,000 tokens a minute site-wide), OpenAI gpt-4o-mini writes it at once: no waiting (changed 28 Nov; answers 3–6 s on every tier, were 30–200 s for admin)."),
     N("The answer streams back with source links. Only title, pillar, source type, page and link go with each passage, so a typical question uses about 2,000 tokens."),
     H2("7.2 Keeping it current"),
     B("**Sanity edits:** a published change reaches the library in about a minute through a signed webhook (Create, Update, Delete; drafts off; the secret SANITY_WEBHOOK_SECRET must match in Sanity and Vercel). Tested 15 November: passages replaced within 5 seconds, no duplicates."),
@@ -102,7 +102,7 @@ module.exports = ({ D, S, T, SC, H, add }) => {
     H2("9.3 Routine checklist"),
     table(["How often", "Task", "How"], [
       ["Weekly", "Read tester feedback; ask the AI Analyst a question you know the answer to", "/admin/tester-feedback; /chat (an answer with sources means healthy)"],
-      ["Monthly", "Run the automated browser tests on all four domains (57 checks each on 14 Nov)", "Ask Claude: run the e2e suite against the four domains"],
+      ["Monthly", "Run the live tests: signed-in suite (40 checks), signed-in crawl (236 pages), email flows, AI speed benchmark (all passed 28 Nov)", "Ask Claude to run them against production"],
       ["Monthly", "Check the bills and database size", "fly.io Billing; platform.openai.com Usage; vercel.com Billing (Supabase is billed there); admin.google.com Billing; Supabase Pro includes 8 GB"],
       ["After CMS data refresh (30 Nov 2026 quarterly reports)", "Refresh the RHT review data", "Ask Claude: refresh the RHT review data (runbook section 16; scripts self-check totals)"],
       ["Before 29 Dec 2026", "Renew healthtransformationreview.com", "Vercel → Domains → turn on Auto Renew ($12.03/yr)"],
@@ -133,7 +133,7 @@ module.exports = ({ D, S, T, SC, H, add }) => {
     ], [30, 70]),
     box("Before the public launch", [
       "Beta gate cookie: it is plain text and can be forged; sign it before inviting more testers (signing logs every tester out).",
-      "Payments and email: configure Stripe, Resend and Loops (none is set in production, so the site sends no automatic email); add Sentry; move Vercel from Hobby to Pro ($20/member/month) before charging users.",
+      "Payments and email: configure Stripe, Resend and Loops (none is set in production; only sign-in emails go out, through Google SMTP since 28 Nov); add Sentry; move Vercel from Hobby to Pro ($20/member/month) before charging users.",
       "Fix or remove the Solutions “Start an Engagement” form; fill or hide Webinars and Faculty; confirm the admin sign-in switch for launch.",
     ]),
   );

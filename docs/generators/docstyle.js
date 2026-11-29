@@ -72,12 +72,12 @@ function code(title, text) {
 }
 const gap = () => new Paragraph({ children: [], spacing: { after: 80 } });
 
-function titlePage(title, subtitle, intro) {
+function titlePage(title, subtitle, intro, prepared = "14 November 2026") {
   return [
     new Paragraph({ spacing: { before: 600, after: 200 }, children: [new TextRun({ text: "Health Transformation Review", size: 44, bold: true, color: NAVY, font: "Arial" })] }),
     new Paragraph({ spacing: { after: 360 }, children: [new TextRun({ text: title, size: 34, color: NAVY, font: "Arial" })] }),
     ...intro.map(t => P(t)),
-    P("**Prepared:** 14 November 2026, by Claude (Claude Code), for Bechir Ben Said. Facts were checked against the live platform, the code and the accounts on that date."),
+    P(`**Prepared:** ${prepared}, by Claude (Claude Code), for Bechir Ben Said. Facts were checked against the live platform, the code and the accounts on that date.`),
     ...(subtitle ? [P(subtitle)] : []),
   ];
 }

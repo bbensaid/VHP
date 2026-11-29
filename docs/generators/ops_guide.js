@@ -6,12 +6,13 @@ const add = (...x) => c.push(...x.flat());
 add(
   titlePage("Ecosystem, User and Operations Guide", null, [
     "How the HTR ecosystem fits together and how people use it: readers of the book, learners in the Academy, analysts in the Research Lab, Advisory clients and beta testers. Then the administrator's tasks, the routine maintenance, and what to do when something goes wrong.",
-  ]),
+  ], "28 November 2026 (first edition 14 November)"),
   box("The documentation set", [
     "**This guide:** what the ecosystem is for, how each kind of person uses it, administration and maintenance.",
     "**Content Production Guide:** creating and changing content (Sanity, Academy, book), with AI prompts.",
     "**Infrastructure and Software Inventory:** every service, cost, account, diagram, and the Mac's tools and Python versions.",
-    "All three are in the project's docs/ folder, dated 14 November 2026.",
+    "**Testing Guide (28 November 2026):** the step-by-step script for testing the whole platform yourself.",
+    "All are in the project's docs/ folder. Updated 28 November 2026.",
   ], OK_FILL),
   gap(),
   H2("Contents"),
@@ -24,8 +25,8 @@ add(
   P("Health Transformation Review is one framework delivered five ways. The framework: transforming a state health system through **five pillars** (Policy, Technology, Economics, Clinical, Operations), executed in sequence, and held throughout to the **Equity Imperative**. Vermont is the worked example."),
   table(["Part", "Its job", "Who it serves", "Where"], [
     ["**The book** (HTR_Book_v42)", "Makes the full argument: why transformation fails, the five pillars, the execution sequence, Vermont as the case", "Leaders, policymakers, students", "Google Doc (master) to PDF at /book, web reader at /read, audio narration"],
-    ["**The platform**", "Turns the argument into intelligence and tools: pillar pages, 73 analysis briefs, 44 tools, dashboards, Vermont and 50-state program pages, live news", "Analysts, executives, planners", "All four domains"],
-    ["**The Academy**", "Teaches it: 19 courses, 105 tracks, 299 lessons with quizzes and certificates, plus glossary, case studies, Personalized Learning", "Staff, students, new hires", "/academy"],
+    ["**The platform**", "Turns the argument into intelligence and tools: pillar pages, 73 analysis briefs, 45 tools, dashboards, Vermont and 50-state program pages, live news", "Analysts, executives, planners", "All four domains"],
+    ["**The Academy**", "Teaches it: 25 courses, 145 tracks, 417 lessons with quizzes and certificates, plus glossary, case studies, Personalized Learning", "Staff, students, new hires", "/academy"],
     ["**The AI Analyst**", "Answers questions from the whole body of work, with sources", "Signed-in members (any account)", "Side panel on every page; full page /chat"],
     ["**Advisory Services**", "Offers paid help applying the framework: consulting, research, audit, regulatory, IT, training, independent review, and the HTR Connect member directory", "Health systems, states, investors", "Solutions domains only"],
   ], [18, 38, 18, 26]),
@@ -82,7 +83,8 @@ add(
   B("It answers from the HTR library (the book, all lessons and briefs, the glossary, case studies, Vermont reports and laws, two health-economics reference books) and lists its sources under each answer."),
   B("Answers are written by Groq for every account type (free accounts: gpt-oss-20b; all others, admin included: gpt-oss-120b), with OpenAI gpt-4o-mini as backup. No Claude model is used. Professional, advisory and admin accounts also get the data tools (state indicators, Vermont hospital, bed and HSA data, Research Lab finder)."),
   B("**Tips for good answers:** ask one question at a time; name the state or program; ask “according to the book…” to keep it on the framework; follow the cited sources."),
-  B("After a quiet period the first answer can take about 20 seconds while the AI server wakes up."),
+  B("Answers take about 3–6 seconds (measured 28 November on every account type). After a quiet period the first answer can take about 20 seconds while the AI server wakes up."),
+  box("Groq plan: your decision", ["Groq is on its free plan: 8,000 tokens a minute for the whole site; one answer uses 3,000–7,000. Over the limit, the answer comes at once from the OpenAI backup instead of waiting. To keep every answer on Groq, upgrade at console.groq.com → Settings → Billing (Developer plan, pay per use, about 250,000 tokens a minute; roughly a tenth of a cent per answer)."], WARN_FILL),
   H2("2.7 Accounts"),
   P("During the beta, everything except the AI Analyst is open without an account. An account (free; /signup) adds: the **AI Analyst**, **My Library** (/library: saved briefs and chapters, notes, course progress), bookmarks, Academy progress and certificates."),
   table(["Role", "What it is meant for after launch"], [
@@ -141,7 +143,7 @@ add(
   table(["How often", "Task", "How"], [
     ["Weekly", "Read tester feedback", "/admin/tester-feedback"],
     ["Weekly", "Ask the AI Analyst one question you know the answer to", "/chat: an answer with sources = healthy"],
-    ["Monthly", "Run the automated test suite on all four domains", "Ask Claude: “run the e2e suite against the four domains” (57 checks each; all passed on 14 November)"],
+    ["Monthly", "Run the automated tests against the live site", "Ask Claude: “run the signed-in suite, the signed-in crawl, the email flows and the AI speed benchmark against production” (28 Nov: 40/40 signed-in checks, 236 pages crawled, all email flows passed, every AI answer under 6 s)"],
     ["Monthly", "Check the bills", "fly.io → Billing; platform.openai.com → Usage; vercel.com → Settings → Billing (Supabase is billed there). Expected total ~$40–45/month"],
     ["Monthly", "Check the database size", "Ask Claude; Pro plan includes 8 GB (1.1 GB used)"],
     ["Before 29 Dec 2026", "Renew healthtransformationreview.com (auto-renew is OFF)", "Vercel → Domains → turn on Auto Renew ($12.03/yr)"],
@@ -178,7 +180,9 @@ add(
     ["The site does not load at all", "Vercel outage or a broken deployment", "Check vercel.com status; promote the previous deployment (4.4)"],
     ["A tester says their code is refused", "The code is not enabled for the address they used, or it was deactivated", "/admin/access-codes: tick that domain"],
     ["Pages ask testers to log in, and “Skip” loops back", "The beta sign-in switch (ALLOW_AUTH_BYPASS) is off", "Vercel → Environment Variables: ALLOW_AUTH_BYPASS = true → Redeploy (fixed 14 Nov)"],
-    ["The AI Analyst is slow on the first question", "The AI server sleeps when idle", "Normal: about 20 seconds, then fast"],
+    ["The AI Analyst is slow on the first question", "The AI server sleeps when idle", "Normal: about 20 seconds, then 3–6 seconds"],
+    ["The AI Analyst is slow on every question", "A fault: answers should take 3–6 seconds", "Tell Claude; it runs scripts/ai-speed-bench.mjs and reads the Fly logs"],
+    ["Signup or reset emails do not arrive", "Google refused the sending password (SMTP), or the email went to Spam", "Check Spam. Then Supabase → Logs → Auth, search “smtp”, and give Claude the line. The settings are in Supabase → Authentication → Emails → SMTP Settings (contact@, a Google app password)"],
     ["The AI Analyst returns an error", "Fly server down, or both Groq and OpenAI failing", "Check /health (4.3); ask Claude to read the Fly logs"],
     ["The AI Analyst does not know something just published", "The content type is not one it reads (deals, state profiles), or the Sanity webhook stopped working", "Ask Claude to check the webhook log (Content Production Guide, Section 9)"],
     ["A page shows old content after a Sanity edit", "The page's refresh interval has not passed", "Wait (minutes to 1 hour; Content Guide 2.4); at the latest it refreshes at midnight"],
@@ -198,7 +202,7 @@ add(
     ["Turn the beta sign-in switch off (ALLOW_AUTH_BYPASS)", "Paid pages are open to everyone while it is on", "Vercel environment variable"],
     ["Protect the beta pass", "Today it is a plain cookie anyone can forge", "Code change (signs testers out once)"],
     ["Switch on payments (Stripe)", "Not configured in production", "Stripe account + Vercel keys"],
-    ["Switch on email (Resend, Loops)", "No email keys in production: no digest, no course-completion emails", "Vercel keys"],
+    ["Switch on newsletter email (Resend, Loops)", "Sign-in emails (signup confirmation, password reset) work: Supabase sends them through Google as contact@healthtransformationreview.org (set up 28 Nov). The digest and course-completion emails still have no keys in production", "Vercel keys"],
     ["Switch on error tracking (Sentry)", "Errors are not reported anywhere", "Vercel and Fly keys"],
     ["Move Vercel to Pro", "The free Hobby plan is for non-commercial use only", "Vercel billing ($20/month)"],
     ["Connect or remove the Advisory engagement form", "It sends nothing today", "Code change"],
@@ -218,4 +222,4 @@ add(
   B("**Ready-made prompts** for content are in the Content Production Guide, Section 6."),
 );
 
-build(process.argv[2], "HTR Ecosystem, User and Operations Guide", "HTR Ecosystem, User and Operations Guide", c);
+build(process.argv[2], "HTR Ecosystem, User and Operations Guide", "HTR Ecosystem, User and Operations Guide", c, "28 November 2026");

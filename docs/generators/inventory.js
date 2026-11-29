@@ -97,7 +97,7 @@ add(
   new Paragraph({ spacing: { before: 600, after: 200 }, children: [new TextRun({ text: "Health Transformation Review Platform", size: 44, bold: true, color: NAVY, font: "Arial" })] }),
   new Paragraph({ spacing: { after: 480 }, children: [new TextRun({ text: "Infrastructure and Software Inventory", size: 34, color: NAVY, font: "Arial" })] }),
   P("Every system, service, tool and Python installation involved in running, building and editing the platform, what each one does, how they connect, and what is free versus paid."),
-  P("**Prepared:** 14 November 2026, by Claude (Claude Code), for Bechir Ben Said."),
+  P("**Prepared:** 14 November 2026, by Claude (Claude Code), for Bechir Ben Said. **Corrected 28 November 2026:** Academy, tool and library counts; Groq's free-plan limit and what it means; sign-in emails through Google SMTP."),
   P("**How this was checked:** every service and setting below was found in the project's code, configuration files, or on this Mac, and checked on 14 November 2026. Everything that can be tested from outside was tested live. The few facts that only your own account logins can show (Vercel's plan and settings, invoices) are marked as such, and Section 11 says exactly which login unlocks each. Prices marked “list price” are the provider's published rates as known to me; confirm them against your invoices."),
   gap(),
   box("Reading guide", [
@@ -124,10 +124,10 @@ add(
   table(["Component", "What it is", "Size on 14 Nov 2026", "Where it lives"], [
     ["**The book**", "HTR_Book_v42: the full argument of the framework, chapter by chapter", "Preface, Introduction, 16 chapters, Conclusion, Appendices A–H, figure index, bibliography, index", "Google Docs (master) → PDF at /book, web reader at /read, 18 audio narrations"],
     ["**Pillar pages**", "Intelligence pages for each pillar, split into sub-topics", "6 sections (5 pillars + Equity), 3–5 sub-topics each; 73 policy analyses", "Text in Sanity, pages on Vercel"],
-    ["**The Academy**", "Structured courses: course → track → lesson", "19 courses, 105 tracks, 299 lessons (all published, all with full lesson bodies)", "Structure in Supabase, lesson bodies in Sanity"],
-    ["**Tools & Research Lab**", "Interactive models, calculators, simulators and dashboards", "44 tools, 35 of them in the Research Lab", "Website code (Vercel)"],
+    ["**The Academy**", "Structured courses: course → track → lesson", "25 courses, 145 tracks, 417 lessons published (28 Nov)", "Structure in Supabase, lesson bodies in Sanity"],
+    ["**Tools & Research Lab**", "Interactive models, calculators, simulators and dashboards", "45 tools, 35 of them in the Research Lab", "Website code (Vercel)"],
     ["**States & Programs**", "Vermont programs and legislation; state-by-state rural health profiles", "13 Vermont pages + a simulator; 50 state profiles", "Website code + Sanity"],
-    ["**AI Analyst**", "Answers questions from the HTR library, with sources", "60,299 searchable passages", "Fly.io + Supabase"],
+    ["**AI Analyst**", "Answers questions from the HTR library, with sources", "67,475 searchable passages (28 Nov)", "Fly.io + Supabase"],
     ["**Advisory Services**", "Consulting service pages, HTR Connect member directory, Community", "11 pages", "Website code; Solutions domains only (Section 2)"],
   ], [16, 30, 28, 26]),
 
@@ -203,7 +203,7 @@ add(
   ], [24, 50, 26]),
 
   H2("1.4 Tools and the Research Lab"),
-  P("44 tools are registered in frontend/lib/taxonomy/tools.ts, 35 of them in the Research Lab. Each tool is tagged with the pillars and book chapters it serves, which is how the book's “Work This Chapter on the Platform” tables and the sidebar know which tools to show. Grouped by each tool's first-listed pillar:"),
+  P("45 tools are registered in frontend/lib/taxonomy/tools.ts, 35 of them in the Research Lab. Each tool is tagged with the pillars and book chapters it serves, which is how the book's “Work This Chapter on the Platform” tables and the sidebar know which tools to show. Grouped by each tool's first-listed pillar:"),
   table(["Pillar", "Tools"], [
     ["Policy and cross-pillar (13)", "Policy Simulator · Work Requirements Calculator · H.R. 1 Cliff Scenario · Policy Impact Assessment Framework · Innovation Leaderboard · Five-Pillar Map · HTR Simulator · Transformation Friction Index · Portfolio Sequencing Test · HTI Dashboard · Medicaid Eligibility Simulator · Impact Simulation · The Wire"],
     ["Technology (9)", "FHIR Interoperability Lab · Clinical Data Exchange · EMR/EHR Lab · Statewide EHR Deployment Modeler · FHIR Implementation Guide · AI Clinical Governance Lab · Digital Health Lab · Risk Stratification Engine · HCC Gap Closure Playbook"],
@@ -585,7 +585,7 @@ add(
   gap(),
   H2("9.3 What that means for cost"),
   table(["Who writes the answer", "When", "Cost per question"], [
-    ["Groq (gpt-oss-120b)", "Normally: requests now fit Groq's free 8,000-tokens-per-minute limit", "$0"],
+    ["Groq (gpt-oss-120b)", "Free plan: 8,000 tokens a minute for the whole site; one answer uses 3,000–7,000, so more than one or two answers a minute go to the backup (measured 28 Nov). Developer plan: pay per use, about 250,000 tokens a minute", "$0 free; about $0.001 an answer on the Developer plan"],
     ["OpenAI gpt-4o-mini (backup)", "Only when Groq is busy or the free limit is used up (more than about 3 questions in the same minute)", "About $0.0007 (0.07 of a cent): roughly 1,400 questions per $1"],
     ["Before today's fix (for comparison)", "Every question went to the backup", "About $0.002 (0.2 of a cent, i.e. one fifth of a cent, not 20 cents): 500 questions per $1"],
   ], [28, 44, 28]),
@@ -640,7 +640,7 @@ add(
     ["**Beta gate cookie can be forged** (Section 2.3)", "Anyone who knows the cookie format can skip the access code", "Decide before inviting more testers; the fix signs everyone out once"],
     ["**healthtransformationreview.com expires 29 Dec 2026**", "The address stops working if it is not renewed", "You: auto-renew is OFF. Vercel → Domains → healthtransformationreview.com → turn on Auto Renew ($12.03/yr)"],
     ["The Solutions “Start an Engagement” form sends nothing", "Its page claims submissions are recorded; they are not", "Your decision: fix it or remove the claim"],
-    ["No email is configured in production (no Resend or Loops key in Vercel)", "Emails the site sends itself (course-completion, weekly digest, other Loops and Resend messages) do not go out. Account sign-up emails come from Supabase and are not affected", "Before launch"],
+    ["Sign-in emails go through Google: Supabase sends signup and password-reset emails as contact@healthtransformationreview.org with a Google app password (set 28 Nov). No Resend or Loops key in Vercel", "Emails the site sends itself (course-completion, weekly digest, other Loops and Resend messages) do not go out. Account sign-up emails come from Supabase and are not affected", "Before launch"],
     ["Invoice amounts for Fly, OpenAI and Supabase", "Plans and settings are now all read from the accounts; only the invoice amounts are not. Fly’s and Vercel’s tools do not provide them, and the OpenAI key is restricted to AI calls (OpenAI refused it for billing: “missing scope api.usage.read”)", "You, once a month: fly.io → Billing; platform.openai.com → Usage; vercel.com → Settings → Billing (Supabase is billed there)"],
   ], [34, 40, 26]),
 );
