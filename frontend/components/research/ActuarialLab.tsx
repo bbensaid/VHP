@@ -693,8 +693,10 @@ function PremiumRating() {
             <div className="space-y-2">
               {[
                 { label: "Expected Claims", value: inputs.expectedClaimsPMPM, color: "bg-emerald-500", pct: (inputs.expectedClaimsPMPM / result.basePMPM) * 100 },
-                { label: "Administrative Load", value: result.adminPMPM, color: "bg-blue-400", pct: (inputs.adminLoad / 100) * 100 / (1 / (inputs.targetMLR / 100)) },
-                { label: "Profit Margin", value: result.profitPMPM, color: "bg-purple-400", pct: (inputs.profitMargin / 100) * 100 / (1 / (inputs.targetMLR / 100)) },
+                // Every bar = the item's dollars ÷ the base premium (fixed 2026-11-29: admin and profit were drawn
+                // at load × MLR, so a 10% admin load at 85% MLR showed an 8.5% bar beside a 10%-of-premium figure).
+                { label: "Administrative Load", value: result.adminPMPM, color: "bg-blue-400", pct: (result.adminPMPM / result.basePMPM) * 100 },
+                { label: "Profit Margin", value: result.profitPMPM, color: "bg-purple-400", pct: (result.profitPMPM / result.basePMPM) * 100 },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-3">
                   <div className="text-xs text-slate-600 w-36">{item.label}</div>
