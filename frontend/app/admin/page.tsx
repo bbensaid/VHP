@@ -169,7 +169,7 @@ export default async function AdminDashboard() {
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${ROLE_COLORS[role]}`}>
                       {role}
                     </span>
-                    <span className="text-xs font-bold text-slate-700">{count}</span>
+                    <span className="text-xs font-bold text-slate-700">{count} <span className="font-normal text-slate-400">({pct}% of users)</span></span>
                   </div>
                   <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
