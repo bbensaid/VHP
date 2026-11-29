@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, Suspense } from "react";
 import ScrollMemory from "@/components/ScrollMemory";
+import LastVisitTracker from "@/components/LastVisitTracker";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import HomeSidebar from "@/components/HomeSidebar";
@@ -92,6 +93,7 @@ export default function AppShell({ children, tickerData }: AppShellProps) {
   return (
     <div ref={scrollRef} id="app-scroll" className={`bg-white dark:bg-slate-900 flex flex-col ${isCoursePage ? "h-full overflow-hidden" : "flex-1 overflow-y-auto overflow-x-hidden"}`}>
       <ScrollMemory scrollRef={scrollRef} />
+      <LastVisitTracker />
       {/* 1. Sticky Navigation Bar */}
       {isStickyBarVisible && (
         <div className="sticky top-0 z-(--z-sticky) h-10 flex justify-center transition-all duration-300 pointer-events-none bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 shadow-[0_4px_8px_-2px_rgba(0,0,0,0.12)]">
