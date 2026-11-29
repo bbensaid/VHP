@@ -21,8 +21,8 @@ const LeafletMap = dynamic(() => import("../LeafletMap"), { ssr: false });
 const MAP_LAYERS = [
   { id: "urgency",   label: "Restructuring Urgency", desc: "How urgently each hospital needs structural change" },
   { id: "financial", label: "Financial Health",       desc: "Operating margin — green=profitable, red=losing money" },
-  { id: "equity",    label: "Equity Risk",            desc: "Population vulnerability: no-car + low-income households" },
-  { id: "access",    label: "Access & Travel Time",   desc: "Minutes to next nearest hospital if this one closes" },
+  { id: "equity",    label: "Equity Risk",            desc: "Share of the service area aged 65+ (Vermont Department of Health, 2025)" },
+  { id: "access",    label: "Access & Distance",      desc: "Straight-line km to the nearest other hospital if this one closes" },
 ] as const;
 
 type MapLayer = typeof MAP_LAYERS[number]["id"];
@@ -92,16 +92,19 @@ export function GeographicMap({ selectedRecs }: { selectedRecs: Set<string> }) {
       { color: "#ef4444", label: "Critical loss (< –10%)" },
     ],
     equity: [
-      { color: "#ef4444", label: "High vulnerability (score > 25)" },
-      { color: "#f97316", label: "Elevated vulnerability (18–25)" },
-      { color: "#eab308", label: "Moderate vulnerability (12–18)" },
-      { color: "#22c55e", label: "Lower vulnerability (< 12)" },
+      // Matches hospitalFill(): the colours come from the sourced 65+ share (the legend once
+      // described an unsourced "no-car + low-income" score with other thresholds).
+      { color: "#ef4444", label: "Highest — over 28% of residents aged 65+" },
+      { color: "#f97316", label: "High — 26–28% aged 65+" },
+      { color: "#eab308", label: "Moderate — 24–26% aged 65+" },
+      { color: "#22c55e", label: "Lower — 24% or less aged 65+" },
     ],
     access: [
-      { color: "#ef4444", label: "Critical — > 55 min to next hospital" },
-      { color: "#f97316", label: "High — 40–55 min" },
-      { color: "#eab308", label: "Moderate — 28–40 min" },
-      { color: "#22c55e", label: "Acceptable — < 28 min" },
+      // Matches hospitalFill(): straight-line km (the legend once said drive minutes).
+      { color: "#ef4444", label: "Critical — over 40 km to the nearest other hospital" },
+      { color: "#f97316", label: "High — 31–40 km" },
+      { color: "#eab308", label: "Moderate — 21–30 km" },
+      { color: "#22c55e", label: "Acceptable — 20 km or less" },
     ],
   };
 

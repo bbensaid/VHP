@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   HOSPITALS, RECOMMENDATIONS, kmToNearestHospital } from "../data";
 import { Badge, InfoCard, PillarGauge, MetricCard, TabBtn } from "../atoms";
@@ -90,6 +91,7 @@ export function EquityAnalysis({ selectedRecs }: { selectedRecs: Set<string> }) 
         <div className="space-y-4">
           <InfoCard>
             <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">Access Equity by Hospital Service Area (HTR model: 65+ share and distance)</div>
+            <HowToRead id="act167.equityAccess" className="mb-4" />
             <div className="space-y-3">
               {countyData.sort((a, b) => a.accessScore - b.accessScore).map((c) => (
                 <div key={c.county} className={`p-3 rounded-lg ${c.accessScore < 50 ? "bg-red-50 border border-red-200" : c.accessScore < 70 ? "bg-amber-50 border border-amber-100" : "bg-slate-50"}`}>
@@ -132,6 +134,7 @@ export function EquityAnalysis({ selectedRecs }: { selectedRecs: Set<string> }) 
 
             <InfoCard>
               <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">Equity Impact by Recommendation</div>
+            <HowToRead id="act167.equityRecs" className="mb-4" />
               {RECOMMENDATIONS.sort((a, b) => b.pillars.equity.score - a.pillars.equity.score).slice(0, 8).map((rec) => (
                 <div key={rec.id} className="flex items-center gap-3 py-2 border-b border-slate-100 last:border-0">
                   <div className="flex-1">
@@ -173,6 +176,7 @@ export function EquityAnalysis({ selectedRecs }: { selectedRecs: Set<string> }) 
 
           <InfoCard variant={transportScenario === "baseline" ? "warn" : transportScenario === "enhanced" ? "default" : "success"}>
             <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">Transportation Coverage by At-Risk Hospital HSA</div>
+            <HowToRead id="act167.transport" className="mb-4" />
             <div className="space-y-3">
               {HOSPITALS.filter((h) => h.urgency === "urgent" || h.urgency === "major").map((h) => {
                 const km = kmToNearestHospital(h);

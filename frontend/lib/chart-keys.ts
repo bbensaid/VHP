@@ -146,6 +146,30 @@ export const CHART_KEYS = {
       "**Savings potential** and **Improved 2028 loss** read “not estimated”: no published source estimates savings per recommendation, so the model does not invent one.",
     ],
   },
+  "act167.equityAccess": {
+    where: "/vermont-act-167/simulator → Equity & access (by hospital service area)",
+    chart: "Access equity score per hospital service area",
+    items: [
+      "One card per hospital service area (HSA). The **access score** (0–100, bar and number) is HTR's model on two sourced inputs: the HSA's share of residents 65+ (Vermont Department of Health, 2025) and the straight-line distance to the nearest other hospital.",
+      "Score = 100 − 2.5 points per percentage point of residents 65+ above 18% − 0.6 points per km, with the km term multiplied by the transport scenario (baseline × 1, enhanced × 0.65, full × 0.35). If you selected a recommendation that restructures an **urgent** hospital in that area, its distance counts 1.6 times (care moves further away); the card then shows **Reform Impact**.",
+      "Colour: **red** below 50 (high risk), **amber** 50–69, **green** 70 or more. In the figures, a 65+ share above 28% and a distance above 40 km are highlighted.",
+    ],
+  },
+  "act167.equityRecs": {
+    where: "/vermont-act-167/simulator → Equity & access (by recommendation)",
+    chart: "Equity impact ring per recommendation",
+    items: [
+      "Each ring is HTR's 0–100 Equity & Access impact score for that recommendation (a judgement, not a measurement). Ring colour is the direction HTR assigns: **green** positive, **amber** mixed, **red** negative.",
+    ],
+  },
+  "act167.transport": {
+    where: "/vermont-act-167/simulator → Equity & access (transportation)",
+    chart: "Transportation coverage by at-risk hospital service area",
+    items: [
+      "One row per hospital rated Urgent or Major. The bar is the straight-line distance to the nearest other hospital, full at 60 km: **red** over 40 km, **amber** 26–40 km, **green** 25 km or less.",
+      "The percentage on the right is the area's share of residents 65+ (red above 28%, amber above 26%). No sourced household-vehicle data is used.",
+    ],
+  },
   "act167.recGauges": {
     where: "/vermont-act-167/simulator → Hospital deep-dive (recommendations for this hospital)",
     chart: "Small rings beside each recommendation",
