@@ -30,11 +30,7 @@ const PILLAR_MAP_TEXT = (["technology", "economics", "clinical", "operations"] a
 /** Key for the five-pillar mix bar. */
 export function PillarMixKey({ name }: { name: string }) {
   return (
-    <HowToRead title="How to read the five-pillar mix" className="mt-3" items={[
-      <>The same categorized dollars as the chart above, regrouped by the book&apos;s pillars. The segments add up to 100%; the percentage after each pillar in the key is its share of {name}&apos;s categorized dollars.</>,
-      <>Each CMS category is assigned to one pillar (HTR&apos;s mapping): {PILLAR_MAP_TEXT}.</>,
-      <>Policy never appears: none of CMS&apos;s spending categories is a policy category.</>,
-    ]} />
+    <HowToRead id="rht.pillarMix" vars={{ name, mapping: PILLAR_MAP_TEXT }} className="mt-3" />
   );
 }
 
@@ -58,11 +54,7 @@ export function NationalUses() {
         ))}
       </div>
       <div className="mt-4"><PillarLegend /></div>
-      <HowToRead className="mt-4" items={[
-        <>Each row is one of CMS&apos;s spending categories. Bar length compares the categories with each other: the longest bar is the category with the most dollars nationally.</>,
-        <>On the right: the dollars all states reported in that category, and how many of the 50 states reported any.</>,
-        <>Bar colour is the book&apos;s pillar the category belongs to (key above). Figures are state-reported dollars put to work through July 31, 2026, as printed by CMS.</>,
-      ]} />
+      <HowToRead id="rht.nationalUses" className="mt-4" />
     </div>
   );
 }
@@ -88,13 +80,7 @@ export function StateCategoryBars({ c }: { c: StateCompare }) {
   const denom = c.categorized || 1;
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
-      <HowToRead className="mb-4" items={[
-        <>Each row is one of CMS&apos;s spending categories. The <strong>coloured bar</strong> is the share of {c.name}&apos;s categorized dollars that went to that category; the full grey track is 100%.</>,
-        <>The <strong>black line <TickMark /></strong> is the national share: of all 50 states&apos; categorized dollars added together, the share that went to that category (larger states weigh more).</>,
-        <><strong>Bar past the line</strong>: {c.name} put a larger share there than the nation. <strong>Bar short of the line</strong>: a smaller share. <strong>Line but no bar</strong>: {c.name} reported nothing there yet, while other states did.</>,
-        <>On the right: {c.name}&apos;s dollars, then its share against the national share. A dash (—) means nothing reported. Bar colour is the book&apos;s pillar the category belongs to (key below).</>,
-        <>Categories where {c.name} reported nothing and the national share is under 3% are left out.</>,
-      ]} />
+      <HowToRead id="rht.stateCategories" vars={{ name: c.name }} className="mb-4" />
       {/* Phones: name + figures on one line, the full-width bar beneath. sm+: three columns. */}
       <div className="space-y-2.5 sm:space-y-2 text-sm">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,12rem)_1fr_auto] gap-x-3 items-end">

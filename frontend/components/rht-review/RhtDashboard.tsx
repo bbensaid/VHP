@@ -2,6 +2,7 @@
 // Interactive 50-state comparison views for /rht-review. Receives compact, already-computed rows from the server.
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import HowToRead from "@/components/ui/HowToRead";
 
 export type DashRow = {
   slug: string; name: string; fy26: number; fy27: number; ptw: number; ptwShare: number; yoyPct: number;
@@ -49,9 +50,7 @@ function Fingerprint({ rows, categories }: { rows: DashRow[]; categories: DashPr
     sortKey === "name" ? a.name.localeCompare(b.name) : sortKey === "ptwShare" ? b.ptwShare - a.ptwShare : share(b, sortKey) - share(a, sortKey)), [rows, sortKey]);
   return (
     <div>
-      <p className="text-sm text-slate-600 dark:text-slate-300 mb-3 max-w-4xl">
-        Each row is one state; each column one of CMS&apos;s spending categories. Darker = a larger share of that state&apos;s put-to-work dollars. Click a column to sort by it. Hover a cell for dollars.
-      </p>
+      <HowToRead id="rht.fingerprint" className="mb-3" />
       <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
         <table className="text-xs border-separate" style={{ borderSpacing: 2 }}>
           <thead>
@@ -122,9 +121,7 @@ function Plans({ rows, themes }: { rows: DashRow[]; themes: DashProps["themes"] 
   const order = themes.map((t, i) => ({ ...t, n: counts[i] })).sort((a, b) => b.n - a.n);
   return (
     <div>
-      <p className="text-sm text-slate-600 dark:text-slate-300 mb-3 max-w-4xl">
-        Which themes each state&apos;s CMS project abstract names. A dot means the abstract mentions the theme; click it to read the words that triggered it. Columns are ordered from the most common theme to the least.
-      </p>
+      <HowToRead id="rht.plans" className="mb-3" />
       <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
         <table className="text-xs border-separate" style={{ borderSpacing: 2 }}>
           <thead>
@@ -178,9 +175,7 @@ const statusOf = (p: DashRow["policy"][number]) => (!p.committed ? null : p.stat
 function Policy({ rows, actions }: { rows: DashRow[]; actions: DashProps["policyActions"] }) {
   return (
     <div>
-      <p className="text-sm text-slate-600 dark:text-slate-300 mb-3 max-w-4xl">
-        The state policy actions CMS scores, by state. Each cell shows whether the state committed and how CMS rates its progress in the 2026 State Program Snapshots. Hover for CMS&apos;s detail.
-      </p>
+      <HowToRead id="rht.policy" className="mb-3" />
       <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
         <table className="text-xs border-separate" style={{ borderSpacing: 2 }}>
           <thead>
@@ -231,8 +226,9 @@ function Pace({ rows, r, medianPace }: { rows: DashRow[]; r: number; medianPace:
   return (
     <div>
       <p className="text-sm text-slate-600 dark:text-slate-300 mb-3 max-w-4xl">
-        Did states that moved money faster get more in Year 2? Each dot is a state: across, the share of its Year 1 award reported as put to work by July 31; up, the change in its Year 2 award. The correlation is weak (r = {r.toFixed(2)}), consistent with CMS&apos;s statement that the July figures do not by themselves determine the award.
+        Did states that moved money faster get more in Year 2? The correlation is weak (r = {r.toFixed(2)}), consistent with CMS&apos;s statement that the July figures do not by themselves determine the award.
       </p>
+      <HowToRead id="rht.pace" className="mb-3" />
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px]" role="img" aria-label="Scatter of put-to-work share against Year 2 change">
           {[0, 0.25, 0.5, 0.75, 1].map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={pad.t} y2={H - pad.b} stroke="#e2e8f0" /><text x={X(v)} y={H - pad.b + 16} fontSize="11" textAnchor="middle" fill="#52514e">{P(v)}</text></g>)}

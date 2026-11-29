@@ -1,6 +1,7 @@
 // "Who received the money": renders a state's published list of RHT awards (lib/data/rht-review/recipients/<slug>.json).
 // Recipient TYPE is HTR's classification from the recipient's name (keyword rules below) and is labelled as such.
 import fs from "node:fs";
+import HowToRead from "@/components/ui/HowToRead";
 import path from "node:path";
 import { Ext, SourceNote } from "@/components/rht-review/ui";
 
@@ -61,6 +62,7 @@ export default function Recipients({ rec }: { rec: Rec }) {
           </div>
         ))}
       </div>
+      <HowToRead id="rht.stateRecipients" title="How to read these figures" className="mb-4" />
       <div className="grid md:grid-cols-2 gap-5">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
           <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">By grant program</div>

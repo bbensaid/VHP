@@ -1,6 +1,7 @@
 // National view of the states that publish an itemized list of RHT awards (lib/data/rht-review/recipients/*.json).
 // Everything here is computed from those lists; recipient TYPE is HTR's name-based classification (see Recipients.tsx).
 import fs from "node:fs";
+import HowToRead from "@/components/ui/HowToRead";
 import path from "node:path";
 import { typeOf, type Rec } from "@/components/rht-review/Recipients";
 import { Ext, SourceNote } from "@/components/rht-review/ui";
@@ -146,6 +147,7 @@ export default function RecipientsNational() {
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
           <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-1">Who got the dollars (HTR classification)</div>
           <div className="text-xs text-slate-500 mb-3">Share of each state&apos;s listed dollars, by type of recipient</div>
+          <HowToRead id="rht.recipientTypes" className="mb-3" />
           <div className="space-y-2">
             {S.map((s) => (
               <div key={s.rec.slug} className="grid grid-cols-[7.5rem_1fr] items-center gap-2 text-xs">
@@ -161,6 +163,7 @@ export default function RecipientsNational() {
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
           <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-1">Many small grants or a few large ones?</div>
           <div className="text-xs text-slate-500 mb-3">Share of each state&apos;s awards, by award size</div>
+          <HowToRead id="rht.awardSizes" className="mb-3" />
           <div className="space-y-2">
             {S.map((s) => (
               <div key={s.rec.slug} className="grid grid-cols-[7.5rem_1fr] items-center gap-2 text-xs">
@@ -175,7 +178,8 @@ export default function RecipientsNational() {
         </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" data-testid="rht-recipients-national">
+      <HowToRead id="rht.recipientTable" title="How to read this table" className="mt-6 mb-2" />
+      <div className="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" data-testid="rht-recipients-national">
         <table className="w-full text-sm">
           <thead><tr className="text-left text-[11px] uppercase tracking-wide text-slate-500 border-b border-slate-200 dark:border-slate-700">
             <th className="p-2">State</th><th className="p-2 text-right">Awards</th><th className="p-2 text-right">Sum listed</th><th className="p-2 text-right">vs Year 1 award</th>

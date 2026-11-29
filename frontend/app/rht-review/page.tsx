@@ -142,11 +142,7 @@ export default function RhtReviewIndex() {
             ))}
           </div>
           <div className="mt-3"><PillarLegend /></div>
-          <HowToRead className="mt-3" items={[
-            <>One bar per state: its categorized dollars split by the book&apos;s pillars, each bar adding up to 100%. Compare the colour proportions between states, not bar lengths; every bar is full width.</>,
-            <>An empty grey bar means CMS&apos;s report assigns none of that state&apos;s dollars to a category. Hover a segment for its dollars and share; click a state for its full review.</>,
-            <>Which CMS categories make up each pillar is listed under the national five-pillar lens above. Policy never appears: no CMS spending category is a policy category.</>,
-          ]} />
+          <HowToRead id="rht.stateMixGrid" className="mt-3" />
         </div>
       </Section>
 
