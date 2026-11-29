@@ -567,6 +567,21 @@ export const CHART_KEYS = {
       "Each bar spans the months in which that phase happens, counted from implementation, on a scale that runs to your enforcement delay plus 14 months. Coverage losses begin the month after enforcement starts; hospital revenue effects begin a few months later.",
     ],
   },
+  "pt.score": {
+    where: "Research Lab → Policy & Quality → Policy Simulator → Price transparency",
+    chart: "Hospital price-transparency compliance score",
+    items: [
+      "Each requirement you tick adds its weight (the machine-readable file 25, the next two 20 each, then 10, 10, 8 and 7; total 100). The score and bar are the sum. **Compliant** at 85 or more (green), **Partial** 60–84 (amber), **Non-Compliant** below 60 (red).",
+    ],
+  },
+  "tsc.scores": {
+    where: "Research Lab → Knowledge Workspace → Transformation Scorecard",
+    chart: "Self-scored readiness per pillar and overall",
+    items: [
+      "You score each pillar yourself on five steps: **Not Started 0**, **Early Stage 25**, **In Progress 50**, **Advanced 75**, **Optimized 100**; the bar shows the score. **Overall** is the average of the five pillars.",
+      "Overall bands: **Transformation Leader** 80+, **Advanced — On Track** 60–79, **In Progress** 40–59, **Early Stage** 20–39, **Pre-Transformation** below 20; the overall bar's colour follows the same bands. The Equity Imperative is scored on its own row and is not part of the average.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

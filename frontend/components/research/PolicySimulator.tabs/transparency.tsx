@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   ArrowRight,
   CheckCircle,
@@ -212,6 +213,7 @@ export function TransparencyTab() {
           </div>
 
           <div>
+            <HowToRead id="pt.score" className="mb-3" />
             <div
               className={`rounded-xl border p-5 text-center mb-4 ${ptGrade.color === "green" ? "bg-emerald-50 border-emerald-200" : ptGrade.color === "amber" ? "bg-amber-50 border-amber-200" : "bg-red-50 border-red-200"}`}
             >

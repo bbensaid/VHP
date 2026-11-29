@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import type { PillarId } from "@/lib/taxonomy/pillars";
 import { GATE_CLOSED, GATE_OPEN, runSequence, type PillarScores } from "@/lib/framework/sequence-engine";
@@ -356,10 +357,11 @@ export default function TransformationScorecard() {
           </Link>
         </div>
 
+        <HowToRead id="tsc.scores" className="mb-4" />
         {/* Overall bar */}
         <div className="h-3 rounded-full bg-slate-800 overflow-hidden mb-6">
           <div
-            className={`h-full rounded-full transition-all ${overallScore >= 75 ? "bg-emerald-500" : overallScore >= 50 ? "bg-indigo-500" : overallScore >= 25 ? "bg-amber-500" : "bg-rose-500"}`}
+            className={`h-full rounded-full transition-all ${overallScore >= 80 ? "bg-emerald-500" : overallScore >= 60 ? "bg-indigo-500" : overallScore >= 40 ? "bg-sky-500" : overallScore >= 20 ? "bg-amber-500" : "bg-rose-500"}`}
             style={{ width: `${overallScore}%` }}
           />
         </div>
