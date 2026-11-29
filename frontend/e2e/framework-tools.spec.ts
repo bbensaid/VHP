@@ -106,7 +106,8 @@ test("impact simulation shows the Technology gap reaching Economics a year later
   await expect(propagation).toBeVisible();
   await propagation.getByRole("button", { name: "Technology" }).click();
 
-  const economicsRow = propagation.locator("li", { hasText: "Economics" }).first();
+  // Scope to the "When it shows up" rows ("… results drop …"): the How-to-read key above the chart also has list items mentioning Economics.
+  const economicsRow = propagation.locator("li", { hasText: "results drop" }).filter({ hasText: "Economics" }).first();
   await expect(economicsRow).toContainText("month 12");
   await expect(economicsRow).toContainText("Technology → Economics");
 });
