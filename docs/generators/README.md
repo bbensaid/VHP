@@ -25,3 +25,5 @@ Run the 22 November addendum from a folder with the docx package installed:
 - testing_guide.js → HTR_Testing_Guide_2026-11-28.docx (the author's step-by-step test script). The 28 Nov printable set is built into docs/Testing_Round_2026-11-28/: node testing_guide.js, ops_guide.js, master_docs.js and inventory.js (with diagrams) from this folder.
 - changes_2026-11-28.js → 0_HTR_Documentation_Changes_2026-11-28.docx: one sheet of every change to the printed guides (27–28 Nov), so the author prints only that.
 - docstyle.build() now puts a blank line between any two adjacent tables: Google Docs merges touching tables (a note box became a squeezed first column).
+- ahs_ads_partnership.js → HTR_AHS_ADS_RHT_Partnership_Roadmap_2026-11-29.docx (draft report for the AHS Health Reform team: AHS–ADS partnership and the ADS resources RHT needs). Reads frontend/lib/data/rht-review/vermont-year1.json: node ahs_ads_partnership.js <out.docx> <project root>
+- ahs_ads_deck.js → HTR_AHS_ADS_RHT_Partnership_Deck_2026-11-29.pptx (14-slide version with speaker notes). Needs pptxgenjs: NODE_PATH=<scratch>/node_modules node ahs_ads_deck.js <out.pptx> <project root>
