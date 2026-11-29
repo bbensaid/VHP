@@ -723,7 +723,7 @@ export default function VermontAct167Page() {
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-5">
                 Model implementation scenarios for every Oliver Wyman Report recommendation. Analyze the
-                impact across five dimensions — policy, technology, financial, equity, and clinical — with interactive
+                impact on the book&apos;s five pillars — policy, technology, economics, clinical and operations — tested against the Equity Imperative, with interactive
                 controls, hospital-level simulations, equity analysis, and state benchmarks.
               </p>
               <div className="grid grid-cols-2 gap-3 mb-6">
@@ -748,7 +748,7 @@ export default function VermontAct167Page() {
             </div>
             <div className="space-y-3">
               {[
-                { icon: "🎯", title: "Scenario Builder", desc: "Select recommendations and see aggregate impact scores across five dimensions" },
+                { icon: "🎯", title: "Scenario Builder", desc: "Select recommendations and see aggregate impact scores on the five pillars, plus the Equity Imperative test" },
                 { icon: "🏥", title: "Hospital Restructuring Simulator", desc: "Model REH, CACC, or closure options for at-risk hospitals with parameter controls" },
                 { icon: "💰", title: "Financial Modeling Dashboard", desc: "Hospital-by-hospital financial projections, savings waterfall, ROI analysis" },
                 { icon: "⚖️", title: "Equity & Access Analysis", desc: "County-level access scores, vulnerable populations, transportation scenarios" },

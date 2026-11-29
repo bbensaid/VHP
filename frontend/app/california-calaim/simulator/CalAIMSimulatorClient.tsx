@@ -218,6 +218,7 @@ export default function CalAIMSimulatorClient() {
         </div>
 
         {/* SCENARIO TAB */}
+        {activeTab === 'scenario' && <HowToRead id="calaim.scores" className="mb-5" />}
         {activeTab === 'scenario' && (
           <div className="grid lg:grid-cols-3 gap-6">
 
@@ -264,7 +265,6 @@ export default function CalAIMSimulatorClient() {
             <div className="space-y-4">
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-4">Pillar Scores</h3>
-                <HowToRead id="calaim.scores" className="mb-4" />
                 <div className="grid grid-cols-3 gap-4">
                   {PILLARS.map(p => (
                     <div key={p.key} className="flex flex-col items-center gap-1">

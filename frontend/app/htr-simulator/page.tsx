@@ -248,7 +248,7 @@ export default function HTRSimulatorPage() {
           </h1>
           <p className="ty-hero text-slate-300 max-w-2xl leading-relaxed">
             Model the multi-pillar impact of any combination of healthcare transformation decisions
-            before implementation — across policy, technology, financial, clinical, and operational dimensions, each held to the Equity Imperative.
+            before implementation — across the five pillars (policy, technology, economics, clinical, operations), each held to the Equity Imperative.
           </p>
           <div className="mt-8">
             <Link

@@ -6,7 +6,7 @@ import { brandedMetadata } from "@/lib/brand-server";
 export function generateMetadata() {
   return brandedMetadata(
     "Health Transformation Roadmap Simulator",
-    "Model the multi-pillar impact of any combination of healthcare transformation decisions before implementation — across policy, technology, financial, clinical, and operational dimensions, each held to the Equity Imperative."
+    "Model the multi-pillar impact of any combination of healthcare transformation decisions before implementation — across the five pillars — policy, technology, economics, clinical and operations — each held to the Equity Imperative."
   );
 }
 
