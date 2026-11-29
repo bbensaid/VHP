@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import SignOutLink from "@/components/SignOutLink";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@supabase/ssr";
@@ -739,6 +740,9 @@ const Header = () => {
             <Link href={signedIn ? "/account" : "/login"} className="text-white hover:text-zinc-300 transition-colors">
               {signedIn ? "Account" : "Login"}
             </Link>
+            {signedIn && (
+              <SignOutLink className="text-[10px] font-bold tracking-wider uppercase text-zinc-400 hover:text-white transition-colors" />
+            )}
             <Link
               href="/pricing"
               className="bg-white text-black px-3 py-0.5 rounded-sm hover:bg-zinc-100 transition-colors"
@@ -1142,6 +1146,12 @@ const Header = () => {
                 >
                   {signedIn ? "Account" : "Log In"}
                 </Link>
+                {signedIn && (
+                  <SignOutLink
+                    onDone={() => setMobileMenuOpen(false)}
+                    className="flex-1 text-center border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold py-3 rounded-xl hover:bg-white transition-colors"
+                  />
+                )}
                 <Link
                   href="/pricing"
                   onClick={() => setMobileMenuOpen(false)}

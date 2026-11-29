@@ -199,8 +199,11 @@ export default function FrameworkMapDiagram({
         const faded = relevant && !relevant.has(id);
         const interactive = !!onSelect;
         return (
+          <g key={id}>
+          {/* Opaque backing (2026-11-29): fading a card used to make its fill see-through, so the
+              Equity ring showed through some cards and not others, depending on the slide. */}
+          <rect x={bx} y={by} width={CW} height={CH} rx={10} fill="#ffffff" />
           <g
-            key={id}
             role={interactive ? "button" : undefined}
             tabIndex={interactive ? 0 : undefined}
             aria-label={interactive ? `${p.label} pillar` : undefined}
@@ -209,12 +212,14 @@ export default function FrameworkMapDiagram({
             onKeyDown={interactive ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(id); } } : undefined}
             style={{ cursor: interactive ? "pointer" : undefined, opacity: faded ? 0.6 : 1, transition: "opacity .15s" }}
           >
-            <rect x={bx} y={by} width={CW} height={CH} rx={10} fill={p.hexLight} stroke={selected === id ? p.hex : p.hexBorder} strokeWidth={selected === id ? 2.5 : 1.5} />
+            <rect x={bx} y={by} width={CW} height={CH} rx={10} fill={p.hexLight} stroke={selected === id ? p.hexStrong : p.hexBorder} strokeWidth={selected === id ? 2.5 : 1.5} />
             {/* Sequence number sits inside the card, so no arrow can land under it */}
-            <circle cx={bx + 16} cy={by + 21} r={8.5} fill={p.hex} />
+            {/* Strong pillar colour for the badge and name: the same shade the hero and briefings use. */}
+            <circle cx={bx + 16} cy={by + 21} r={8.5} fill={p.hexStrong} />
             <text x={bx + 16} y={by + 21.5} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 10.5, fontWeight: 700, fill: "#fff" }}>{i + 1}</text>
-            <text x={bx + 29} y={by + 22} textAnchor="start" dominantBaseline="central" style={{ fontSize: 12.5, fontWeight: 700, fill: p.hex }}>{p.label}</text>
+            <text x={bx + 29} y={by + 22} textAnchor="start" dominantBaseline="central" style={{ fontSize: 12.5, fontWeight: 700, fill: p.hexStrong }}>{p.label}</text>
             <text x={cx2} y={by + 42} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 10, fill: "#6b7280" }}>“{PILLAR_QUESTION[id]}”</text>
+          </g>
           </g>
         );
       })}

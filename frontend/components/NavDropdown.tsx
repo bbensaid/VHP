@@ -114,14 +114,14 @@ const NavDropdown: React.FC<NavDropdownProps> = ({
 
       {/* DROPDOWN MENU */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1 w-56 bg-white border border-ui-border rounded-lg shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-ui-border rounded-lg shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
           <div className={`h-1 w-full rounded-t-lg ${theme ? theme.bg : 'bg-current'} opacity-20`}></div>
           <div className="py-2">
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`block px-4 py-2.5 text-sm text-text-body font-medium hover:bg-surface-muted ${theme ? theme.hover : 'hover:text-ui-primary'} transition-colors`}
+                className={`block px-4 py-2 text-[13px] normal-case tracking-normal text-text-body font-medium hover:bg-surface-muted ${theme ? theme.hover : 'hover:text-ui-primary'} transition-colors`}
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
