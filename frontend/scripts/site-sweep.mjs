@@ -149,7 +149,9 @@ async function visit(page, url, wait = 2500) {
   let status = 0, gotoError = null;
   try { const res = await page.goto(BASE + url, { waitUntil: "load", timeout: 60_000 }); status = res?.status() ?? 0; }
   catch (e) { gotoError = String(e.message).split("\n")[0].slice(0, 160); }
-  await page.waitForTimeout(wait);
+  // Client-rendered tools mount after "load": wait for the network to settle (capped), then a beat.
+  await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
+  await page.waitForTimeout(Math.min(wait, 1500));
   let info = {};
   try { info = await page.evaluate(inspect); } catch (e) { info = { inspectError: String(e).slice(0, 160) }; }
   page.off("pageerror", onErr); page.off("console", onCon);
@@ -218,15 +220,17 @@ async function phaseButtons(browser) {
   const queue = readJsonl("pages").filter((r) => r.desktop.status < 400 && !r.desktop.gotoError).map((r) => r.url)
     .filter((u) => !done.has(u) && !/^\/(admin|studio)(\/|$)/.test(u));
   const ctx = await newContext(browser, { signedIn: true, width: 1918 });
-  ctx.on("page", (p) => setTimeout(() => p.close().catch(() => {}), 1500)); // popups (window.open) closed
   async function worker() {
     const p = await ctx.newPage();
     p.on("dialog", (d) => d.dismiss().catch(() => {}));
+    // Only windows a CLICK opens (window.open / target=_blank) are closed — never the worker's own tab.
+    p.on("popup", (pop) => { setTimeout(() => pop.close().catch(() => {}), 1500); });
     for (let url = queue.shift(); url; url = queue.shift()) {
       const rec = { url, clicked: 0, skipped: [], problems: [], navigated: [] };
       const errs = []; const onErr = (e) => errs.push(String(e.message || e).slice(0, 200)); p.on("pageerror", onErr);
       try {
-        await p.goto(BASE + url, { waitUntil: "load", timeout: 60_000 }); await p.waitForTimeout(2000);
+        await p.goto(BASE + url, { waitUntil: "load", timeout: 60_000 });
+        await p.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {}); await p.waitForTimeout(1500);
         const list = async () => p.evaluate(() => {
           const vis = (el) => el.checkVisibility ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : true;
           const main = document.querySelector("main") || document.body;
@@ -242,8 +246,21 @@ async function phaseButtons(browser) {
           if (UNSAFE.test(it.text)) { rec.skipped.push(it.text); continue; }
           if (seenText.has(it.text)) continue; seenText.add(it.text);
           const before = errs.length;
-          const el = p.locator(`[data-sweep-i="${it.i}"]`);
-          try { await el.click({ timeout: 3000 }); } catch (e) { continue; }
+          // Re-find by label right before clicking: an earlier click can re-render the page and drop markers.
+          const found = await p.evaluate((label) => {
+            const vis = (el) => el.checkVisibility ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : true;
+            const main = document.querySelector("main") || document.body;
+            const el = [...main.querySelectorAll('button, [role="button"], [role="tab"], summary, [role="switch"], [role="checkbox"]')]
+              .find((b) => vis(b) && !b.disabled && !b.closest("header, footer, aside") && (b.innerText || b.getAttribute("aria-label") || b.getAttribute("title") || "").trim().replace(/\s+/g, " ").slice(0, 60) === label);
+            if (!el) return false;
+            document.querySelectorAll("[data-sweep-target]").forEach((x) => x.removeAttribute("data-sweep-target"));
+            el.setAttribute("data-sweep-target", "1");
+            return true;
+          }, it.text).catch(() => false);
+          if (!found) { rec.notFound = (rec.notFound ?? 0) + 1; continue; }
+          const tgt = p.locator('[data-sweep-target="1"]');
+          // A sticky bar or floating button can sit over the target; retry forced (this is a crash test, not a UX test).
+          try { await tgt.click({ timeout: 3000 }); } catch { try { await tgt.click({ timeout: 3000, force: true }); } catch { rec.clickFailed = [...(rec.clickFailed ?? []), it.text].slice(0, 10); continue; } }
           rec.clicked++;
           await p.waitForTimeout(700);
           const now = await p.evaluate(() => location.pathname + location.search).catch(() => url);
@@ -255,6 +272,44 @@ async function phaseButtons(browser) {
             rec.navigated.push({ button: it.text, to: now });
             await p.goto(BASE + url, { waitUntil: "load", timeout: 60_000 }).catch(() => {}); await p.waitForTimeout(1500);
             items = await list();
+          }
+        }
+        // ── Inputs: sliders to min and max, every dropdown option, extreme numbers, checkboxes. ──
+        await p.goto(BASE + url, { waitUntil: "load", timeout: 60_000 });
+        await p.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {}); await p.waitForTimeout(1000);
+        const junk = () => p.evaluate(() => ((document.querySelector("main") || document.body).innerText.match(/\bNaN\b|\bInfinity\b|\bundefined\b|\[object Object\]/g) || []).length).catch(() => 0);
+        const baseJunk = await junk();
+        const controls = await p.evaluate(() => {
+          const vis = (el) => el.checkVisibility ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : true;
+          const main = document.querySelector("main") || document.body;
+          return [...main.querySelectorAll('input[type="range"], select, input[type="number"], input[type="checkbox"]')]
+            .filter((el) => vis(el) && !el.disabled && !el.closest("header, footer, aside, form[action]"))
+            .slice(0, 25).map((el, i) => {
+              el.setAttribute("data-sweep-c", String(i));
+              const label = (el.labels?.[0]?.innerText || el.getAttribute("aria-label") || el.name || el.id || "").trim().replace(/\s+/g, " ").slice(0, 50);
+              return { i, kind: el.tagName === "SELECT" ? "select" : el.type, label, min: el.min, max: el.max,
+                options: el.tagName === "SELECT" ? [...el.options].map((o) => o.value).slice(0, 5) : [] };
+            });
+        }).catch(() => []);
+        rec.controls = controls.length;
+        for (const c of controls) {
+          if (UNSAFE.test(c.label)) continue;
+          const loc = p.locator(`[data-sweep-c="${c.i}"]`);
+          const tries = c.kind === "range" ? [c.min || "0", c.max || "100"]
+            : c.kind === "select" ? c.options
+            : c.kind === "number" ? ["0", "999999999", ""]
+            : ["toggle", "toggle"];
+          for (const v of tries) {
+            const before = errs.length;
+            try {
+              if (c.kind === "select") await loc.selectOption(v, { timeout: 3000 });
+              else if (c.kind === "checkbox") await loc.click({ timeout: 3000, force: true });
+              else await loc.fill(v, { timeout: 3000 });
+            } catch { continue; }
+            await p.waitForTimeout(400);
+            const j = await junk();
+            if (errs.length > before) rec.problems.push({ control: `${c.kind} "${c.label}" = ${v}`, crash: errs.slice(before).join(" | ") });
+            else if (j > baseJunk) rec.problems.push({ control: `${c.kind} "${c.label}" = ${v}`, junkText: `${j - baseJunk} new NaN/Infinity/undefined on the page` });
           }
         }
       } catch (e) { rec.problems.push({ pageError: String(e.message).split("\n")[0].slice(0, 160) }); }
