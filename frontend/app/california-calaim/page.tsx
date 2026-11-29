@@ -318,11 +318,12 @@ export default function CaliforniaCalAIMPage() {
             },
           ].map((p) => (
             <div key={p.label} className="flex gap-4 bg-white border border-slate-200 rounded-xl p-5">
-              <div className={`${p.color} text-white rounded-lg px-3 py-2 flex flex-col items-center justify-center shrink-0 min-w-[72px]`}>
+              {/* Fixed width: sized to its label, this box once took the whole card and crushed the text beside it. */}
+              <div className={`${p.color} text-white rounded-lg px-2 py-2 flex flex-col items-center justify-center shrink-0 w-24 sm:w-28`}>
                 <div className="text-xl font-black leading-tight">{p.stat}</div>
                 <div className="text-[9px] font-bold uppercase text-white/80 text-center leading-tight mt-0.5">{p.statLabel}</div>
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <div className="font-bold text-slate-900 text-sm mb-1">{p.label}</div>
                 <p className="text-xs text-slate-500 leading-relaxed">{p.detail}</p>
               </div>
