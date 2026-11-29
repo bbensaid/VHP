@@ -1,6 +1,6 @@
 // Printable step-by-step test script for the author's own testing round.
-//   node testing_guide.js ../HTR_Testing_Guide_2026-11-28.docx
-// Every screen text quoted here was read from the code on 28 November 2026;
+//   node testing_guide.js ../HTR_Testing_Guide_2026-11-29.docx
+// Every screen text quoted here was read from the code on 28 November 2026 (home page and sign-out steps: 29 November);
 // every count was read from the live database the same day.
 const { P, H1, H2, B, table, box, gap, titlePage, build, OK_FILL, WARN_FILL } = require("./docstyle");
 
@@ -13,10 +13,12 @@ const steps = (rows) => table(["#", "Do this", "You should see", "OK"], rows.map
 add(
   titlePage("Testing Guide", null, [
     "Step by step, from the first screen to the admin pages. A printable script for testing the whole platform yourself, in order. Each line says what to do, what you should see, and has a box to tick. When a line fails, write what you saw in the margin and carry on with the next line unless the guide says to stop.",
-  ], "28 November 2026"),
-  box("What changed since your last attempt (27–28 November)", [
+  ], "29 November 2026"),
+  box("What changed since your last attempt (27–29 November)", [
     "**Getting past the first screen:** fixed. Signing in, the account page, the profile and the admin role all work, and they are now tested signed in, on the live site, by an automated suite (40 checks), plus a crawl of 236 pages while signed in.",
     "**Emails:** signup confirmation and password reset emails are sent from contact@healthtransformationreview.org through Google (the settings you entered on 28 November). Tested live on 28 November: signup, confirm, sign in, forgot password, reset, and a reset link opened in the wrong browser.",
+    "**Home page (29 November):** a calm “Start here” strip at the top, briefings that move only when you press Play, “Pick up where you left off” for returning visitors, and a first view that fits one screen. Steps 1.4–1.4b test it.",
+    "**Sign out (29 November):** now in the header next to Account, on every page (step 3.1).",
     "**AI Analyst:** only for signed-in members. Every account type runs on Groq. Answers now take about 3–6 seconds (they took 30 seconds to over 3 minutes before).",
   ], OK_FILL),
   gap(),
@@ -47,7 +49,9 @@ add(
     ["1.1", "Open https://healthtransformationreview.org", "The beta access page, asking for an access code"],
     ["1.2", "Type a wrong code, e.g. NOPE_123, and press Enter Platform", "“Invalid access code. Please try again.” You stay on the page"],
     ["1.3", "Type a real active code and press Enter Platform", "You leave the beta page. The first time, a Welcome screen asks who you are"],
-    ["1.4", "On Welcome, choose a role (e.g. Policy Analyst), or “Skip — Show Me Everything”", "The home page: the 2026 pillar briefings at the top, then quick-start cards and The Wire news"],
+    ["1.4", "On Welcome, choose a role (e.g. Policy Analyst), or “Skip — Show Me Everything”", "The home page: the “Start here” strip (The five pillars of health transformation, in sequence; Read the book · Start learning · Explore the tools; a small Five-Pillar Map), then the 2026 pillar briefings, two quick-start cards and The Wire news. If you chose a role, the briefings open on that role's pillar (Policy Analyst → Policy) and the strip shows “For a <your role>: <tool> →”"],
+    ["1.4a", "Look at the briefings without touching anything for 15 seconds", "They do not move by themselves. Press ▶ (Play) and they advance every 10 seconds; click a pillar on the small map and its briefing opens"],
+    ["1.4b", "Open a book chapter (/read/…) or a Research Lab tool, then go back to the home page", "A dark bar at the top: “Pick up where you left off”, naming that chapter or tool; clicking it takes you back there"],
     ["1.5", "Reload the page", "You stay in (no code asked again). The pass lasts 7 days on this browser"],
     ["1.6", "Look at the top right of the header", "Login (you are not signed in yet)"],
   ]),
@@ -74,7 +78,7 @@ add(
 add(
   H1("Part 3. Signing out and signing in"),
   steps([
-    ["3.1", "On /account, press Sign out", "You are signed out; the header shows Login again"],
+    ["3.1", "Press Sign out in the header, next to Account (on a phone: open the menu ☰ first). /account has a Sign out button too", "You are signed out; the header shows Login again"],
     ["3.2", "Go to /login; enter the Yahoo email and a WRONG password", "An error message; you stay on /login"],
     ["3.3", "Enter the right password", "You are signed in; the header shows Account instead of Login"],
     ["3.4", "Close the private window, open a new one, enter the code, go to /login, sign in again", "Works the same way (a fresh browser)"],
@@ -240,4 +244,4 @@ add(
   ], [24, 16, 30, 30]),
 );
 
-build(process.argv[2], "HTR Testing Guide", "HTR Testing Guide", c, "28 November 2026");
+build(process.argv[2], "HTR Testing Guide", "HTR Testing Guide", c, "29 November 2026");

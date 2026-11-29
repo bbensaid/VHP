@@ -23,7 +23,7 @@ export const CHART_KEYS = {
   // ── The five-pillar framework ────────────────────────────────────────────────
   "framework.map": {
     title: "How to read the Five-Pillar Map",
-    where: "/about/framework (interactive), homepage hero, briefings (static)",
+    where: "/about/framework (interactive), the homepage “Start here” strip (follows the briefing on screen; click a pillar to open its briefing), briefings (static)",
     chart: "The Five-Pillar Map (the book's Figure 1.3 as a diagram)",
     items: [
       "Each card is one pillar, with the question it answers. The **number** on a card is its place in the build order, Policy 1 to Operations 5: the only sequence that satisfies every build-order arrow (book §1.8).",
