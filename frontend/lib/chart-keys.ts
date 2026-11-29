@@ -411,6 +411,29 @@ export const CHART_KEYS = {
       "The **overall score** (large number) averages the four with weights: timeliness 25, cost 30, disruption 20, lock-in 12 plus up to 25 more with the lock-in slider. The higher score is highlighted as the better fit for your priorities.",
     ],
   },
+  "ai.biasInputs": {
+    where: "Research Lab → Technology & AI → AI Clinical Governance Lab → Bias Detector",
+    chart: "Model scores by group (your inputs)",
+    items: [
+      "Type each group's average **predicted risk score** and **true positive rate** (the share of truly high-risk people the model catches) from your model's validation results. The bar beside each box simply shows the number you entered (full = 100%).",
+      "The checks above compare groups: the lowest group's rate divided by the highest must fall within **0.80–1.25** (the four-fifths convention, read in both directions); a ratio outside that band is flagged and raises the overall bias risk.",
+    ],
+  },
+  "ai.readiness": {
+    where: "Research Lab → Technology & AI → AI Clinical Governance Lab → Governance Builder",
+    chart: "Governance readiness score",
+    items: [
+      "Each domain's score is the share of its questions answered **yes** (shown as “n/total yes”). **Overall readiness** is the average of the domain scores.",
+      "Colour: **green** 80% or more, **amber** 60–79%, **orange** 40–59%, **red** below 40%.",
+    ],
+  },
+  "ai.scribe": {
+    where: "Research Lab → Technology & AI → AI Clinical Governance Lab → AI Scribe ROI (Cost vs Benefit Breakdown)",
+    chart: "Annual value of an AI scribe against its cost",
+    items: [
+      "Three annual figures computed from your inputs: the **value of clinician time saved**, the **revenue from extra encounters** that time allows, and the **scribe's cost**. Each bar is relative to the largest of the three, so you can see at a glance whether the benefits outweigh the cost.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

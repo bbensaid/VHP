@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Brain,
   BarChart3,
@@ -638,6 +639,7 @@ function BiasDetector() {
         </div>
       </div>
 
+      <HowToRead id="ai.biasInputs" />
       {/* Score inputs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Race/ethnicity */}
@@ -1188,6 +1190,7 @@ function GovernanceBuilder() {
         </button>
       </div>
 
+      <HowToRead id="ai.readiness" />
       {/* Overall score */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="md:col-span-1 bg-white border border-slate-200 rounded-xl p-5 flex flex-col items-center justify-center">
@@ -1784,6 +1787,7 @@ function AiRoiCalculator() {
           {/* ROI summary bars */}
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <h3 className="text-sm font-bold text-slate-700 mb-4">Cost vs Benefit Breakdown</h3>
+            <HowToRead id="ai.scribe" className="mb-3" />
             <div className="space-y-3">
               {[
                 { label: "Time Savings Value", value: scribeResults.annualTimeSavingsValue, max: Math.max(scribeResults.annualTimeSavingsValue, scribeResults.annualRevenueGenerated, scribeResults.annualScribeCost) * 1.1, color: "bg-indigo-500" },
