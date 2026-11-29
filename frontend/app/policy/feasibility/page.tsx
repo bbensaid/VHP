@@ -41,7 +41,7 @@ function FeasibilityBody() {
           </div>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[720px] text-sm">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className="text-left py-2 pr-4 text-xs font-bold uppercase tracking-wider text-slate-500">Reform Proposal</th>

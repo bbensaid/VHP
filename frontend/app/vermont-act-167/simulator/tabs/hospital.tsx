@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   HOSPITALS, RECOMMENDATIONS, PILLARS,
   CATEGORY_LABELS, CATEGORY_COLORS,
@@ -186,6 +187,7 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
         }
       >
         <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Simulation Outputs — 5-Dimension Analysis</div>
+        <HowToRead id="act167.hospital" className="mb-3" />
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           {/* Policy */}
           <InfoCard variant="default">
@@ -260,6 +262,7 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
       {affectedRecs.length > 0 && (
         <div>
           <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Applicable Wyman Report Recommendations</div>
+          <HowToRead id="act167.recGauges" className="mb-3" />
           <div className="space-y-2">
             {affectedRecs.map((rec) => (
               <div key={rec.id} className="bg-white border border-slate-200 rounded-xl p-4">

@@ -94,7 +94,7 @@ export default function InvestmentSequencingCheck({ deals }: { deals: Deal[] }) 
               return (
                 <div
                   key={id}
-                  className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3"
+                  className="flex flex-col sm:flex-row items-start gap-2 sm:gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3"
                 >
                   <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 bg-amber-100 border border-amber-300 rounded px-2 py-1 shrink-0">
                     Ahead of sequence
@@ -112,7 +112,7 @@ export default function InvestmentSequencingCheck({ deals }: { deals: Deal[] }) 
             {clear.map((id) => (
               <div
                 key={id}
-                className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3"
+                className="flex flex-col sm:flex-row items-start gap-2 sm:gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3"
               >
                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 bg-emerald-100 border border-emerald-300 rounded px-2 py-1 shrink-0">
                   In sequence

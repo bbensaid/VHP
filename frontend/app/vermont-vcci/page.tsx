@@ -168,7 +168,7 @@ export default function VermontVCCIPage() {
 
         {/* Risk tier table */}
         <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-xs">
+          <table className="w-full min-w-[640px] text-xs">
             <thead>
               <tr className="bg-slate-900 text-white">
                 <th className="text-left px-4 py-3 font-bold">Tier</th>

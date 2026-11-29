@@ -157,3 +157,18 @@
   background: #e8f0fb;
   color: #1b3a6b;
 }
+
+/* Phones: not every generated table sits in a .table-wrap, so the table itself scrolls
+   sideways inside the page, and cells keep a readable width instead of collapsing into
+   one-word columns (site sweep 2026-11-28: /read chapters 3–11 ran 26–182px off screen). */
+@media (max-width: 640px) {
+  .book-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .book-prose th,
+  .book-prose td {
+    min-width: 9rem;
+  }
+}

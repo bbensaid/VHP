@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   HOSPITALS, RECOMMENDATIONS, PILLARS,
   CATEGORY_LABELS, CATEGORY_COLORS,
@@ -94,6 +95,8 @@ export function ScenarioBuilder({ selected, onToggle, onSelectAll, onClearAll, o
           ))}
         </div>
       </StickyOutputPanel>
+
+      <HowToRead id="act167.scenario" />
 
       {/* Recommendation Checklist */}
       {categories.map((cat) => {

@@ -649,8 +649,9 @@ function CEADatabase() {
         ))}
       </div>
 
-      {/* Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      {/* Table — scrolls sideways on phones; 12 columns at 390px crushed each study to ~65px. */}
+      <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+        <div className="min-w-[760px]">
         {/* Header */}
         <div className="grid grid-cols-12 text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-50 border-b border-slate-200 px-4 py-2.5">
           <button className="col-span-4 flex items-center gap-1 text-left hover:text-indigo-700 transition-colors" onClick={() => handleSort("title")}>
@@ -710,6 +711,7 @@ function CEADatabase() {
               </div>
             </div>
           ); })}
+        </div>
         </div>
       </div>
       <p className="text-[11px] text-slate-500 leading-relaxed">

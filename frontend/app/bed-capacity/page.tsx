@@ -477,8 +477,9 @@ const REPAT_ALGOS: AlgoDef<RepatAlgoId>[] = [
 function bedColor(avail: number, total: number) {
   if (total === 0) return "#B4B2A9";
   const pct = avail / total;
-  if (pct > 0.2) return "#639922";
-  if (pct > 0.05) return "#BA7517";
+  // One scale across the page and the site ticker (lib/ticker.ts): 25%+ green, 10–24% amber, <10% red.
+  if (pct >= 0.25) return "#639922";
+  if (pct >= 0.10) return "#BA7517";
   return "#E24B4A";
 }
 
@@ -505,8 +506,8 @@ function overallStatus(h: Hospital): { cls: keyof typeof STATUS_STYLES; label: s
       if (p < minPct) minPct = p;
     }
   });
-  if (minPct > 0.2) return { cls: "green", label: "Capacity available" };
-  if (minPct > 0.05) return { cls: "amber", label: "Capacity limited" };
+  if (minPct >= 0.25) return { cls: "green", label: "Capacity available" };
+  if (minPct >= 0.10) return { cls: "amber", label: "Capacity limited" };
   return { cls: "red", label: "Near capacity" };
 }
 
@@ -666,9 +667,9 @@ function CapacityGrid() {
       {/* Legend */}
       <div className="flex gap-4 mb-3 flex-wrap">
         {[
-          { bg: "bg-[#EAF3DE]", border: "border-[#B8DFA0]", text: "text-[#2A5A0A]", label: "Available (>20%)" },
-          { bg: "bg-[#FEF3C7]", border: "border-[#FAC775]",  text: "text-[#854F0B]", label: "Limited (5–20%)" },
-          { bg: "bg-[#FCEBEB]", border: "border-[#F5B5B5]",  text: "text-[#A32D2D]", label: "Critical (<5%)" },
+          { bg: "bg-[#EAF3DE]", border: "border-[#B8DFA0]", text: "text-[#2A5A0A]", label: "Available (25%+)" },
+          { bg: "bg-[#FEF3C7]", border: "border-[#FAC775]",  text: "text-[#854F0B]", label: "Limited (10–24%)" },
+          { bg: "bg-[#FCEBEB]", border: "border-[#F5B5B5]",  text: "text-[#A32D2D]", label: "Critical (<10%)" },
         ].map((l) => (
           <div key={l.label} className={`flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${l.bg} ${l.border} ${l.text}`}>
             {l.label}
@@ -1196,9 +1197,9 @@ function LiveCapacityGrid({ liveData, onUpdate, onFlag }: {
       {/* Legend */}
       <div className="flex gap-4 mb-3 flex-wrap">
         {[
-          { bg: "bg-[#EAF3DE]", border: "border-[#B8DFA0]", text: "text-[#2A5A0A]", label: "Available (>20%)" },
-          { bg: "bg-[#FEF3C7]", border: "border-[#FAC775]",  text: "text-[#854F0B]", label: "Limited (5–20%)" },
-          { bg: "bg-[#FCEBEB]", border: "border-[#F5B5B5]",  text: "text-[#A32D2D]", label: "Critical (<5%)" },
+          { bg: "bg-[#EAF3DE]", border: "border-[#B8DFA0]", text: "text-[#2A5A0A]", label: "Available (25%+)" },
+          { bg: "bg-[#FEF3C7]", border: "border-[#FAC775]",  text: "text-[#854F0B]", label: "Limited (10–24%)" },
+          { bg: "bg-[#FCEBEB]", border: "border-[#F5B5B5]",  text: "text-[#A32D2D]", label: "Critical (<10%)" },
         ].map((l) => (
           <div key={l.label} className={`flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${l.bg} ${l.border} ${l.text}`}>
             {l.label}

@@ -94,7 +94,8 @@ test("Academy lessons: Next updates the address; Back returns to the previous le
     await box.evaluate((el) => { el.scrollTop = 1200; });
     expect(Math.abs((await pos()) - 1200)).toBeLessThanOrEqual(2);
   }).toPass({ timeout: 60_000 });
-  await page.waitForTimeout(400);
+  // Precondition: the position is stored (a reader reads for seconds; a test acts in milliseconds).
+  await expect.poll(() => page.evaluate((k) => JSON.parse(sessionStorage.getItem("htr-scroll-memory-lesson") || "{}")[k], first), { timeout: 15_000 }).toBe(1200);
 
   await page.getByRole("button", { name: /Next/ }).last().click();
   await expect.poll(() => new URL(page.url()).pathname, { timeout: 15_000 }).not.toBe(first);

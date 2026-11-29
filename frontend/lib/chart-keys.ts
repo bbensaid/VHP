@@ -86,8 +86,7 @@ export const CHART_KEYS = {
     items: [
       "**Demonstration data**: Vermont publishes no real-time bed feed, so counts are illustrative unless a card shows the green “live” dot.",
       "Each card is a hospital. Each row is a unit (ICU, med/surg, behavioral, SNF): the bar's length is **available beds as a share of that unit's beds**, and the figure is available / total.",
-      "Bar colour and the card's status badge use the same scale: **green** above 20% available, **amber** above 5% up to 20%, **red** 5% or less. The badge goes by the hospital's tightest unit.",
-      "The chips across the top are whole-hospital totals and use the site-wide ticker's scale instead: green 25% or more, amber 10–24%, red under 10%. A hospital can therefore be amber at the top and green on its card.",
+      "Bar colour, the card's status badge and the chips across the top all use one scale, the same as the site-wide ticker: **green** 25% or more available, **amber** 10–24%, **red** under 10%. The badge goes by the hospital's tightest unit; the chips count the whole hospital.",
     ],
   },
   "beds.transfer": {
@@ -107,6 +106,52 @@ export const CHART_KEYS = {
       "The order of the list is the priority under the selected rule (top = first). **Most overdue first**: days past the target length of stay. **Bed-confirmed first**: patients whose home hospital has an open bed in the needed unit come first, then by days overdue. **Shortest transfer distance**: shortest drive home first.",
       "**Combined priority**: days overdue × 20, +40 if a home bed is open, plus up to 40 more the shorter the drive home.",
       "Patients and beds are demonstration data.",
+    ],
+  },
+  // ── Act 167 simulator ────────────────────────────────────────────────────────
+  "act167.scenario": {
+    where: "/vermont-act-167/simulator → Scenario builder",
+    chart: "Scenario impact gauges",
+    items: [
+      "Tick the Oliver Wyman / Act 167 recommendations to include. Each recommendation carries an **HTR-assigned impact score, 0–100,** in five areas (Policy & Governance, Technology & Infrastructure, Financial Impact, Equity & Access, Clinical Quality): a judgement of how strongly it moves that area, not a measurement.",
+      "Each **ring** shows the average of those scores across the recommendations you selected; the number in the middle is the average and the ring fills to it. Ring colour: **green** 70 or more, **amber** 45–69, **red** under 45.",
+      "No dollar impact is shown: no published source estimates costs or savings per recommendation.",
+    ],
+  },
+  "act167.hospital": {
+    where: "/vermont-act-167/simulator → Hospital deep-dive",
+    chart: "Simulation outputs (five-dimension analysis) for one hospital",
+    items: [
+      "Pick a hospital, a restructuring option and three sliders (transport investment, telehealth scope, timeline speed). The hospital's admissions, beds, losses, 65+ share and distance to the next hospital are sourced; **every coefficient that turns sliders into outputs is the model's assumption**, there to show direction and trade-offs, not to forecast.",
+      "**Regulatory complexity** = 5 + timeline speed × 0.05, out of 10. **Timeline** = 18 months, shortened by up to 40% at full speed. **Telehealth coverage** is the slider itself.",
+      "**Loss reduction** starts from an assumed figure per option (REH 58%, critical-access 50%, critical-access + mental health 56%, close inpatient 75%), plus up to 8% for speed (less above 70% speed), capped at 95%. The new loss is the hospital's annual loss × (1 − that share); the 2028 line applies it to the projected 2028 loss.",
+      "**Equity risk score** = 2 points per percentage point of residents 65+ above 18%, plus 40 × (km to the next hospital ÷ 60), reduced by transport (up to 65%) and telehealth (up to 20%), raised or lowered 7.5% by timeline speed. Colour: green 30 or less, amber 31–50, red above 50.",
+      "**Transfer safety score** = 100 − transfer risk, where transfer risk = (km to next hospital ÷ 45) × 100, cut by up to 70% with transport investment and moved ±6% by speed. **Psych beds**: the mental-health option converts 72% of beds; REH 15%.",
+    ],
+  },
+  "act167.financial": {
+    where: "/vermont-act-167/simulator → Financial impact (system view)",
+    chart: "Hospital System Financial Trajectory (operating margin per hospital)",
+    items: [
+      "One row per Vermont hospital, worst margin first. The **grey centre line** is a 0% operating margin. A **red bar to the left** is a loss, a **green bar to the right** a surplus; the bar's length is twice the margin, so a ±25% margin reaches the edge. The figure on the right is the margin.",
+      "The badge is HTR's urgency rule: hospitals on Oliver Wyman's at-risk list are **Urgent**; otherwise a 2023 margin below −3% is **Major**, below 0 **Significant**, 0 or above **Modest**.",
+    ],
+  },
+  "act167.financialHospitals": {
+    title: "How to read these hospital cards",
+    where: "/vermont-act-167/simulator → Financial impact (hospital view)",
+    chart: "Hospital-by-hospital losses",
+    items: [
+      "**Current margin** and **current loss/yr** are the hospital's reported figures; **Projected 2028** is Oliver Wyman's FY2028 loss under its 5% expense-growth scenario.",
+      "**Savings potential** and **Improved 2028 loss** read “not estimated”: no published source estimates savings per recommendation, so the model does not invent one.",
+    ],
+  },
+  "act167.recGauges": {
+    where: "/vermont-act-167/simulator → Hospital deep-dive (recommendations for this hospital)",
+    chart: "Small rings beside each recommendation",
+    items: [
+      "One ring per area, in the order Policy & Governance, Technology & Infrastructure, Financial Impact, Equity & Access, Clinical Quality. The number is HTR's 0–100 impact score for that area.",
+      "Ring colour is the **direction** HTR assigns the impact: **green** positive, **amber** mixed, **red** negative. A high number in red means a large negative effect.",
     ],
   },
   // ── RHT Program Review ───────────────────────────────────────────────────────

@@ -173,10 +173,11 @@ export default function VermontAct167Page() {
                 { date: "Jul 7, 2026", event: "CMS letter: the Medicaid hospital global budget is not approved under Global Commitment terms; payments to cease within 60 days" },
                 { date: "Jul 2026", event: "Vermont withdraws from AHEAD after CMS renegotiation cuts the expected EAST Fund from ~$138M to a cap near $10M — before its Cohort 2 performance period (Jan 2028)" },
               ].map((item) => (
-                <div key={item.date} className="flex gap-6 pl-10 relative">
+                <div key={item.date} className="flex flex-col sm:flex-row gap-1 sm:gap-6 pl-10 relative">
                   <div className="absolute left-2.5 top-1 w-3 h-3 rounded-full bg-violet-500 border-2 border-white shadow-sm" />
-                  <div className="w-24 shrink-0 text-xs font-bold text-violet-600 pt-0.5">{item.date}</div>
-                  <div className="text-sm text-slate-700">{item.event}</div>
+                  {/* Phones: date above the event (beside it, the event was crushed to ~100px). */}
+                  <div className="sm:w-24 shrink-0 text-xs font-bold text-violet-600 pt-0.5">{item.date}</div>
+                  <div className="flex-1 min-w-0 text-sm text-slate-700">{item.event}</div>
                 </div>
               ))}
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   HOSPITALS, RECOMMENDATIONS, PILLARS,
   type Hospital, type Recommendation,
@@ -142,6 +143,7 @@ export function FinancialModeling({ selectedRecs }: { selectedRecs: Set<string> 
           {/* System Financial Health Bars */}
           <InfoCard>
             <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">Hospital System Financial Trajectory</div>
+            <HowToRead id="act167.financial" className="mb-4" />
             <div className="space-y-3">
               {HOSPITALS.sort((a, b) => a.operatingMarginPct - b.operatingMarginPct).map((h) => (
                 <div key={h.id} className="flex items-center gap-3">
@@ -201,6 +203,7 @@ export function FinancialModeling({ selectedRecs }: { selectedRecs: Set<string> 
       {/* Hospital-by-Hospital */}
       {view === "hospital" && (
         <div className="space-y-2">
+          <HowToRead id="act167.financialHospitals" />
           {hospitalFinancials.sort((a, b) => a.operatingMarginPct - b.operatingMarginPct).map((h) => (
             <div key={h.id} className={`border rounded-xl p-4 ${h.urgency === "urgent" ? "border-red-200 bg-red-50" : h.urgency === "major" ? "border-orange-200 bg-orange-50" : "border-slate-200 bg-white"}`}>
               <div className="flex items-start justify-between">
@@ -227,12 +230,14 @@ export function FinancialModeling({ selectedRecs }: { selectedRecs: Set<string> 
                   <div className="text-sm font-black text-orange-600">${h.projectedLoss2028M}M</div>
                   <div className="text-[9px] text-slate-500">Projected 2028</div>
                 </div>
+                {/* No published source estimates savings per recommendation (the data carries none), so
+                    "+$0.0M" read as "the reforms save nothing". Shown as not estimated until a sourced figure exists. */}
                 <div>
-                  <div className="text-sm font-black text-emerald-600">+${h.cumulativeSavings.toFixed(1)}M</div>
+                  <div className={`text-sm font-black ${h.cumulativeSavings > 0 ? "text-emerald-600" : "text-slate-400"}`}>{h.cumulativeSavings > 0 ? `+$${h.cumulativeSavings.toFixed(1)}M` : "not estimated"}</div>
                   <div className="text-[9px] text-slate-500">Savings potential</div>
                 </div>
                 <div>
-                  <div className="text-sm font-black text-blue-600">${h.improvedLoss.toFixed(1)}M</div>
+                  <div className={`text-sm font-black ${h.cumulativeSavings > 0 ? "text-blue-600" : "text-slate-400"}`}>{h.cumulativeSavings > 0 ? `$${h.improvedLoss.toFixed(1)}M` : "not estimated"}</div>
                   <div className="text-[9px] text-slate-500">Improved 2028 loss</div>
                 </div>
               </div>
