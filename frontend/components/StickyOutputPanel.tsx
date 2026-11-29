@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ChevronUpIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 
 type Mode = "top" | "bottom" | "bottom-collapsible";
@@ -25,6 +25,23 @@ export function StickyOutputPanel({
   show = true,
 }: StickyOutputPanelProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  // Line the fixed panel up with the page's content column (fixed 2026-11-29): spanning the whole
+  // window, its edges slid under the open left navigation and AI Analyst sidebars and were cut off.
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null);
+  useEffect(() => {
+    if (!show || mode === "top") return;
+    const main = document.querySelector("#app-scroll main") as HTMLElement | null;
+    if (!main) return;
+    const measure = () => {
+      const r = main.getBoundingClientRect();
+      setBox(window.innerWidth < 768 ? null : { left: r.left, width: r.width });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(main);
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
+  }, [show, mode]);
 
   if (!show) return null;
 
@@ -43,7 +60,10 @@ export function StickyOutputPanel({
   const showFull = !isCollapsible || !collapsed;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 px-2 sm:px-4 pb-2 sm:pb-4 pointer-events-none">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-30 px-2 sm:px-4 pb-2 sm:pb-4 pointer-events-none"
+      style={box ? { left: box.left, right: "auto", width: box.width } : undefined}
+    >
       <div className={`max-w-7xl mx-auto pointer-events-auto ${className}`}>
         <div className="bg-blue-50 border border-blue-200 rounded-xl shadow-lg">
           {isCollapsible && (

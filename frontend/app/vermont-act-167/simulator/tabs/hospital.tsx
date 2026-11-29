@@ -172,6 +172,7 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
       {/* Simulation Outputs — pinned to viewport so the live 5-pillar
           analysis remains visible as the user scrolls through the
           recommendations list below. */}
+      <HowToRead id="act167.hospital" />
       <StickyOutputPanel
         mode="bottom-collapsible"
         defaultCollapsed={false}
@@ -188,7 +189,6 @@ export function HospitalDeepDive({ selectedRecs }: { selectedRecs: Set<string> }
         }
       >
         <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Simulation Outputs — Five Pillars + the Equity Imperative</div>
-        <HowToRead id="act167.hospital" className="mb-3" />
         {/* The book's five pillars in execution order; Equity is a separate test below (aligned 2026-11-29). */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           {/* Policy */}

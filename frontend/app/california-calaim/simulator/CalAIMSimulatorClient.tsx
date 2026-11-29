@@ -275,7 +275,7 @@ export default function CalAIMSimulatorClient() {
                 </div>
 
                 <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
-                  <ScoreGauge score={equityScore} color="text-violet-700" />
+                  <div className="shrink-0"><ScoreGauge score={equityScore} color="text-violet-700" /></div>
                   <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
                 </div>
               </div>
@@ -451,7 +451,7 @@ export default function CalAIMSimulatorClient() {
             </div>
 
             <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
-              <ScoreGauge score={equityScore} color="text-violet-700" />
+              <div className="shrink-0"><ScoreGauge score={equityScore} color="text-violet-700" /></div>
               <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
             </div>
           </div>
