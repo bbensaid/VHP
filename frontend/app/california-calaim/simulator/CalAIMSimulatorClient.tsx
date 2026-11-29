@@ -17,7 +17,9 @@ import { StickyOutputPanel } from '@/components/StickyOutputPanel'
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
-type PillarKey = 'policy' | 'financial' | 'equity' | 'clinical'
+// The book's five pillars in execution order; Equity is the Equity Imperative test, kept apart and never
+// averaged in (aligned with the book 2026-11-29; Technology and Operations scores added then by HTR).
+type PillarKey = 'policy' | 'technology' | 'economics' | 'clinical' | 'operations'
 
 interface ManagedCarePlan {
   id: string
@@ -37,7 +39,7 @@ interface CalAIMRecommendation {
   id: string
   title: string
   category: 'ecm' | 'community-supports' | 'payment' | 'equity' | 'data'
-  pillarScores: Record<PillarKey, number>
+  pillarScores: Record<PillarKey, number> & { equity: number }
   implementationComplexity: number
   annualCostM: number
   annualSavingsM: number
@@ -58,58 +60,59 @@ const RECOMMENDATIONS: CalAIMRecommendation[] = [
   {
     id: 'ecm-launch', title: 'Enhanced Care Management Program Launch',
     category: 'ecm', status: 'required', timelineMonths: 12,
-    pillarScores: { policy: 75, financial: 60, equity: 85, clinical: 80 },
+    pillarScores: { policy: 75, technology: 60, economics: 60, clinical: 80, operations: 85, equity: 85 },
     implementationComplexity: 72, annualCostM: 340, annualSavingsM: 480,
   },
   {
     id: 'comm-supports', title: 'Community Supports Benefits Implementation',
     category: 'community-supports', status: 'required', timelineMonths: 18,
-    pillarScores: { policy: 80, financial: 55, equity: 90, clinical: 70 },
+    pillarScores: { policy: 80, technology: 45, economics: 55, clinical: 70, operations: 80, equity: 90 },
     implementationComplexity: 78, annualCostM: 520, annualSavingsM: 390,
   },
   {
     id: 'pop-health', title: 'Population Health Management Platform',
     category: 'data', status: 'required', timelineMonths: 24,
-    pillarScores: { policy: 65, financial: 70, equity: 75, clinical: 85 },
+    pillarScores: { policy: 65, technology: 90, economics: 70, clinical: 85, operations: 60, equity: 75 },
     implementationComplexity: 65, annualCostM: 180, annualSavingsM: 260,
   },
   {
     id: 'whole-person', title: 'Whole-Person Care Integration (BH + Physical)',
     category: 'ecm', status: 'required', timelineMonths: 30,
-    pillarScores: { policy: 70, financial: 50, equity: 80, clinical: 90 },
+    pillarScores: { policy: 70, technology: 65, economics: 50, clinical: 90, operations: 75, equity: 80 },
     implementationComplexity: 85, annualCostM: 420, annualSavingsM: 580,
   },
   {
     id: 'housing-nav', title: 'Housing Navigation & Tenancy Support',
     category: 'community-supports', status: 'optional', timelineMonths: 18,
-    pillarScores: { policy: 60, financial: 45, equity: 95, clinical: 65 },
+    pillarScores: { policy: 60, technology: 35, economics: 45, clinical: 65, operations: 75, equity: 95 },
     implementationComplexity: 70, annualCostM: 290, annualSavingsM: 210,
   },
   {
     id: 'payment-reform', title: 'Capitation-Based Payment Reform',
     category: 'payment', status: 'required', timelineMonths: 12,
-    pillarScores: { policy: 85, financial: 80, equity: 55, clinical: 60 },
+    pillarScores: { policy: 85, technology: 55, economics: 80, clinical: 60, operations: 60, equity: 55 },
     implementationComplexity: 60, annualCostM: 95, annualSavingsM: 340,
   },
   {
     id: 'data-exchange', title: 'Real-Time Data Exchange & EDIE Integration',
     category: 'data', status: 'optional', timelineMonths: 24,
-    pillarScores: { policy: 70, financial: 65, equity: 60, clinical: 88 },
+    pillarScores: { policy: 70, technology: 95, economics: 65, clinical: 88, operations: 50, equity: 60 },
     implementationComplexity: 55, annualCostM: 140, annualSavingsM: 220,
   },
   {
     id: 'rural-equity', title: 'Rural & Frontier County Equity Strategy',
     category: 'equity', status: 'optional', timelineMonths: 18,
-    pillarScores: { policy: 65, financial: 40, equity: 98, clinical: 70 },
+    pillarScores: { policy: 65, technology: 60, economics: 40, clinical: 70, operations: 70, equity: 98 },
     implementationComplexity: 80, annualCostM: 160, annualSavingsM: 120,
   },
 ]
 
 const PILLARS: { key: PillarKey; label: string; color: string; bg: string }[] = [
-  { key: 'policy',   label: 'Policy Alignment',    color: 'text-blue-700', bg: 'bg-blue-100' },
-  { key: 'financial', label: 'Financial Sustainability', color: 'text-emerald-700', bg: 'bg-emerald-100' },
-  { key: 'equity',   label: 'Health Equity',        color: 'text-violet-700',   bg: 'bg-violet-100' },
-  { key: 'clinical', label: 'Clinical Quality',     color: 'text-red-700',  bg: 'bg-red-100' },
+  { key: 'policy',     label: 'Policy',     color: 'text-blue-700',    bg: 'bg-blue-100' },
+  { key: 'technology', label: 'Technology', color: 'text-indigo-700',  bg: 'bg-indigo-100' },
+  { key: 'economics',  label: 'Economics',  color: 'text-emerald-700', bg: 'bg-emerald-100' },
+  { key: 'clinical',   label: 'Clinical',   color: 'text-red-700',     bg: 'bg-red-100' },
+  { key: 'operations', label: 'Operations', color: 'text-amber-700',   bg: 'bg-amber-100' },
 ]
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -150,9 +153,10 @@ export default function CalAIMSimulatorClient() {
   const selected = RECOMMENDATIONS.filter(r => selectedRecs.includes(r.id))
   const plan = PLANS.find(p => p.id === selectedPlan)!
 
+  const equityScore = selected.length ? Math.round(selected.reduce((s, r) => s + r.pillarScores.equity, 0) / selected.length) : 0
   const pillarScores = useMemo((): Record<PillarKey, number> => {
-    if (selected.length === 0) return { policy: 0, financial: 0, equity: 0, clinical: 0 }
-    const keys: PillarKey[] = ['policy', 'financial', 'equity', 'clinical']
+    if (selected.length === 0) return { policy: 0, technology: 0, economics: 0, clinical: 0, operations: 0 }
+    const keys: PillarKey[] = ['policy', 'technology', 'economics', 'clinical', 'operations']
     return Object.fromEntries(
       keys.map(k => [k, Math.round(selected.reduce((s, r) => s + r.pillarScores[k], 0) / selected.length)])
     ) as Record<PillarKey, number>
@@ -261,13 +265,18 @@ export default function CalAIMSimulatorClient() {
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-4">Pillar Scores</h3>
                 <HowToRead id="calaim.scores" className="mb-4" />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-3 gap-4">
                   {PILLARS.map(p => (
                     <div key={p.key} className="flex flex-col items-center gap-1">
                       <ScoreGauge score={pillarScores[p.key]} color={p.color} />
                       <span className={`text-[10px] font-bold text-center leading-tight ${p.color}`}>{p.label}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
+                  <ScoreGauge score={equityScore} color="text-violet-700" />
+                  <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
                 </div>
               </div>
 
@@ -432,13 +441,18 @@ export default function CalAIMSimulatorClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Pillar Scores</h3>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-5 gap-2">
               {PILLARS.map(p => (
                 <div key={p.key} className="flex flex-col items-center gap-1">
                   <ScoreGauge score={pillarScores[p.key]} color={p.color} />
                   <span className={`text-[10px] font-bold text-center leading-tight ${p.color}`}>{p.label}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
+              <ScoreGauge score={equityScore} color="text-violet-700" />
+              <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-sm">

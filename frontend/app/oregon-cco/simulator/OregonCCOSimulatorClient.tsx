@@ -6,7 +6,9 @@ import Link from 'next/link'
 import { CheckCircleIcon, ExclamationTriangleIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 import { StickyOutputPanel } from '@/components/StickyOutputPanel'
 
-type PillarKey = 'policy' | 'financial' | 'equity' | 'clinical'
+// The book's five pillars in execution order; Equity is the Equity Imperative test, kept apart and never
+// averaged in (aligned with the book 2026-11-29; Technology and Operations scores added then by HTR).
+type PillarKey = 'policy' | 'technology' | 'economics' | 'clinical' | 'operations'
 
 interface CCO {
   id: string
@@ -26,7 +28,7 @@ interface CCORecommendation {
   id: string
   title: string
   category: 'global-budget' | 'equity' | 'bh' | 'chw' | 'data' | 'payment'
-  pillarScores: Record<PillarKey, number>
+  pillarScores: Record<PillarKey, number> & { equity: number }
   implementationComplexity: number
   annualCostM: number
   annualSavingsM: number
@@ -44,21 +46,22 @@ const CCOS: CCO[] = [
 ]
 
 const RECOMMENDATIONS: CCORecommendation[] = [
-  { id: 'equity-metrics', title: 'Enhanced Equity Performance Metrics', category: 'equity', status: 'required', timelineMonths: 12, pillarScores: { policy: 80, financial: 55, equity: 95, clinical: 70 }, implementationComplexity: 65, annualCostM: 28, annualSavingsM: 15 },
-  { id: 'bh-integration', title: 'Full Physical-Behavioral-Oral Health Integration', category: 'bh', status: 'required', timelineMonths: 36, pillarScores: { policy: 75, financial: 60, equity: 80, clinical: 90 }, implementationComplexity: 88, annualCostM: 145, annualSavingsM: 210 },
-  { id: 'chw-workforce', title: 'Statewide CHW Workforce Infrastructure', category: 'chw', status: 'required', timelineMonths: 24, pillarScores: { policy: 70, financial: 50, equity: 92, clinical: 75 }, implementationComplexity: 72, annualCostM: 88, annualSavingsM: 65 },
-  { id: 'global-budget-reform', title: 'Global Budget Growth Methodology (current cap: 3.4%/member/yr)', category: 'global-budget', status: 'required', timelineMonths: 12, pillarScores: { policy: 85, financial: 78, equity: 60, clinical: 65 }, implementationComplexity: 55, annualCostM: 12, annualSavingsM: 180 },
-  { id: 'downside-risk', title: 'Value-Based Payment Targets (CCO 2.0 goal: 70% of provider payments)', category: 'payment', status: 'required', timelineMonths: 18, pillarScores: { policy: 88, financial: 70, equity: 55, clinical: 60 }, implementationComplexity: 70, annualCostM: 8, annualSavingsM: 95 },
-  { id: 'rural-equity', title: 'Rural & Frontier CCO Equity Strategy', category: 'equity', status: 'optional', timelineMonths: 24, pillarScores: { policy: 65, financial: 40, equity: 98, clinical: 68 }, implementationComplexity: 80, annualCostM: 55, annualSavingsM: 30 },
-  { id: 'sdoh-screening', title: 'Universal SDOH Screening', category: 'chw', status: 'required', timelineMonths: 18, pillarScores: { policy: 72, financial: 48, equity: 88, clinical: 78 }, implementationComplexity: 62, annualCostM: 42, annualSavingsM: 58 },
-  { id: 'data-platform', title: 'Shared CCO Data & Analytics Platform', category: 'data', status: 'optional', timelineMonths: 30, pillarScores: { policy: 68, financial: 72, equity: 65, clinical: 85 }, implementationComplexity: 58, annualCostM: 65, annualSavingsM: 90 },
+  { id: 'equity-metrics', title: 'Enhanced Equity Performance Metrics', category: 'equity', status: 'required', timelineMonths: 12, pillarScores: { policy: 80, technology: 70, economics: 55, clinical: 70, operations: 55, equity: 95 }, implementationComplexity: 65, annualCostM: 28, annualSavingsM: 15 },
+  { id: 'bh-integration', title: 'Full Physical-Behavioral-Oral Health Integration', category: 'bh', status: 'required', timelineMonths: 36, pillarScores: { policy: 75, technology: 65, economics: 60, clinical: 90, operations: 80, equity: 80 }, implementationComplexity: 88, annualCostM: 145, annualSavingsM: 210 },
+  { id: 'chw-workforce', title: 'Statewide CHW Workforce Infrastructure', category: 'chw', status: 'required', timelineMonths: 24, pillarScores: { policy: 70, technology: 35, economics: 50, clinical: 75, operations: 92, equity: 92 }, implementationComplexity: 72, annualCostM: 88, annualSavingsM: 65 },
+  { id: 'global-budget-reform', title: 'Global Budget Growth Methodology (current cap: 3.4%/member/yr)', category: 'global-budget', status: 'required', timelineMonths: 12, pillarScores: { policy: 85, technology: 50, economics: 78, clinical: 65, operations: 55, equity: 60 }, implementationComplexity: 55, annualCostM: 12, annualSavingsM: 180 },
+  { id: 'downside-risk', title: 'Value-Based Payment Targets (CCO 2.0 goal: 70% of provider payments)', category: 'payment', status: 'required', timelineMonths: 18, pillarScores: { policy: 88, technology: 60, economics: 70, clinical: 60, operations: 60, equity: 55 }, implementationComplexity: 70, annualCostM: 8, annualSavingsM: 95 },
+  { id: 'rural-equity', title: 'Rural & Frontier CCO Equity Strategy', category: 'equity', status: 'optional', timelineMonths: 24, pillarScores: { policy: 65, technology: 60, economics: 40, clinical: 68, operations: 70, equity: 98 }, implementationComplexity: 80, annualCostM: 55, annualSavingsM: 30 },
+  { id: 'sdoh-screening', title: 'Universal SDOH Screening', category: 'chw', status: 'required', timelineMonths: 18, pillarScores: { policy: 72, technology: 65, economics: 48, clinical: 78, operations: 75, equity: 88 }, implementationComplexity: 62, annualCostM: 42, annualSavingsM: 58 },
+  { id: 'data-platform', title: 'Shared CCO Data & Analytics Platform', category: 'data', status: 'optional', timelineMonths: 30, pillarScores: { policy: 68, technology: 95, economics: 72, clinical: 85, operations: 55, equity: 65 }, implementationComplexity: 58, annualCostM: 65, annualSavingsM: 90 },
 ]
 
 const PILLARS: { key: PillarKey; label: string; color: string }[] = [
-  { key: 'policy',    label: 'Policy',    color: 'text-blue-700' },
-  { key: 'financial', label: 'Financial', color: 'text-emerald-700' },
-  { key: 'equity',    label: 'Equity',    color: 'text-violet-700' },
-  { key: 'clinical',  label: 'Clinical',  color: 'text-red-700' },
+  { key: 'policy',     label: 'Policy',     color: 'text-blue-700' },
+  { key: 'technology', label: 'Technology', color: 'text-indigo-700' },
+  { key: 'economics',  label: 'Economics',  color: 'text-emerald-700' },
+  { key: 'clinical',   label: 'Clinical',   color: 'text-red-700' },
+  { key: 'operations', label: 'Operations', color: 'text-amber-700' },
 ]
 
 const CAT_LABELS: Record<string, string> = {
@@ -90,10 +93,11 @@ export default function OregonCCOSimulatorClient() {
   const selected = RECOMMENDATIONS.filter(r => selectedRecs.includes(r.id))
   const cco = CCOS.find(c => c.id === selectedCCO)!
 
+  const equityScore = selected.length ? Math.round(selected.reduce((s, r) => s + r.pillarScores.equity, 0) / selected.length) : 0
   const pillarScores = useMemo((): Record<PillarKey, number> => {
-    if (!selected.length) return { policy: 0, financial: 0, equity: 0, clinical: 0 }
+    if (!selected.length) return { policy: 0, technology: 0, economics: 0, clinical: 0, operations: 0 }
     return Object.fromEntries(
-      (['policy', 'financial', 'equity', 'clinical'] as PillarKey[]).map(k => [
+      (['policy', 'technology', 'economics', 'clinical', 'operations'] as PillarKey[]).map(k => [
         k, Math.round(selected.reduce((s, r) => s + r.pillarScores[k], 0) / selected.length)
       ])
     ) as Record<PillarKey, number>
@@ -181,13 +185,18 @@ export default function OregonCCOSimulatorClient() {
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-4">Pillar Scores</h3>
                 <HowToRead id="calaim.scores" className="mb-4" />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-3 gap-4">
                   {PILLARS.map(p => (
                     <div key={p.key} className="flex flex-col items-center gap-1">
                       <ScoreGauge score={pillarScores[p.key]} />
                       <span className={`text-[10px] font-bold ${p.color}`}>{p.label}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
+                  <ScoreGauge score={equityScore} />
+                  <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 text-sm">
@@ -330,13 +339,18 @@ export default function OregonCCOSimulatorClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Pillar Scores</h3>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-5 gap-2">
               {PILLARS.map(p => (
                 <div key={p.key} className="flex flex-col items-center gap-1">
                   <ScoreGauge score={pillarScores[p.key]} />
                   <span className={`text-[10px] font-bold text-center leading-tight ${p.color}`}>{p.label}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-3 flex items-center gap-3 rounded-lg bg-violet-50 border border-violet-200 px-3 py-2">
+              <ScoreGauge score={equityScore} />
+              <p className="text-[11px] text-violet-800 leading-snug"><strong>Equity Imperative</strong> — is it just? A test of the selected initiatives, not a pillar; never averaged into the five.</p>
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-sm">

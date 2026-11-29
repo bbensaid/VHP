@@ -218,7 +218,7 @@ export const CHART_KEYS = {
     where: "/california-calaim/simulator and /oregon-cco/simulator (Pillar Scores and timeline)",
     chart: "Pillar score rings, cost/savings/complexity and the implementation timeline",
     items: [
-      "Each initiative you select carries HTR-assigned scores, 0–100, for four areas (Policy, Financial, Equity, Clinical). Each **ring** is the average across the initiatives you selected; the number is that average. Ring colour: **green** 70 or more, **amber** 50–69, **red** under 50. These scores, and every cost, savings, complexity and plan figure, are illustrative model assumptions, not DHCS or OHA estimates.",
+      "Each initiative carries HTR-assigned scores, 0–100, for the book's five pillars (Policy, Technology, Economics, Clinical, Operations) and for the Equity Imperative. Each **ring** is the average across the initiatives you selected; the number is that average. Ring colour: **green** 70 or more, **amber** 50–69, **red** under 50. The **Equity** ring sits in its own row: a test of the selection, never averaged into the five. Technology and Operations scores were added on 2026-11-29 when the simulators were aligned with the book. These scores, and every cost, savings, complexity and plan figure, are illustrative model assumptions, not DHCS or OHA estimates.",
       "**Net** = the selected initiatives' assumed annual savings minus their assumed annual cost. **Complexity** is the average of their assumed implementation complexity (0–100).",
       "In the timeline, each bar is one selected initiative's assumed months to implement, relative to the longest one selected (full bar).",
     ],
