@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { RHT_STATES, rhtState, stateNotes, CMS_DOCS, usd, usdM, pct, change } from "@/lib/rht-review";
 import { Ext, Section, Stat, SourceNote, StatusPill } from "@/components/rht-review/ui";
 import VermontYear1Review from "@/components/rht-review/VermontYear1Review";
-import { StateCategoryBars, ThemeChips, PillarBar, PillarLegend, stateReadout } from "@/components/rht-review/CompareCharts";
+import { StateCategoryBars, ThemeChips, PillarBar, PillarLegend, PillarMixKey, stateReadout } from "@/components/rht-review/CompareCharts";
 import { compareFor } from "@/lib/rht-compare";
 import Recipients, { loadRecipients } from "@/components/rht-review/Recipients";
 
@@ -42,11 +42,12 @@ export default async function RhtStatePage({ params }: { params: Promise<{ state
               <div className="text-xs font-black uppercase tracking-widest text-slate-500">Five-pillar mix (HTR analysis)</div>
               <PillarBar dollars={vc.pillarDollars} height="h-4" />
             </div>
-            <div className="mt-2"><PillarLegend /></div>
+            <div className="mt-2"><PillarLegend dollars={vc.pillarDollars} /></div>
+            <PillarMixKey name="Vermont" />
             <div className="mt-6"><ThemeChips c={vc} /></div>
             <SourceNote>
               Computed from <Ext href={CMS_DOCS.obligated.url}>{CMS_DOCS.obligated.label}</Ext>, <Ext href={CMS_DOCS.snapshot.url}>{CMS_DOCS.snapshot.label}</Ext>, the CMS award tables and Vermont&apos;s CMS project abstract (December 2025).
-              CMS&apos;s category figures are state-reported obligations through July 31, 2026, a narrower measure than the signed agreements reviewed above; the black tick on each bar is the national share.
+              CMS&apos;s category figures are state-reported obligations through July 31, 2026, a narrower measure than the signed agreements reviewed above.
               Theme chips are keyword tags from the abstract, not budget commitments.{" "}
               <Link href="/rht-review#compare" className="underline text-teal-700">Compare all 50 states →</Link>
             </SourceNote>
@@ -90,7 +91,8 @@ export default async function RhtStatePage({ params }: { params: Promise<{ state
           <div className="text-xs font-black uppercase tracking-widest text-slate-500">Five-pillar mix (HTR analysis)</div>
           <PillarBar dollars={c.pillarDollars} height="h-4" />
         </div>
-        <div className="mt-2"><PillarLegend /></div>
+        <div className="mt-2"><PillarLegend dollars={c.pillarDollars} /></div>
+        {c.categorized > 0 && <PillarMixKey name={s.state} />}
         {c.initiatives.length > 0 && (
           <div className="mt-6">
             <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">By {s.state}&apos;s own initiatives, as CMS lists them</div>
@@ -107,7 +109,7 @@ export default async function RhtStatePage({ params }: { params: Promise<{ state
           </div>
         )}
         {c.cmsTypos.length > 0 && <SourceNote>CMS&apos;s report prints {c.cmsTypos.map((t) => `“$${t.printed}” for ${t.label}`).join("; ")}, which is not a valid amount; this review uses the sum of the itemized lines beneath it ({c.cmsTypos.map((t) => usd(t.usedBulletSum, 2)).join("; ")}).</SourceNote>}
-        <SourceNote>Categories and initiative amounts as printed in <Ext href={CMS_DOCS.obligated.url}>{CMS_DOCS.obligated.label}</Ext> (state-reported, as of July 31, 2026). The black tick on each bar is the national share of that category.</SourceNote>
+        <SourceNote>Categories and initiative amounts as printed in <Ext href={CMS_DOCS.obligated.url}>{CMS_DOCS.obligated.label}</Ext> (state-reported, as of July 31, 2026).</SourceNote>
       </Section>
 
       {rec && (

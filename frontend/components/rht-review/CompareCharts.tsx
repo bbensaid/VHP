@@ -2,19 +2,39 @@
 // planned-theme chips and the computed state read-out. All figures come from lib/rht-compare.ts.
 import { PILLARS } from "@/lib/taxonomy/pillars";
 import { CATEGORIES, NATIONAL, COMPARE, THEMES, PILLAR_LABEL, rankOf, type StateCompare, type PillarKey } from "@/lib/rht-compare";
+import HowToRead, { TickMark } from "@/components/ui/HowToRead";
 
 const pillarHex = (k: PillarKey) => PILLARS.find((p) => p.id === k)?.hex ?? "#64748b";
 const M = (n: number, d = 1) => `$${(n / 1e6).toFixed(d)}M`;
 const B = (n: number, d = 2) => `$${(n / 1e9).toFixed(d)}B`;
 const P = (x: number, d = 0) => `${(x * 100).toFixed(d)}%`;
 
-export function PillarLegend() {
+/** Pillar colour key. With `dollars`, each entry also prints its share, so the mix bar can be read without hovering. */
+export function PillarLegend({ dollars }: { dollars?: Record<string, number> } = {}) {
+  const tot = dollars ? Object.values(dollars).reduce((a, b) => a + b, 0) : 0;
   return (
     <div className="flex flex-wrap gap-4 text-[11px] text-slate-600 dark:text-slate-300">
       {(["technology", "economics", "clinical", "operations"] as PillarKey[]).map((k) => (
-        <span key={k} className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm" style={{ background: pillarHex(k) }} />{PILLAR_LABEL[k]}</span>
+        <span key={k} className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm" style={{ background: pillarHex(k) }} />{PILLAR_LABEL[k]}
+          {dollars && tot > 0 && <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">{P((dollars[k] ?? 0) / tot)}</span>}
+        </span>
       ))}
     </div>
+  );
+}
+
+/** Which CMS categories make up each pillar — printed, so the "HTR analysis" mapping is not a black box. */
+const PILLAR_MAP_TEXT = (["technology", "economics", "clinical", "operations"] as PillarKey[])
+  .map((k) => `${PILLAR_LABEL[k]} = ${CATEGORIES.filter((c) => c.pillar === k).map((c) => c.key).join(", ")}`).join("; ");
+
+/** Key for the five-pillar mix bar. */
+export function PillarMixKey({ name }: { name: string }) {
+  return (
+    <HowToRead title="How to read the five-pillar mix" className="mt-3" items={[
+      <>The same categorized dollars as the chart above, regrouped by the book&apos;s pillars. The segments add up to 100%; the percentage after each pillar in the key is its share of {name}&apos;s categorized dollars.</>,
+      <>Each CMS category is assigned to one pillar (HTR&apos;s mapping): {PILLAR_MAP_TEXT}.</>,
+      <>Policy never appears: none of CMS&apos;s spending categories is a policy category.</>,
+    ]} />
   );
 }
 
@@ -38,6 +58,11 @@ export function NationalUses() {
         ))}
       </div>
       <div className="mt-4"><PillarLegend /></div>
+      <HowToRead className="mt-4" items={[
+        <>Each row is one of CMS&apos;s spending categories. Bar length compares the categories with each other: the longest bar is the category with the most dollars nationally.</>,
+        <>On the right: the dollars all states reported in that category, and how many of the 50 states reported any.</>,
+        <>Bar colour is the book&apos;s pillar the category belongs to (key above). Figures are state-reported dollars put to work through July 31, 2026, as printed by CMS.</>,
+      ]} />
     </div>
   );
 }
@@ -63,18 +88,31 @@ export function StateCategoryBars({ c }: { c: StateCompare }) {
   const denom = c.categorized || 1;
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
-      <div className="grid grid-cols-[minmax(0,12rem)_1fr_auto] gap-x-3 gap-y-2 text-sm items-center">
-        <span className="text-[10px] uppercase tracking-wide text-slate-500">CMS category</span>
-        <span className="text-[10px] uppercase tracking-wide text-slate-500">Share of {c.name}&apos;s categorized dollars · <span className="inline-block w-3 h-[2px] bg-slate-900 dark:bg-slate-100 align-middle" /> national share</span>
-        <span className="text-[10px] uppercase tracking-wide text-slate-500 text-right">Dollars</span>
+      <HowToRead className="mb-4" items={[
+        <>Each row is one of CMS&apos;s spending categories. The <strong>coloured bar</strong> is the share of {c.name}&apos;s categorized dollars that went to that category; the full grey track is 100%.</>,
+        <>The <strong>black line <TickMark /></strong> is the national share: of all 50 states&apos; categorized dollars added together, the share that went to that category (larger states weigh more).</>,
+        <><strong>Bar past the line</strong>: {c.name} put a larger share there than the nation. <strong>Bar short of the line</strong>: a smaller share. <strong>Line but no bar</strong>: {c.name} reported nothing there yet, while other states did.</>,
+        <>On the right: {c.name}&apos;s dollars, then its share against the national share. A dash (—) means nothing reported. Bar colour is the book&apos;s pillar the category belongs to (key below).</>,
+        <>Categories where {c.name} reported nothing and the national share is under 3% are left out.</>,
+      ]} />
+      {/* Phones: name + figures on one line, the full-width bar beneath. sm+: three columns. */}
+      <div className="space-y-2.5 sm:space-y-2 text-sm">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,12rem)_1fr_auto] gap-x-3 items-end">
+          <span className="text-[10px] uppercase tracking-wide text-slate-500">CMS category</span>
+          <span className="hidden sm:inline text-[10px] uppercase tracking-wide text-slate-500">Share of {c.name}&apos;s categorized dollars · <TickMark /> national share</span>
+          <span className="text-[10px] uppercase tracking-wide text-slate-500 text-right">Dollars · {c.name} vs US</span>
+        </div>
         {rows.map((r) => (
-          <div key={r.key} className="contents">
-            <span className="text-slate-700 dark:text-slate-300 truncate">{r.key}</span>
-            <div className="relative h-4 bg-slate-100 dark:bg-slate-800 rounded-r">
+          <div key={r.key} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,12rem)_1fr_auto] gap-x-3 gap-y-1 items-center">
+            <span className="text-slate-700 dark:text-slate-300 sm:truncate" title={r.key}>{r.key}</span>
+            <div className="relative h-4 bg-slate-100 dark:bg-slate-800 rounded-r col-span-2 row-start-2 sm:col-span-1 sm:row-start-1 sm:col-start-2">
               <div className="h-4 rounded-r" style={{ width: `${(r.v / denom) * 100}%`, background: pillarHex(r.pillar) }} title={`${P(r.v / denom, 1)} of ${c.name}'s categorized dollars`} />
-              <div className="absolute top-[-2px] bottom-[-2px] w-[2px] bg-slate-900 dark:bg-slate-100" style={{ left: `${r.nat * 100}%` }} title={`National: ${P(r.nat, 1)}`} />
+              <div className="absolute top-[-2px] bottom-[-2px] w-[2px] bg-slate-900 dark:bg-slate-100" style={{ left: `${r.nat * 100}%` }} title={`National share: ${P(r.nat, 1)}`} />
             </div>
-            <span className="tabular-nums text-right text-slate-900 dark:text-slate-100">{r.v ? M(r.v) : "—"}</span>
+            <span className="tabular-nums text-right text-slate-900 dark:text-slate-100 whitespace-nowrap sm:col-start-3">
+              {r.v ? M(r.v) : "—"}
+              <span className="text-xs text-slate-500"> · {r.v ? P(r.v / denom) : "0%"} vs {P(r.nat)}</span>
+            </span>
           </div>
         ))}
       </div>
