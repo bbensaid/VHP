@@ -11,11 +11,16 @@ import Image from "next/image";
 import Link from "next/link";
 import FrameworkMapDiagram from "@/components/framework/FrameworkMapDiagram";
 import { readVisit, VISIT_LABEL, type LastVisit } from "@/lib/last-visit";
+import { readRole, ROLES, ROLE_HOME, type RoleId } from "@/lib/user-role";
+import { getTool } from "@/lib/taxonomy/tools";
 import type { PillarId } from "@/lib/taxonomy/pillars";
 
 export default function HomeOrientation({ selected, onSelect }: { selected: PillarId; onSelect: (id: PillarId) => void }) {
   const [visit, setVisit] = useState<LastVisit | null>(null);
-  useEffect(() => setVisit(readVisit()), []);
+  const [role, setRole] = useState<RoleId | null>(null);
+  useEffect(() => { setVisit(readVisit()); setRole(readRole()); }, []);
+  const forYou = role ? getTool(ROLE_HOME[role].tool) : null;
+  const roleLabel = role ? ROLES.find((r) => r.id === role)?.label : null;
 
   return (
     <section aria-label="Start here" className="rounded-2xl border border-slate-200 bg-white shadow-sm mb-4 overflow-hidden">
@@ -57,6 +62,13 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
               Explore the tools
             </Link>
           </div>
+          {forYou && roleLabel && (
+            <p className="mt-2.5 text-[12.5px] text-slate-500">
+              <span className="font-semibold text-slate-400">For a {roleLabel}:</span>{" "}
+              <Link href={forYou.href} className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-slate-900">{forYou.label} →</Link>
+              <Link href="/welcome" className="ml-2 text-slate-400 underline decoration-slate-200 underline-offset-2 hover:text-slate-600">change</Link>
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col items-center">

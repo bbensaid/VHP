@@ -2,17 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ROLES } from "@/lib/user-role";
 
-const ROLES = [
-  { id: "executive",  label: "Hospital / Health System Executive", icon: "🏥" },
-  { id: "policy",     label: "Policy Analyst / Government Official", icon: "🏛️" },
-  { id: "clinician",  label: "Clinician (MD, NP, PA)",              icon: "🩺" },
-  { id: "economist",  label: "Health Economist / Actuary",           icon: "📊" },
-  { id: "tech",       label: "Health Tech Professional",             icon: "💻" },
-  { id: "compliance", label: "Medicaid / Compliance Officer",        icon: "📋" },
-  { id: "researcher", label: "Student / Researcher",                 icon: "🎓" },
-  { id: "investor",   label: "Investor / Consultant",                icon: "💼" },
-];
 
 const ROLE_GREETINGS: Record<string, string> = {
   executive:  "Welcome. I see you're a Hospital / Health System Executive. What are you trying to solve today — financial modeling, VBC readiness, workforce planning, regulatory compliance, or something else?",

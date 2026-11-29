@@ -15,6 +15,7 @@ import { SOURCES } from "@/lib/briefings/sources";
 import { getPillar } from "@/lib/taxonomy/pillars";
 import { getTool } from "@/lib/taxonomy/tools";
 import HomeOrientation from "@/components/home/HomeOrientation";
+import { readRole, ROLE_HOME } from "@/lib/user-role";
 
 const SLIDE_MS = 10_000;
 
@@ -168,6 +169,14 @@ export default function PillarHero() {
   const go = useCallback((i: number) => {
     setIndex((i + BRIEFINGS.length) % BRIEFINGS.length);
     setTick((t) => t + 1);
+  }, []);
+
+  // Step D (2026-11-29): open on the pillar that matters most to the role chosen on /welcome.
+  useEffect(() => {
+    const role = readRole();
+    if (!role) return;
+    const i = BRIEFINGS.findIndex((x) => x.pillar === ROLE_HOME[role].pillar);
+    if (i > 0) setIndex(i);
   }, []);
 
   const running = !userPaused && !hoverOrFocus && !reducedMotion;
