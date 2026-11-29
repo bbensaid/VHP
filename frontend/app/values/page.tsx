@@ -62,8 +62,8 @@ const values = [
     accentLight: "bg-rose-50",
     number: "04",
     title: "Community First",
-    body: "Transformation is only meaningful if it improves outcomes for the patients in the communities that have historically been left behind. We hold every analysis accountable to the populations — underserved, underinsured, and underrepresented — at the center of our mandate.",
-    detail: "We measure the success of every health system intervention not by its headline financial metrics, but by what it delivers for the patients who had the least access before it was implemented. When a new care model widens a disparity gap, we say so — regardless of how favorable its aggregate outcomes appear.",
+    body: "Transformation is only meaningful if it improves outcomes for the patients and communities it serves — all of them. We hold every analysis accountable to everyone it affects, rural and urban, insured and uninsured, young and old, and we check that no group is made worse off along the way.",
+    detail: "We judge a health system intervention by what it delivers for patients, not only by its headline financial metrics: across the whole population it serves, and in how the results are shared within that population. When a care model leaves some patients worse off, we say so, however favorable its aggregate outcomes appear.",
     standard: "Equity impact assessed on every recommendation",
   },
   {

@@ -169,12 +169,13 @@ export default function HomeContent({ feed }: HomeContentProps) {
       {/* HERO — the five pillars in sequence, one 2026 briefing each */}
       <PillarHero />
 
-      {/* QUICK START — 4 intent-based action cards */}
+      {/* QUICK START — the two ways in the orientation strip does not already offer
+          (Start Learning → /academy and Analyze Data → /research-lab duplicated its buttons; removed 2026-11-29 on the author's instruction) */}
       <section className="mb-8 md:mb-10">
         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">
           What would you like to do?
         </p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
+        <div className="grid grid-cols-2 gap-2 md:gap-3">
           {[
             {
               href: "/policy",
@@ -182,20 +183,6 @@ export default function HomeContent({ feed }: HomeContentProps) {
               label: "Explore Intelligence",
               desc: "Browse the 5-pillar knowledge base",
               bg: "bg-slate-50 hover:bg-slate-100 border-slate-200 hover:border-slate-300",
-            },
-            {
-              href: "/academy",
-              emoji: "🎓",
-              label: "Start Learning",
-              desc: "Courses, tracks & personalized paths",
-              bg: "bg-blue-50 hover:bg-blue-100 border-blue-200 hover:border-blue-300",
-            },
-            {
-              href: "/research-lab",
-              emoji: "🧪",
-              label: "Analyze Data",
-              desc: "Research Lab, Simulator & Dashboards",
-              bg: "bg-amber-50 hover:bg-amber-100 border-amber-200 hover:border-amber-300",
             },
             {
               href: "/advisory",

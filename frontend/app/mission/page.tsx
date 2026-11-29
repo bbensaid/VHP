@@ -67,7 +67,7 @@ const values = [
     iconBg: "bg-rose-50",
     border: "border-rose-100",
     title: "Community First",
-    body: "Transformation is only meaningful if it improves outcomes for the patients in the communities that have historically been left behind. We hold every analysis accountable to the populations — underserved, underinsured, and underrepresented — at the center of our mandate.",
+    body: "Transformation is only meaningful if it improves outcomes for the patients and communities it serves — all of them. We hold every analysis accountable to everyone it affects, rural and urban, insured and uninsured, young and old, and we check that no group is made worse off along the way.",
   },
   {
     icon: UserGroupIcon,

@@ -39,26 +39,25 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
         </Link>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-4 md:gap-8 items-center p-4 md:px-6 md:py-5">
+      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-3 md:gap-6 items-center p-4 md:px-6 md:py-4">
         <div className="min-w-0">
           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Health Transformation Review</p>
-          <p className="text-lg md:text-[1.35rem] lg:text-2xl font-black leading-snug tracking-tight text-slate-800 text-balance">
-            Five pillars, in sequence. One test for every step: <span className="text-violet-600">is it just?</span>
+          <p className="text-lg lg:text-[1.3rem] 2xl:text-2xl font-black leading-snug tracking-tight text-slate-800 text-balance">
+            The five pillars of health transformation, in sequence.
           </p>
           {!visit && (
-            <p className="text-[14px] leading-relaxed text-slate-600 mt-1.5 max-w-[62ch]">
-              Policy, Technology, Economics, Clinical and Operations, in the order the book argues they must move. The book sets out
-              the sequence, the Academy teaches it, and the Research Lab tests it on real states.
+            <p className="hidden sm:block text-[13.5px] leading-relaxed text-slate-600 mt-1 max-w-[62ch]">
+              Policy, Technology, Economics, Clinical and Operations, in the order the book argues they must move: set out in the book, taught in the Academy, tested in the Research Lab.
             </p>
           )}
-          <div className="flex flex-wrap gap-2 mt-3">
-            <Link href="/book" className="px-4 py-2 rounded-lg text-[13px] font-bold text-white bg-slate-900 hover:bg-slate-700 transition-colors">
+          <div className="flex flex-wrap gap-2 mt-2.5">
+            <Link href="/book" className="px-3.5 py-1.5 rounded-lg text-[13px] font-bold text-white bg-slate-900 hover:bg-slate-700 transition-colors">
               Read the book
             </Link>
-            <Link href="/academy" className="px-3.5 py-2 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
+            <Link href="/academy" className="px-3 py-1.5 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
               Start learning
             </Link>
-            <Link href="/research-lab" className="px-3.5 py-2 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
+            <Link href="/research-lab" className="px-3 py-1.5 rounded-lg text-[13px] font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
               Explore the tools
             </Link>
           </div>
@@ -71,14 +70,14 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
           )}
         </div>
 
-        <div className="flex flex-col items-center">
-          <div className="flex items-end gap-3">
-            <FrameworkMapDiagram selected={selected} onSelect={onSelect} idPrefix="home-map" className="w-[170px] md:w-[210px] h-auto" />
-            <Link href="/book" aria-label="Transforming Healthcare, the book" className="hidden md:block w-12 mb-2 rounded-sm overflow-hidden shadow-md ring-1 ring-slate-900/10 hover:-translate-y-0.5 transition-transform">
+        <div className="flex sm:flex-col items-center gap-3 sm:gap-0">
+          <div className="flex items-end gap-2 shrink-0">
+            <FrameworkMapDiagram selected={selected} onSelect={onSelect} idPrefix="home-map" className="w-[96px] sm:w-[120px] lg:w-[140px] h-auto" />
+            <Link href="/book" aria-label="Transforming Healthcare, the book" className="hidden md:block w-9 mb-1 rounded-sm overflow-hidden shadow-md ring-1 ring-slate-900/10 hover:-translate-y-0.5 transition-transform">
               <Image src="/book-cover.jpg" alt="" width={96} height={144} className="w-full h-auto" />
             </Link>
           </div>
-          <p className="text-[10.5px] text-slate-400 text-center mt-1">
+          <p className="text-[10.5px] text-slate-400 sm:text-center sm:mt-1 sm:max-w-[190px]">
             The Five-Pillar Map, as on the book cover · <Link href="/about/framework#how-to-read" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-600">How to read the map</Link>
           </p>
         </div>

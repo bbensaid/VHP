@@ -47,7 +47,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
   const course = b.courses[0];
 
   const [lead, ...more] = b.facts;
-  const btn = "px-3 py-2 rounded-lg text-[12.5px] font-semibold text-slate-600 bg-white border border-slate-200 hover:border-slate-300";
+  const btn = "px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 bg-white border border-slate-200 hover:border-slate-300";
   const sourcesList = heroSources.map((id, i) => (
     <span key={id}>
       {i > 0 && " · "}
@@ -81,8 +81,8 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
       className={`transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${active ? "relative opacity-100 visible" : "absolute inset-x-0 top-0 opacity-0 invisible"}`}
       style={{ ["--p" as string]: pillar.hexStrong }}
     >
-      <div className="p-5 md:px-8 md:pt-6 md:pb-4 lg:px-10">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
+      <div className="p-4 md:px-7 md:pt-5 md:pb-3 xl:px-10">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
           <span className="px-2 py-0.5 rounded text-[10.5px] font-black uppercase tracking-[0.14em] text-white" style={{ background: pillar.hexStrong }}>
             {pillar.label}
           </span>
@@ -90,8 +90,8 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
           <span className="text-[11px] font-semibold text-slate-400 tracking-wide">As of {formatAsOf(b.asOf)}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] gap-3 md:gap-8 items-start mb-4">
-          <h2 className="text-xl md:text-[1.6rem] lg:text-[1.75rem] font-black leading-[1.15] tracking-tight text-slate-800 text-balance">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,13rem)] gap-2 md:gap-6 items-start mb-3">
+          <h2 className="text-xl lg:text-[1.4rem] 2xl:text-[1.7rem] font-black leading-[1.15] tracking-tight text-slate-800 text-balance">
             {b.headline}
           </h2>
           {lead && <dl className="md:border-l md:pl-6 border-slate-200 min-w-0">{factBlock(lead)}</dl>}
@@ -100,7 +100,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/briefings/${b.slug}`}
-            className="px-4 py-2.5 md:px-5 rounded-lg text-sm font-bold text-white shadow-sm hover:opacity-90 transition-opacity"
+            className="px-4 py-2 rounded-lg text-sm font-bold text-white shadow-sm hover:opacity-90 transition-opacity"
             style={{ background: pillar.hexStrong }}
           >
             Read the {pillar.label} briefing →
@@ -123,7 +123,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
 
         <details className="mt-2">
           <summary className="text-[12px] font-semibold text-slate-500 cursor-pointer select-none hover:text-slate-700">
-            More on this pillar{more.length ? `: the summary and ${more.length} more figure${more.length > 1 ? "s" : ""}` : ""}
+            More on this pillar: the summary{more.length ? `, ${more.length} more figure${more.length > 1 ? "s" : ""}` : ""} and the {heroSources.length} sources
           </summary>
           <p className="text-[14px] leading-relaxed text-slate-600 max-w-[70ch] mt-2 mb-3">
             <CitedText text={b.dek} numbers={numbers} hrefFor={toBriefing} supClassName="text-slate-400" />
@@ -137,14 +137,10 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
               ))}
             </dl>
           )}
+          {/* Sources folded in here (2026-11-29) so the first view fits one screen; every figure still links to its source. */}
+          <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">Sources: {sourcesList}</p>
         </details>
 
-        {/* Sources: always visible on desktop, one tap away on phones. */}
-        <p className="hidden sm:block mt-2 text-[10.5px] leading-relaxed text-slate-400">Sources: {sourcesList}</p>
-        <details className="sm:hidden mt-2">
-          <summary className="text-[11px] text-slate-400 cursor-pointer select-none">Sources ({heroSources.length})</summary>
-          <p className="text-[10.5px] leading-relaxed text-slate-400 mt-1">{sourcesList}</p>
-        </details>
       </div>
     </div>
   );
@@ -197,7 +193,7 @@ export default function PillarHero() {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="The five pillars in 2026"
-      className="relative w-full overflow-hidden rounded-2xl bg-slate-50 border border-slate-200 shadow-sm mb-6 md:mb-10"
+      className="relative w-full overflow-hidden rounded-2xl bg-slate-50 border border-slate-200 shadow-sm mb-6 md:mb-8"
       onMouseEnter={() => setHoverOrFocus(true)}
       onMouseLeave={() => setHoverOrFocus(false)}
       onFocus={() => setHoverOrFocus(true)}
@@ -216,7 +212,7 @@ export default function PillarHero() {
       </div>
 
       {/* Sequence navigation: the dots are the book's execution order. */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 lg:px-10 py-3 border-t border-slate-200/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-7 xl:px-10 py-2 border-t border-slate-200/70">
         <ol className="flex flex-wrap gap-1" aria-label="Execution sequence">
           {BRIEFINGS.map((b, i) => {
             const p = getPillar(b.pillar);
