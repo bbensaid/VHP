@@ -1,0 +1,26 @@
+{"url":"/advisory","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/approach","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/capability-assessment","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/consulting","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/financial-audit","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/independent-review","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory-hub","clicked":8,"skipped":["📄 Impact Reports"],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/it-consulting","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/regulatory","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/contact","clicked":0,"skipped":["Submit Engagement Request"],"problems":[],"navigated":[],"controls":7}
+{"url":"/advisory/reports","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/research","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/services","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/advisory/training","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/community/new","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":1}
+{"url":"/community","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect/alerts","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect/apply","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect","clicked":5,"skipped":["❓ Ask HTR"],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect/forums","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect/ask","clicked":7,"skipped":[],"problems":[],"navigated":[],"controls":1}
+{"url":"/connect/directory","clicked":1,"skipped":[],"problems":[],"navigated":[],"controls":2}
+{"url":"/connect-hub","clicked":4,"skipped":["❓ Ask HTR"],"problems":[],"navigated":[{"button":"📅 Office Hours","to":"/connect"},{"button":"🛠️ Toolkits","to":"/connect"},{"button":"💵 Grant Finder","to":"/connect"},{"button":"💬 Pillar Circles","to":"/connect"}],"clickFailed":["🤝 Peer Cohorts"],"controls":0}
+{"url":"/connect/register-office-hours","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/connect/toolkits","clicked":0,"skipped":[],"problems":[],"navigated":[],"controls":0}
+{"url":"/","clicked":14,"skipped":["Pause slideshow"],"problems":[],"navigated":[],"controls":0}
