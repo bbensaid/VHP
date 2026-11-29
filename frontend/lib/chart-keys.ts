@@ -434,6 +434,38 @@ export const CHART_KEYS = {
       "Three annual figures computed from your inputs: the **value of clinician time saved**, the **revenue from extra encounters** that time allows, and the **scribe's cost**. Each bar is relative to the largest of the three, so you can see at a glance whether the benefits outweigh the cost.",
     ],
   },
+  "eq.disparity": {
+    where: "Research Lab → Population & Equity → Health Equity Studio (National Disparity Profile)",
+    chart: "Outcome rate by group, relative to White non-Hispanic",
+    items: [
+      "Each row is one group's rate of the selected outcome divided by the White non-Hispanic rate (the national benchmark printed below). **2.05×** means about twice the rate; the figure on the right is the implied rate for that group.",
+      "**Red** with “excess risk”: more than 5% above the benchmark. **Green** with “lower risk”: more than 5% below. **Grey**: within 5%. The bar's length is the ratio relative to the highest group's. Ratios come from the CDC National Health Interview Survey, the AHRQ National Healthcare Quality & Disparities Report and peer-reviewed studies (listed at the bottom of the tool).",
+    ],
+  },
+  "eq.access": {
+    where: "Research Lab → Population & Equity → Health Equity Studio (Geographic Access Score)",
+    chart: "Geographic access score, before and after interventions",
+    items: [
+      "**Baseline score** (0–100) = 35% the area's access rate + 25% provider density (a density of 12 or more scores full) + 15% shortage-area status (no HPSA 100, partial 55, full 10) + 15% wait time (100 minus 1.2 points per unit of the listed wait: days, or hours for emergency care) + 10% insurance (100 minus 2 points per point of uninsured rate).",
+      "**After interventions** adds 60% of the midpoint gain of each intervention you select, capped at 100. Colour: **green** 70+, **amber** 50–69, **orange** 30–49, **red** below 30.",
+    ],
+  },
+  "eq.sdoh": {
+    where: "Research Lab → Population & Equity → Health Equity Studio (Composite SDOH Score)",
+    chart: "Composite social determinants of health score",
+    items: [
+      "Every indicator is compared with its national value: where higher is better, the local value ÷ national scores up to 100 at 1.5× national; where lower is better, the score falls as the local value rises above national (0 at twice national). The composite is the average across all indicators: 0 = severe deprivation, 100 = best.",
+      "Bands: **70+ low deprivation** (green), **50–69 moderate**, **30–49 high**, **below 30 severe** (red).",
+    ],
+  },
+  "eq.heroi": {
+    where: "Research Lab → Population & Equity → Health Equity Studio (HEROI Composite Score)",
+    chart: "Health Equity Return on Investment composite and its five dimensions",
+    items: [
+      "HEROI is this platform's composite (book §10.13.1), not a CMS, NCQA or RWJF formula: Access 25% + Quality 25% + Outcome 25% + SDOH burden 15% + Trust 10%. Each dimension bar is its 0–100 score with its weight beside the name.",
+      "**Trust** is a labelled proxy until real patient-experience (CAHPS) data is integrated; do not read it as a measurement. Bands are the book's: **80+** achieving equity, **60–79** material disparities, **below 60** pervasive disparities; dimension bars are also orange at 40–59 and red below 40.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

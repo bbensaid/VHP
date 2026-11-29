@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Users,
   MapPin,
@@ -686,6 +687,7 @@ function DisparityCalculator({ pop, setPop }: { pop: PopMap; setPop: (p: PopMap)
         {/* Disparity bars */}
         <div className="bg-white rounded-xl border border-amber-100 p-4 shadow-sm">
           <SectionLabel>National Disparity Profile</SectionLabel>
+          <HowToRead id="eq.disparity" className="mb-3" />
           <div className="space-y-3">
             {groupKeys.map((key) => {
               const g = outcome.groups[key];
@@ -881,7 +883,8 @@ function GeoAccessAnalyzer() {
   const hpsaText  = { Yes: "text-red-700", Partial: "text-amber-700", No: "text-emerald-700" };
 
   function ScoreMeter({ score, label }: { score: number; label: string }) {
-    const color = score >= 75 ? "bg-emerald-500" : score >= 50 ? "bg-amber-400" : score >= 30 ? "bg-orange-500" : "bg-red-500";
+    // Same 70/50/30 bands as the SDOH composite in this tool (was 75/50/30).
+  const color = score >= 70 ? "bg-emerald-500" : score >= 50 ? "bg-amber-400" : score >= 30 ? "bg-orange-500" : "bg-red-500";
     return (
       <div>
         <div className="flex justify-between text-xs text-slate-600 mb-1">
@@ -972,6 +975,7 @@ function GeoAccessAnalyzer() {
       {/* Access score */}
       <div className="bg-white rounded-xl border border-amber-100 p-4 shadow-sm space-y-3">
         <SectionLabel>Geographic Access Score (0–100)</SectionLabel>
+          <HowToRead id="eq.access" className="mb-3" />
         <ScoreMeter score={baseScore} label="Baseline Score" />
         {activeInterventions.length > 0 && (
           <ScoreMeter score={finalScore} label="Score After Interventions" />
@@ -1127,6 +1131,7 @@ function SDOHComposite({ values, setValues }: { values: IndicatorValues; setValu
       {/* Composite score */}
       <div className="bg-white rounded-xl border border-amber-100 p-5 shadow-sm">
         <SectionLabel>Composite SDOH Score</SectionLabel>
+          <HowToRead id="eq.sdoh" className="mb-3" />
         <div className="flex items-end gap-4 mb-3">
           <div>
             <p className={`text-5xl font-extrabold ${scoreColor(sdohScore)}`}>{fmt(sdohScore, 0)}</p>
@@ -1539,6 +1544,7 @@ function HEROIComposite({
       {/* Composite score */}
       <div className="bg-white rounded-xl border border-amber-100 p-5 shadow-sm">
         <SectionLabel>HEROI Composite Score</SectionLabel>
+          <HowToRead id="eq.heroi" className="mb-3" />
         <div className="flex items-end gap-4 mb-4">
           <p className={`text-6xl font-extrabold ${band.color}`}>{fmt(composite.heroi, 1)}</p>
           <div>
