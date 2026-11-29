@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { AlertTriangle } from "lucide-react";
 import { fmt, fmtUSD } from "../APMDesignLab.data";
 import { SectionCard, Label, SliderField, SelectField, StatBox } from "../APMDesignLab.atoms";
@@ -313,6 +314,7 @@ export function EpisodeDesigner() {
               <h4 className="text-emerald-400 text-xs font-bold uppercase mb-3">
                 Gainsharing Distribution
               </h4>
+              <HowToRead id="apmdl.gainsharing" className="mb-3" />
               <div className="space-y-2">
                 {[
                   {
@@ -369,6 +371,7 @@ export function EpisodeDesigner() {
         </SectionCard>
 
         <SectionCard title="Episode Cost Waterfall by Care Setting">
+          <HowToRead id="apmdl.episodeCost" className="mb-3" />
           <div className="space-y-2">
             {results.serviceBreakdown.map((s) => {
               const barPct =

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, XCircle, Info, ArrowRight } from "lucide-react";
 import { fmt, fmtUSD } from "../APMDesignLab.data";
 import { SectionCard, SliderField } from "../APMDesignLab.atoms";
@@ -218,6 +219,7 @@ export function BenchmarkComparison() {
 
         {/* Results Grid */}
         <div className="lg:col-span-2 space-y-4">
+          <HowToRead id="apmdl.benchmark" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {results.methods.map((method) => {
               const meta = BENCHMARK_METHODS.find((m) => m.id === method.id)!;

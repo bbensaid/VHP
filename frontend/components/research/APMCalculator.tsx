@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { TrendingUp, TrendingDown, DollarSign, AlertTriangle } from "lucide-react";
 import { applyCorridors, msspOneSidedMsr, type Corridor } from "./APMDesignLab.models";
 
@@ -509,6 +510,7 @@ export default function APMCalculator() {
           {/* Waterfall breakdown */}
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4">Financial Waterfall</h4>
+            <HowToRead id="apm.waterfall" className="mb-4" />
             <div className="space-y-3">
               {[
                 { label: "Annual Benchmark Spend", value: results.annualBenchmark, color: "text-slate-700", barColor: "bg-slate-300" },

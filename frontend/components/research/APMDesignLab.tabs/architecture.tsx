@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { AlertTriangle, CheckCircle } from "lucide-react";
 import { fmt, fmtUSD } from "../APMDesignLab.data";
 import { APM_MODEL_TYPES, computeApm, getModelType, type RiskArrangement } from "../APMDesignLab.models";
@@ -384,6 +385,7 @@ export function APMArchitectureDesigner() {
             <h4 className="text-slate-400 text-xs uppercase tracking-wide mb-3">
               Financial Waterfall
             </h4>
+            <HowToRead id="apmdl.waterfall" className="mb-3" />
             <div className="space-y-2">
               {results.waterfall.map((step, i) => {
                 const barPct =

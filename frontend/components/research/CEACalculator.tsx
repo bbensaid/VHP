@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { Info, AlertTriangle, CheckCircle } from "lucide-react";
 
 // ─── Illustrative starting values (2026-10-18: no study is cited for these numbers, so the
@@ -203,6 +204,7 @@ export default function CEACalculator() {
               <Info size={14} className="text-slate-400" />
               <h4 className="text-xs font-black uppercase tracking-widest text-slate-500">Willingness-to-Pay Threshold Comparison</h4>
             </div>
+            <HowToRead id="cea.wtp" className="mb-4" />
             <div className="space-y-3">
               {WTP_THRESHOLDS.map(threshold => {
                 const pct = isFinite(results.icer) && results.icer > 0

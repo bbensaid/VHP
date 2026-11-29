@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import HowToRead from "@/components/ui/HowToRead";
 import { GMCH, GMCH_LABEL, GMCH_DISCLAIMER, GMCH_OPERATING_MARGIN_PCT } from '@/lib/data/green-mountain-community-hospital'
 
 const ORG_PRESETS = [
@@ -273,7 +274,8 @@ export default function GlobalBudgetTransitionModeler() {
       {/* Revenue comparison chart */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-1">Revenue Trajectory</h3>
-        <p className="text-xs text-slate-400 mb-6">Global budget vs FFS counterfactual over transition period</p>
+        <p className="text-xs text-slate-400 mb-3">Global budget vs FFS counterfactual over transition period</p>
+        <HowToRead id="gb.revenue" className="mb-6" />
         <div className="flex items-end gap-3 h-40">
           {yearlyProjections.map(d => (
             <div key={d.year} className="flex-1 flex flex-col items-center gap-0.5">
@@ -306,6 +308,7 @@ export default function GlobalBudgetTransitionModeler() {
       {/* Payer mix at maturity */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-4">Current Payer Mix</h3>
+        <HowToRead id="gb.payer" className="mb-4" />
         <ProgressBar pct={preset.medicaidPct} color="bg-violet-400" label="Medicaid" />
         <ProgressBar pct={preset.medicarePct} color="bg-blue-400" label="Medicare" />
         <ProgressBar pct={preset.commercialPct} color="bg-emerald-400" label="Commercial" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, XCircle, AlertTriangle, TrendingDown, TrendingUp } from "lucide-react";
 import { SYNTHETIC_PATIENTS, CHOOSING_WISELY_FLAGS } from "@/lib/syntheticPatients";
 
@@ -386,6 +387,7 @@ function TCOCDecomposition() {
         </div>
       </div>
 
+      <HowToRead id="hlvc.tcoc" className="mb-3" />
       {/* Waterfall bars */}
       <div className="mb-6 space-y-2">
         {fullBreakdown.map(c => (

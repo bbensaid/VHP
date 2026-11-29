@@ -231,6 +231,82 @@ export const CHART_KEYS = {
       "Every state's award is an equal share (half of the $10B, divided by 50) plus a scored share; the panel beside the chart splits the selected state's award into those two parts.",
     ],
   },
+  // ── Research Lab tools ───────────────────────────────────────────────────────
+  "apm.waterfall": {
+    where: "Research Lab → Payment Models → APM Shared Savings Calculator (Financial Waterfall)",
+    chart: "ACO financial waterfall",
+    items: [
+      "Each row is one step from the spending benchmark to the ACO's net position, computed from your inputs and the selected payment model's rules: the **annual benchmark**, the ACO's **actual spend**, **gross savings** (benchmark − actual; a deficit if negative), **shared savings earned** (gross savings × the model's sharing rate, or its risk corridors) or the **loss payment** owed (capped at the model's stop-loss), and **admin costs**.",
+      "Bar length is the row's size relative to the annual benchmark (the benchmark's own bar is full). Green = in the ACO's favour, red = against it; a minus sign marks money out.",
+    ],
+  },
+  "apmdl.waterfall": {
+    where: "Research Lab → Payment Models → APM Design Lab → Payment architecture (Financial Waterfall)",
+    chart: "From gross benchmark to the provider's net result",
+    items: [
+      "Each row is one step, computed from your settings: the **gross benchmark** (grey), deductions such as the CMS discount (red), additions (green), and neutral steps (yellow). The figure on the right is the step's dollars; a dash means zero.",
+      "Bar length is the step's size relative to the largest step in the waterfall, so the rows compare with each other.",
+    ],
+  },
+  "apmdl.benchmark": {
+    where: "Research Lab → Payment Models → APM Design Lab → Benchmark methods",
+    chart: "Shared savings under four benchmark-setting methods",
+    items: [
+      "Each card applies one way of setting the spending benchmark (regional trending, national trending, blended, CMS MSSP methodology) to the same inputs on the left, then the sharing rate and minimum savings rate. The dollar figure is the shared savings that method produces; the bar is its size relative to the method that produces the most.",
+    ],
+  },
+  "apmdl.gainsharing": {
+    where: "Research Lab → Payment Models → APM Design Lab → Episode payment (Gainsharing Distribution)",
+    chart: "How the gainsharing pool is split",
+    items: [
+      "The pool is the savings per episode (target price minus actual average cost) times the number of episodes. Each bar is the share you assigned to the hospital, the physicians and reinvestment; the bars add up to 100%, with the dollars on the right.",
+    ],
+  },
+  "apmdl.episodeCost": {
+    where: "Research Lab → Payment Models → APM Design Lab → Episode payment (Episode Cost Waterfall by Care Setting)",
+    chart: "Where an episode's cost is spent",
+    items: [
+      "Each bar is one care setting's share of the current average cost of an episode (the dollars and the share are printed above the bar).",
+    ],
+  },
+  "apmdl.glide": {
+    where: "Research Lab → Payment Models → APM Design Lab → Global budget (5-Year Projection)",
+    chart: "Budget cap vs unconstrained spending, years 1–5",
+    items: [
+      "For each year: the **budget cap** (green) grows from the base at the allowed growth rate; **unconstrained spending** (yellow) grows at the healthcare cost trend (less the SDOH offset, if applied) and population growth. Both bars are relative to the largest unconstrained spending in the five years.",
+      "**Required efficiency** = (unconstrained − cap) ÷ unconstrained: the share of spending the system must avoid to live within the cap. It turns **yellow** above 3% and **red** above 5%, where it is flagged as unsustainable.",
+    ],
+  },
+  "cea.wtp": {
+    where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
+    chart: "Your ICER against four willingness-to-pay thresholds",
+    items: [
+      "The **ICER** (incremental cost-effectiveness ratio) is the extra cost of the intervention over the comparator divided by the extra discounted quality-adjusted life years (QALYs) it buys: dollars per QALY gained.",
+      "Each row is one threshold a payer might accept (NICE upper ≈ $45k, ICER standard $100k, ICER high $150k, ICER upper reporting band $200k). The bar is your ICER as a share of that threshold: short and **green ✓ Below** means cost-effective by that standard; a full **red ✗ Exceeds** bar means your ICER is at or above it.",
+    ],
+  },
+  "gb.revenue": {
+    where: "Research Lab → Payment Models → Global Budget Transition Modeler (Revenue Trajectory)",
+    chart: "Global budget vs fee-for-service revenue, year by year",
+    items: [
+      "Two bars per year, heights relative to the tallest bar on the chart. **Grey**: the organization's revenue if it stayed fee-for-service, grown each year at the FFS growth rate you set. **Green**: revenue under the global budget, grown at the budget growth rate, plus the quality bonus (phased in), minus 40% of the utilization reduction as lost revenue (also phased in as the transition proceeds).",
+      "The rates and phasing are your settings and the model's assumptions; the organization presets note which figures are sourced (the Vermont statewide composite uses GMCB FY2023 actuals).",
+    ],
+  },
+  "gb.payer": {
+    where: "Research Lab → Payment Models → Global Budget Transition Modeler (Current Payer Mix)",
+    chart: "Payer mix of the selected organization",
+    items: [
+      "Each bar is that payer's share of the selected organization's revenue (Medicaid, Medicare, commercial, self-pay/uninsured); together they add up to about 100%. A high Medicare share limits how much of the budget a state-led global budget can cover.",
+    ],
+  },
+  "hlvc.tcoc": {
+    where: "Research Lab → High vs Low Value Care (Total Cost of Care decomposition)",
+    chart: "Where one patient's annual cost of care goes",
+    items: [
+      "For the selected **synthetic** Vermont patient (not a real person), each bar is one category's share of their total annual cost of care; the shares add up to 100%. Under each category, how modifiable that kind of spending usually is (for example, SNF and ED use are highly modifiable; inpatient partially).",
+    ],
+  },
   // ── RHT Program Review ───────────────────────────────────────────────────────
   "rht.stateCategories": {
     where: "/rht-review/<state> (all 50 states; Vermont under “Vermont against the other 49 states”)",

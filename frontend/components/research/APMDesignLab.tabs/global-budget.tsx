@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { AlertTriangle } from "lucide-react";
 import { fmt, fmtUSD, fmtPct } from "../APMDesignLab.data";
 import { SectionCard, SliderField, StatBox } from "../APMDesignLab.atoms";
@@ -227,6 +228,7 @@ export function GlobalBudgetSimulator() {
 
       <div className="space-y-5">
         <SectionCard title="5-Year Projection">
+          <HowToRead id="apmdl.glide" className="mb-3" />
           <div className="space-y-3">
             {results.projection.map((yr) => {
               const isUnsustainable = yr.requiredEfficiency > 5;
