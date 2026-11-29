@@ -23,6 +23,7 @@ export default function BriefingsIndex() {
         </div>
         <div className="flex justify-center">
           <FrameworkMapDiagram lit idPrefix="briefings-index" className="w-full max-w-[420px] h-auto" />
+          <a href="/about/framework#how-to-read" className="block text-center text-[11px] text-slate-500 underline hover:text-slate-700">How to read the map</a>
         </div>
       </header>
 

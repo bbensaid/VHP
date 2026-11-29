@@ -13,6 +13,7 @@
  */
 
 import { useMemo, useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import { getPillar, type PillarId } from "@/lib/taxonomy/pillars";
 import { BUILD_ORDER, EQUITY_QUESTIONS } from "@/lib/framework/dependencies";
@@ -110,6 +111,8 @@ export default function SequenceSimulator() {
           </p>
         )}
       </div>
+
+      <div className="px-6 pt-5"><HowToRead id="framework.sequence" /></div>
 
       <div className="grid lg:grid-cols-2 gap-6 p-6">
         {/* Inputs */}

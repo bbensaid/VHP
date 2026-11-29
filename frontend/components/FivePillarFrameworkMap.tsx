@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import FrameworkMapDiagram, { PILLAR_QUESTION } from "@/components/framework/FrameworkMapDiagram";
 import { getPillar, type PillarId } from "@/lib/taxonomy/pillars";
 import { BUILD_ORDER, DEPENDENCIES, PILLAR_CURRENCY, type DependencyKind } from "@/lib/framework/dependencies";
@@ -72,14 +73,9 @@ export default function FivePillarFrameworkMap() {
           <FrameworkMapDiagram selected={sel} onSelect={toggle} className="absolute inset-0 w-full h-full" idPrefix="about-map" />
         </div>
 
-        {/* Legend — mt-auto pins it to the bottom of the left column */}
-        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 px-3 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-600 font-medium">
-          <span>Each arrow takes the colour of the pillar it comes from; the word on it names the dependency (Figure 1.3).</span>
-          <span className="flex items-center gap-2">
-            <span className="w-8 h-0.5 shrink-0" style={{ background: "repeating-linear-gradient(90deg,#64748b 0,#64748b 4px,transparent 4px,transparent 7px)" }} />
-            feedback loop
-          </span>
-          <span className="ml-auto text-xs text-gray-400 italic">click a pillar to trace its connections</span>
+        {/* Key — mt-auto pins it to the bottom of the left column; the homepage hero links here (#how-to-read). */}
+        <div id="how-to-read" className="mt-auto scroll-mt-24">
+          <HowToRead id="framework.map" />
         </div>
       </div>
 

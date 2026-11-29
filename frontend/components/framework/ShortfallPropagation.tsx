@@ -12,6 +12,7 @@
  */
 
 import { useMemo, useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { getPillar, type PillarId } from "@/lib/taxonomy/pillars";
 import { BUILD_ORDER } from "@/lib/framework/dependencies";
 import { propagateShortfall, runSequence, type PillarScores } from "@/lib/framework/sequence-engine";
@@ -133,6 +134,8 @@ export default function ShortfallPropagation() {
             className="w-full accent-slate-900"
           />
         </div>
+
+        <HowToRead id="framework.shortfall" />
 
         {/* Chart */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 overflow-x-auto">

@@ -81,6 +81,7 @@ export default async function BriefingPage({ params }: { params: Promise<{ slug:
         </div>
         <div className="min-w-0 flex justify-center">
           <FrameworkMapDiagram selected={b.pillar} flow idPrefix={`briefing-${b.pillar}`} className="w-full max-w-[460px] h-auto" />
+          <a href="/about/framework#how-to-read" className="block text-center text-[11px] text-slate-500 underline hover:text-slate-700">How to read the map</a>
         </div>
       </header>
 

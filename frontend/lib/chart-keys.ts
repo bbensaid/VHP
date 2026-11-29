@@ -20,6 +20,44 @@ export type ChartKey = {
 };
 
 export const CHART_KEYS = {
+  // ── The five-pillar framework ────────────────────────────────────────────────
+  "framework.map": {
+    title: "How to read the Five-Pillar Map",
+    where: "/about/framework (interactive), homepage hero, briefings (static)",
+    chart: "The Five-Pillar Map (the book's Figure 1.3 as a diagram)",
+    items: [
+      "Each card is one pillar, with the question it answers. The **number** on a card is its place in the build order, Policy 1 to Operations 5: the only sequence that satisfies every build-order arrow (book §1.8).",
+      "Read each arrow from the pillar it leaves to the pillar it points at, with the word on it in between: “Policy **enables** Economics”, “Clinical **requires** Operations”. The arrow takes the colour of the pillar it leaves.",
+      "The words are the book's three kinds of dependency (§1.4): **ENABLES** = makes possible; **REQUIRES** = cannot function without; **DRIVES** = actively forces change in.",
+      "**Dashed arrows** are the two feedback loops, which run once the system is live rather than gating the build: Operations **informs** Policy (implementation data refines the mandate) and **runs** Technology (the workforce runs the infrastructure).",
+      "The **purple ring** is the Equity Imperative, “Is it just?”: a test applied to every pillar, not a sixth pillar.",
+      "On /about/framework, click a pillar to light its arrows and fade the rest; the panel beside the map explains each of its dependencies.",
+    ],
+  },
+  "framework.sequence": {
+    title: "How to read the simulator",
+    where: "/htr-simulator (Dependency-gate engine)",
+    chart: "Pillar readiness sliders, delivered bars, composite and gates",
+    items: [
+      "Each slider is what a pillar has **on paper**, 0–100 (investment or ambition). Under it, the **faint bar** is that setting and the **solid bar** is what the pillar can actually **deliver**; the gap is capability paid for but lost behind an upstream pillar (“−n lost behind …”).",
+      "**Delivered** = the setting × the factor of the pillar's weakest incoming gate. An ordinary gate passes 60% plus 40% × (upstream pillar's delivered score ÷ 100). A **critical-path** gate (Policy → Economics, Technology → Economics, Economics → Clinical) passes 20% plus 80% × that ratio, so a weak upstream can collapse it. Each pillar is gated on its upstream's *delivered* score, so a shortfall cascades down the sequence.",
+      "**The gates** list every dependency with its state, from the upstream pillar's delivered score: **OPEN** at 70 or more, **PARTIAL** 40–69, **CLOSED** below 40. The two feedback loops (Operations → Policy, Operations → Technology) run after the build and impose no gate.",
+      "**Composite readiness**: **On paper** is the average of the five settings; **Delivered** is the average of the five delivered scores. The difference is the points lost to building out of order.",
+      "**Binding constraint**: the pillar that, raised by 10 points, would lift the delivered composite most. It is not always the lowest score: a weak pillar at the end of the sequence has nothing waiting behind it.",
+      "The 70/40 thresholds and the 60%/20% gate floors are the model's assumptions; the book gives the dependencies and the critical path, not these numbers. The Equity checklist is never averaged into the score.",
+    ],
+  },
+  "framework.shortfall": {
+    title: "How to read the propagation chart",
+    where: "/htr-simulator (Shortfall propagation over time)",
+    chart: "Delivered pillar scores over 36 months after one pillar falls short",
+    items: [
+      "Every pillar starts at 85. Pick the pillar that falls short and the score it drops to. Each **line** is one pillar's delivered score (up, 0–100) over the next 36 months (across, in 3-month steps); the thicker line is the pillar you dropped. Colours follow the pillar key under the chart.",
+      "The dropped pillar falls at once. Each pillar downstream holds steady, then **steps down** on the month the shortfall reaches it: the **dashed vertical line and dot** in that pillar's colour mark that month. The drop's size uses the same gate rules as the simulator above.",
+      "Arrival month = the shortest chain of delays from the dropped pillar along the build-order arrows. Only the Technology → Economics delay (12 months) is the book's (§1.15); the other delays are the model's assumptions.",
+      "**When it shows up** lists each downstream pillar's month, its drop in points and the dependency it arrived through. **Which components have no slack** drops every pillar in turn to the same score: “No slack” means its slip moves at least one other pillar (total points lost, and the first month); “Has slack” means it costs only its own capability.",
+    ],
+  },
   // ── RHT Program Review ───────────────────────────────────────────────────────
   "rht.stateCategories": {
     where: "/rht-review/<state> (all 50 states; Vermont under “Vermont against the other 49 states”)",

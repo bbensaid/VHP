@@ -136,7 +136,7 @@ function Slide({ b, index, active }: { b: Briefing; index: number; active: boole
 
         <div className="relative order-1 md:order-2 min-w-0 flex flex-col items-center">
           <FrameworkMapDiagram selected={b.pillar} flow={active} idPrefix={`hero-${b.pillar}`} className="w-full max-w-[300px] md:max-w-[440px] h-auto" />
-          <p className="hidden md:block text-[10.5px] text-slate-400 text-center">The Five-Pillar Map, as on the book cover</p>
+          <p className="hidden md:block text-[10.5px] text-slate-400 text-center">The Five-Pillar Map, as on the book cover · <Link href="/about/framework#how-to-read" className="underline hover:text-slate-600">How to read the map</Link></p>
           <Link href="/book" aria-label="Transforming Healthcare, the book" className="hidden md:block absolute right-0 bottom-6 w-14 rounded-sm overflow-hidden shadow-lg ring-1 ring-slate-900/10 hover:-translate-y-0.5 transition-transform">
             <Image src="/book-cover.jpg" alt="" width={112} height={168} className="w-full h-auto" />
           </Link>
