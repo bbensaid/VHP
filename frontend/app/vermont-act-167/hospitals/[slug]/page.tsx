@@ -201,22 +201,22 @@ export default async function HospitalProfilePage({ params }: { params: Promise<
                   className="w-full rounded-t bg-amber-400"
                   style={{ height: `${Math.min(100, (h.annualLossM / h.projectedLoss2028M) * 100)}%` }}
                 />
-                <div className="text-[10px] font-bold text-slate-500">Today</div>
+                <div className="text-[10px] font-bold text-slate-500">FY2023</div>
                 <div className="text-[10px] font-black text-rose-600">-${h.annualLossM.toFixed(1)}M</div>
               </div>
               <div className="flex flex-col items-center gap-1 flex-1">
                 <div className="w-full rounded-t bg-orange-500" style={{ height: `${Math.min(100, ((h.annualLossM + h.projectedLoss2028M) / 2 / h.projectedLoss2028M) * 100)}%` }} />
-                <div className="text-[10px] font-bold text-slate-500">2026</div>
+                <div className="text-[10px] font-bold text-slate-500">Midpoint</div>
                 <div className="text-[10px] font-black text-rose-600">-${((h.annualLossM + h.projectedLoss2028M) / 2).toFixed(1)}M</div>
               </div>
               <div className="flex flex-col items-center gap-1 flex-1">
                 <div className="w-full rounded-t bg-rose-500 animate-pulse" style={{ height: "100%" }} />
-                <div className="text-[10px] font-bold text-slate-500">2028</div>
+                <div className="text-[10px] font-bold text-slate-500">FY2028</div>
                 <div className="text-[10px] font-black text-rose-700 font-black">-${h.projectedLoss2028M.toFixed(1)}M</div>
               </div>
             </div>
             <p className="text-xs text-slate-400 mt-4 italic">
-              Projection assumes {h.urgency === "urgent" || h.urgency === "major" ? "5% annual expense growth" : "3–4% annual expense growth"} without structural intervention. Source: Oliver Wyman Report (Sep 2024), synthetic data.
+              FY2023 is the reported operating loss; FY2028 is Oliver Wyman&apos;s projected loss with 5% annual expense growth and no structural change (Oliver Wyman report, Sep 2024). The middle bar is the halfway point between the two, drawn to show direction, not a projection. Bar heights are relative to the FY2028 loss. {/* Was: "Today", "2026" and "3–4% growth / synthetic data" — none matched the sourced data (2026-11-29). */}
             </p>
           </div>
         )}

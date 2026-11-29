@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { ChevronDown, ChevronRight, CheckCircle, XCircle, AlertTriangle, Info } from "lucide-react";
 import {
   VCCI_PATIENTS, VCCI_PROVIDERS, VCCI_HOSPITALS, VCCI_TIER_THRESHOLDS, CDPS_CATEGORIES,
@@ -335,6 +336,7 @@ function CompositeScoreWalkthrough({ patient }: { patient: VCCIPatient }) {
 
       {/* Domain breakdown */}
       <p className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Score by Domain</p>
+      <HowToRead id="vcci.score" className="mb-3" />
       <div className="space-y-2">
         {patient.scoreDomains.filter(d => d.weight > 0).map(domain => (
           <div key={domain.domain} className={`border rounded-xl overflow-hidden ${expandedDomain === domain.domain ? 'border-indigo-300' : 'border-slate-200'}`}>

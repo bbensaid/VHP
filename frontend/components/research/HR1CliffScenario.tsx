@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import HowToRead from "@/components/ui/HowToRead";
 
 // ─── State Profiles — CMS RHT Program Awards (H.R. 1, July 2025) ─────────────
 // Medicaid revenue: KFF State Health Facts + state budget offices FY2023
@@ -166,7 +167,8 @@ export default function HR1CliffScenario() {
       {/* Bar chart */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-1">Net Annual Revenue Impact ($M)</h3>
-        <p className="text-xs text-slate-400 mb-6">RHT inflows + transformation gains minus H.R. 1 Medicaid cuts</p>
+        <p className="text-xs text-slate-400 mb-3">RHT inflows + transformation gains minus H.R. 1 Medicaid cuts</p>
+        <HowToRead id="hr1.cliff" className="mb-6" />
         <div className="flex items-end gap-2 h-48">
           {yearlyData.map(d => (
             <div key={d.year} className="flex-1 flex flex-col items-center gap-1">

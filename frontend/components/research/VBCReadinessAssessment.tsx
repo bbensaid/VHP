@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, AlertTriangle, XCircle, ChevronDown, ChevronRight } from "lucide-react";
 
 // ─── DOMAIN DEFINITIONS ──────────────────────────────────────────────────────
@@ -296,6 +297,7 @@ export default function VBCReadinessAssessment() {
         </div>
 
         <div className="space-y-3">
+          <HowToRead id="vbcr.readiness" className="mb-3" />
           {/* Overall score */}
           <div className={`rounded-xl border p-4 ${overall.bg}`}>
             <div className="flex items-start gap-3">
@@ -323,7 +325,7 @@ export default function VBCReadinessAssessment() {
             {results.answeredDimensions > 0 && (
               <div className="mt-3 h-2 rounded-full bg-slate-200 overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${results.overallPct >= 75 ? "bg-emerald-500" : results.overallPct >= 50 ? "bg-sky-500" : results.overallPct >= 25 ? "bg-amber-500" : "bg-rose-500"}`}
+                  className={`h-full rounded-full transition-all ${results.overallPct >= 80 ? "bg-emerald-500" : results.overallPct >= 60 ? "bg-indigo-500" : results.overallPct >= 40 ? "bg-sky-500" : results.overallPct >= 20 ? "bg-amber-500" : "bg-rose-500"}`}
                   style={{ width: `${results.overallPct}%` }}
                 />
               </div>

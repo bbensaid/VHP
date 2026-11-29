@@ -598,6 +598,30 @@ export const CHART_KEYS = {
       "In the selected measure's **benchmark bar**, the dark section runs to the 50th percentile and the lighter section on to the 90th; the **amber line** is the panel's rate. Stars and percentiles are illustrative approximations, not licensed NCQA Quality Compass data.",
     ],
   },
+  "vbcr.readiness": {
+    where: "Research Lab → Knowledge Workspace → VBC Readiness Assessment",
+    chart: "Overall and domain readiness for a global budget",
+    items: [
+      "You rate each of the 30 dimensions from 0 to 4. A domain's % is its average rating ÷ 4; **overall %** is the average rating across all assessed dimensions ÷ 4. **Points** add up every rating out of 120 (unassessed dimensions count 0), mapped to the book's stages (Appendix D.18): below 60 Pre-transition, 60–79 Developing, 80–99 Operational, 100+ Optimized.",
+      "Overall labels and bar colour: **Global Budget Ready** 80%+, **Advanced** 60–79%, **In Progress** 40–59%, **Early Stage** 20–39%, **Not Ready** below 20%.",
+    ],
+  },
+  "vcci.score": {
+    where: "Research Lab → VBC & Clinical Quality → Risk Stratification Methodology → VCCI scenario (synthetic patients)",
+    chart: "A patient's composite risk score and its domains",
+    items: [
+      "The **composite score** (0–100) adds the points the patient earns in each scoring domain, weighted as shown beside each domain. The thin lines on the bar mark the tier cut-offs: **Medium** from 35, **High** from 60, **Very High** from 80; below 35 is Low.",
+      "Each domain bar is the points earned out of that domain's maximum: **red** at 80% or more (a strong risk signal), **amber** 50–79%, **green** below 50%. Patients, providers and scores are synthetic; the criteria and tier method follow VCCI's published approach, with illustrative weights.",
+    ],
+  },
+  "hr1.cliff": {
+    where: "Research Lab → Policy & Quality → H.R. 1 Cliff Scenario",
+    chart: "Net annual revenue impact, 2025–2034",
+    items: [
+      "Each column is one year's net effect on the state's hospitals: Rural Health Transformation money received (the award × your utilization %, spread over the deployment years), plus transformation gains (your % of Medicaid revenue, ramping up while RHT funds flow), minus the H.R. 1 Medicaid cut (phased in over three years from 2025).",
+      "Column height is the size of the net effect relative to the largest year; **green** is a net gain, **red** a net loss. The highlighted years (2030–31) are the cliff, when RHT money has ended but the cuts are in full force; the **2031 outlook** reads Solvent (no gap), At Risk (gap under $50M) or Critical.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",
@@ -622,7 +646,7 @@ export const CHART_KEYS = {
     ],
   },
   "hlvc.tcoc": {
-    where: "Research Lab → High vs Low Value Care (Total Cost of Care decomposition)",
+    where: "Research Lab → VBC & Clinical Quality → High vs. Low Value Care (Total Cost of Care decomposition)",
     chart: "Where one patient's annual cost of care goes",
     items: [
       "For the selected **synthetic** Vermont patient (not a real person), each bar is one category's share of their total annual cost of care; the shares add up to 100%. Under each category, how modifiable that kind of spending usually is (for example, SNF and ED use are highly modifiable; inpatient partially).",
