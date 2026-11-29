@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 
 // TAB 2 — Multi-Criteria Decision Analysis (MCDA)
 // ══════════════════════════════════════════════════════════════════════════════
@@ -369,6 +370,7 @@ export function MCDATab() {
           </span>
         </div>
         <div className="p-5 space-y-2">
+          <HowToRead id="mcda.criteria" className="mb-2" />
           {CRITERIA.map((c) => {
             const raw = alternatives[activeAlt].scores[c.id];
             const weighted = (raw * weights[c.id]) / 100;
@@ -424,6 +426,7 @@ export function MCDATab() {
           </p>
         </div>
         <div className="p-5">
+          <HowToRead id="mcda.grid" className="mb-3" />
           <div
             className="relative border border-slate-200 rounded-xl overflow-hidden"
             style={{ height: 280 }}

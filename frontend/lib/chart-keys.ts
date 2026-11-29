@@ -277,6 +277,46 @@ export const CHART_KEYS = {
       "**Required efficiency** = (unconstrained − cap) ÷ unconstrained: the share of spending the system must avoid to live within the cap. It turns **yellow** above 3% and **red** above 5%, where it is flagged as unsustainable.",
     ],
   },
+  "bim.uptake": {
+    where: "Research Lab → HTA Studio → Budget Impact (Sensitivity Analysis — Uptake Scenario Comparison)",
+    chart: "5-year cumulative budget impact under slow, moderate and rapid uptake",
+    items: [
+      "Each bar is the five-year cumulative budget impact of adopting the intervention at that uptake speed. **Red figures** are a net cost to the budget; **green** a net saving. Bar length is the size of the impact relative to the largest of the three scenarios.",
+    ],
+  },
+  "mcda.criteria": {
+    where: "Research Lab → HTA Studio → MCDA (Criterion Scores)",
+    chart: "Raw and weighted score per criterion for the selected alternative",
+    items: [
+      "For each criterion, the **light bar** is the score you gave the alternative (1–10, full bar = 10) and the **dark bar** is that score multiplied by the criterion's weight (weights add up to 100%): its contribution to the total.",
+      "**MCDA total** = the sum of the weighted scores, out of 10. The small bar beside each slider above simply mirrors the slider (score ÷ 10).",
+    ],
+  },
+  "mcda.grid": {
+    where: "Research Lab → HTA Studio → MCDA (Decision Support Matrix)",
+    chart: "Each alternative placed by cost-effectiveness and MCDA score",
+    items: [
+      "Each dot is one alternative. **Across**: the cost-effectiveness score you gave it (0–10, right = more cost-effective). **Up**: its MCDA total (0–10). The dashed lines split the square at 5 on each axis.",
+      "Top right (high cost-effectiveness and high MCDA) is labelled **Recommend**; the other quadrants name the trade-off (for example, valued on many criteria but poor value for money).",
+    ],
+  },
+  "psa.ceac": {
+    where: "Research Lab → HTA Studio → Probabilistic Sensitivity Analysis (CEAC and probability cards)",
+    chart: "Probability the intervention is cost-effective at each willingness-to-pay threshold",
+    items: [
+      "The simulation draws 1,000 sets of inputs from their ranges. For a given willingness-to-pay (WTP) per QALY, the **probability** is the share of those draws whose ICER is at or below that WTP. The bar is that probability (full = 100%).",
+      "**Green / violet**: 50% or more, so it is more likely than not to be cost-effective at that threshold; **red**: under 50%.",
+    ],
+  },
+  "psa.tornado": {
+    title: "How to read the tornado diagram",
+    where: "Research Lab → HTA Studio → Probabilistic Sensitivity Analysis (Tornado Diagram)",
+    chart: "Which inputs move the ICER most (each set 20% lower and 20% higher)",
+    items: [
+      "One row per input, most influential first. The **grey centre line** is the base-case ICER. Each input is re-run 20% lower (**blue**) and 20% higher (**violet**), with everything else held at base.",
+      "A bar to the **left** means that change lowers the ICER (better value); to the **right**, raises it. Bar length is how far the ICER moves, relative to the largest move of any input; the exact ICERs are printed above each row.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

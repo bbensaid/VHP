@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { AlertTriangle } from "lucide-react";
 import { fmtUSD, fmtNum, fmtPct } from "../HTAStudio.data";
 
@@ -493,6 +494,7 @@ export function BudgetImpactTab() {
           </h3>
         </div>
         <div className="p-4">
+          <HowToRead id="bim.uptake" className="mb-3" />
           {(
             [
               { label: "Slow Uptake", data: low, color: "bg-blue-400" },

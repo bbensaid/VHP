@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { Activity, Play, RefreshCw } from "lucide-react";
 import { fmtUSD, fmtPct } from "../HTAStudio.data";
 
@@ -365,6 +366,7 @@ export function PSATab() {
               </h3>
             </div>
             <div className="p-4">
+              <HowToRead id="psa.ceac" className="mb-3" />
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {WTP_THRESHOLDS_PSA.map((wtp) => {
                   const prob = results.ceProb[wtp];
@@ -453,19 +455,29 @@ export function PSATab() {
                 Parameters sorted by influence on base-case ICER
               </p>
             </div>
+            <div className="px-5 pt-4"><HowToRead id="psa.tornado" /></div>
             <div className="p-5 space-y-4">
+              {/* A real tornado (fixed 2026-11-29): the centre line is the base-case ICER; each bar
+                  runs left if that input lowers the ICER, right if it raises it, and its length is
+                  how far the ICER moves, scaled to the most influential parameter. The old drawing
+                  plotted absolute ICERs from the centre and swapped the two colours whenever the
+                  low input lowered the ICER, so it contradicted its own legend. */}
               {results.tornadoRows.map((row) => {
-                const allVals = results.tornadoRows.flatMap((r) => [
-                  r.low, r.high,
-                ]).filter(isFinite);
-                const absMax = Math.max(...allVals.map(Math.abs), 1);
-                const lowPct = isFinite(row.low)
-                  ? Math.min(100, (Math.abs(row.low) / absMax) * 50)
-                  : 50;
-                const highPct = isFinite(row.high)
-                  ? Math.min(100, (Math.abs(row.high) / absMax) * 50)
-                  : 50;
-                const lowLeft = row.low < row.base;
+                const devs = results.tornadoRows.flatMap((r) => [r.low - r.base, r.high - r.base]).filter(isFinite);
+                const devMax = Math.max(...devs.map(Math.abs), 1e-9);
+                const seg = (v: number) => {
+                  if (!isFinite(v)) return null;
+                  const d = v - row.base;
+                  return { side: d < 0 ? "left" : "right", pct: Math.min(100, (Math.abs(d) / devMax) * 100) };
+                };
+                const bars = [
+                  { key: "low", s: seg(row.low), cls: "bg-blue-300" },
+                  { key: "high", s: seg(row.high), cls: "bg-violet-400" },
+                ].filter((b) => b.s) as { key: string; s: { side: string; pct: number }; cls: string }[];
+                const half = (side: string) =>
+                  bars.filter((b) => b.s.side === side).sort((a, b) => b.s.pct - a.s.pct).map((b) => (
+                    <div key={b.key} className={`absolute inset-y-0 ${side === "left" ? "right-0" : "left-0"} ${b.cls}`} style={{ width: `${b.s.pct}%` }} />
+                  ));
                 return (
                   <div key={row.label}>
                     <div className="flex items-center justify-between mb-1">
@@ -484,15 +496,9 @@ export function PSATab() {
                       </span>
                     </div>
                     <div className="flex h-5 rounded-full overflow-hidden bg-slate-100">
-                      <div
-                        className="bg-blue-300 h-full"
-                        style={{ width: `${lowLeft ? highPct : lowPct}%` }}
-                      />
-                      <div className="w-0.5 bg-slate-400 h-full" />
-                      <div
-                        className="bg-violet-400 h-full"
-                        style={{ width: `${lowLeft ? lowPct : highPct}%` }}
-                      />
+                      <div className="relative flex-1 h-full">{half("left")}</div>
+                      <div className="w-0.5 bg-slate-500 h-full" />
+                      <div className="relative flex-1 h-full">{half("right")}</div>
                     </div>
                   </div>
                 );
