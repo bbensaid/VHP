@@ -582,6 +582,22 @@ export const CHART_KEYS = {
       "Overall bands: **Transformation Leader** 80+, **Advanced — On Track** 60–79, **In Progress** 40–59, **Early Stage** 20–39, **Pre-Transformation** below 20; the overall bar's colour follows the same bands. The Equity Imperative is scored on its own row and is not part of the average.",
     ],
   },
+  "vbcc.readiness": {
+    where: "Research Lab → Payment Models → VBC Contract Review Checklist",
+    chart: "Signing posture, readiness bar and category progress",
+    items: [
+      "**Readiness** = provisions you marked confirmed ÷ provisions that apply (those marked not applicable are left out). The bar is **red** whenever any critical gap is open, otherwise **green** at 90% or more, **blue** 60–89%, **amber** below 60%.",
+      "The **signing posture** follows from your review: **Do Not Sign** while a critical gap is open; **Review In Progress** until every provision is reviewed; **Negotiate** while other gaps remain; **Cleared** when none do. Each category card shows its own confirmed share, how many provisions you have reviewed and its open gaps.",
+    ],
+  },
+  "vbcq.measures": {
+    where: "Research Lab → VBC & Clinical Quality → VBC Quality Measures",
+    chart: "Measure rates for the synthetic panel and the benchmark bar",
+    items: [
+      "Each measure card shows the share of eligible panel patients meeting it (numerator ÷ denominator, the “n/n in panel” line). Colour: **green** 70% or more, **amber** 50–69%, **red** below 50%. The panel is synthetic.",
+      "In the selected measure's **benchmark bar**, the dark section runs to the 50th percentile and the lighter section on to the 90th; the **amber line** is the panel's rate. Stars and percentiles are illustrative approximations, not licensed NCQA Quality Compass data.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

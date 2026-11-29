@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, XCircle, AlertTriangle, ChevronDown, ChevronRight, Info, Award } from "lucide-react";
 import { SYNTHETIC_PATIENTS, type SyntheticPatient, type Encounter } from "@/lib/syntheticPatients";
 import { NCQA_QUALITY_COMPASS_BENCHMARKS, hedisStars } from "./ClinicalQualityOptimizer";
@@ -258,6 +259,7 @@ function HEDISPanelView() {
       </div>
 
       {/* Measure summary grid */}
+      <HowToRead id="vbcq.measures" className="mb-3" />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-6">
         {measureStats.map(m => (
           <button key={m.code} onClick={() => setSelectedMeasure(m.code === selectedMeasure ? null : m.code)} className={`p-3 rounded-xl border text-left transition-all ${selectedMeasure === m.code ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:border-indigo-300'}`}>
@@ -339,8 +341,10 @@ function HEDISPanelView() {
                     vs. illustrative benchmark range ({activeMeasure.benchmark.measureName}) — approximations, not licensed NCQA Quality Compass data
                   </p>
                   <div className="relative h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div className="absolute inset-y-0 left-0 bg-slate-400" style={{ width: `${activeMeasure.benchmark.p50}%` }} />
-                    <div className="absolute inset-y-0 left-0 bg-slate-600" style={{ width: `${activeMeasure.benchmark.p90}%` }} />
+                    {/* 90th first (light), then 50th on top (dark): drawn the other way round, the longer
+                        90th band covered the 50th completely (fixed 2026-11-29). */}
+                    <div className="absolute inset-y-0 left-0 bg-slate-300" style={{ width: `${activeMeasure.benchmark.p90}%` }} />
+                    <div className="absolute inset-y-0 left-0 bg-slate-500" style={{ width: `${activeMeasure.benchmark.p50}%` }} />
                     {activeMeasure.rate !== null && (
                       <div className="absolute inset-y-0 w-1 bg-amber-500" style={{ left: `${Math.min(100, activeMeasure.rate)}%` }} />
                     )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, AlertTriangle, XCircle, ChevronDown, ChevronRight } from "lucide-react";
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
@@ -709,6 +710,7 @@ export default function VBCContractReviewChecklist() {
 
   return (
     <div className="space-y-6">
+      <HowToRead id="vbcc.readiness" />
       {/* Summary */}
       <div className="grid md:grid-cols-2 gap-4">
         <div className={`rounded-xl border p-4 ${verdict.bg}`}>
