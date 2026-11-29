@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import HowToRead from "@/components/ui/HowToRead";
 
 // ─── State Data — KFF Medicaid Enrollment (Dec 2024) + CMS HCRIS FY2022 ──────
 // Sources: KFF State Health Facts (kff.org/medicaid), CMS HCRIS,
@@ -196,6 +197,7 @@ export default function MedicaidWorkRequirementsCalculator() {
       {/* Gauges */}
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-6">Coverage Loss Breakdown</h3>
+        <HowToRead id="mwr.gauges" className="mb-6" />
         <div className="flex flex-wrap justify-around gap-6">
           <Gauge pct={workCapablePct} color="#0ea5e9" label="Work-capable adults" />
           <Gauge pct={Math.round((results.atRisk / data.medicaidPop) * 100)} color="#f59e0b" label="At-risk (non-exempt)" />
@@ -244,6 +246,7 @@ export default function MedicaidWorkRequirementsCalculator() {
       {/* Timeline */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-4">Implementation Timeline</h3>
+        <HowToRead id="mwr.timeline" className="mb-4" />
         <div className="space-y-3">
           {[
             { label: 'Rule finalization & systems build', start: 0, end: 6, color: 'bg-slate-300' },

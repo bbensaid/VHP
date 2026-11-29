@@ -535,6 +535,38 @@ export const CHART_KEYS = {
       "One band per tier, highest risk at the top. The **widths only show the order**, not the size of each tier; the sizes are the figures in each band. Each band gives the tier's RAF range, the typical (illustrative) share of a population and of its costs, and on the right how many of the synthetic panel's patients fall in it and their average annual cost.",
     ],
   },
+  "hfs.metrics": {
+    where: "Research Lab → Policy & Quality → Hospital Financial Stress Test (metric cards)",
+    chart: "Each financial ratio against its peer-group reference",
+    items: [
+      "Each card compares one ratio (operating margin, days cash on hand, debt service coverage, current ratio, labour cost share) with the reference value for the peer group you picked (critical access, rural PPS, and so on). The **grey line** marks that reference, always at the bar's midpoint; the bar is full at twice the reference. A negative margin shows no bar. Where lower is better (labour cost share), a longer bar is worse.",
+      "Status compares the value with the reference (inverted where lower is better): **Strong** at 115% of it or more, **Adequate** 85–114%, **Weak** 60–84%, **Critical** below 60%. **Overall**: Critical with two or more critical ratios; Weak with one critical or two weak; otherwise Adequate.",
+      "The peer-group references are the tool's planning values; the Vermont hospitals' own figures are sourced from GMCB filings (notes at the top of the tool).",
+    ],
+  },
+  "inno.bars": {
+    where: "Research Lab → Knowledge Workspace → Innovation Leaderboard (state detail)",
+    chart: "A state's pillar scores against the national average",
+    items: [
+      "Each bar is the state's score on one pillar (0–100); the **white line** is the average across all states listed. Colour: **green** 70+ (darker at 80+), **yellow** 60–69, **orange** 50–59, **red** below 50.",
+      "Only Vermont's scores are the book's sourced pillar readiness; for other states, Policy and Clinical come from published multi-state data and the other pillars are illustrative estimates (see the Methodology panel). Readiness is not the same measurement as adoption or outcomes.",
+    ],
+  },
+  "mwr.gauges": {
+    where: "Research Lab → Policy & Quality → Work Requirements Calculator (Coverage Loss Breakdown)",
+    chart: "Four rings: who is affected and how many lose coverage",
+    items: [
+      "Each ring is a percentage (it fills to that share). **Work-capable adults**: the share of the state's Medicaid population you set as subject to the requirement. **At-risk**: work-capable adults not already working (the model assumes 58% already work), as a share of all enrollees. **Admin disenrollment rate**: your setting for people dropped through paperwork errors.",
+      "**Net coverage loss** = admin losses among the non-exempt at-risk group + 30% of those still non-exempt after the exemption rate (a model assumption for non-compliance), as a share of all enrollees. The 58% and 30% are the model's assumptions; the presets show low, moderate and high scenarios.",
+    ],
+  },
+  "mwr.timeline": {
+    where: "Research Lab → Policy & Quality → Work Requirements Calculator (Implementation Timeline)",
+    chart: "When each effect lands, in months",
+    items: [
+      "Each bar spans the months in which that phase happens, counted from implementation, on a scale that runs to your enforcement delay plus 14 months. Coverage losses begin the month after enforcement starts; hospital revenue effects begin a few months later.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

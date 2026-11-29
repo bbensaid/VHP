@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Trophy,
   Medal,
@@ -447,6 +448,7 @@ function StateRankings() {
                             Policy Program: <span className="text-white">{s.policyProgram}</span>
                           </p>
                         )}
+                        <HowToRead id="inno.bars" className="mb-3" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {[
                             { label: "Policy", val: s.policy, avg: NATIONAL_AVG.policy, sim: false },

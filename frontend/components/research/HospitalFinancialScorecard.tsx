@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { CheckCircle, AlertTriangle, XCircle, TrendingDown, BadgeCheck, FlaskConical, Info } from "lucide-react";
 import { HOSPITALS as ACT167_HOSPITALS } from "@/app/vermont-act-167/simulator/data";
 import { GMCH, GMCH_LABEL, GMCH_BADGE, GMCH_DISCLAIMER } from "@/lib/data/green-mountain-community-hospital";
@@ -1251,6 +1252,7 @@ export default function HospitalFinancialScorecard() {
           </div>
 
           {/* Metric Cards */}
+          <HowToRead id="hfs.metrics" className="mb-3" />
           <div className="space-y-3">
             {metrics.map((m, i) => {
               const status = scores[i];
