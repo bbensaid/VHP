@@ -466,6 +466,36 @@ export const CHART_KEYS = {
       "**Trust** is a labelled proxy until real patient-experience (CAHPS) data is integrated; do not read it as a measurement. Bands are the book's: **80+** achieving equity, **60–79** material disparities, **below 60** pervasive disparities; dimension bars are also orange at 40–59 and red below 40.",
     ],
   },
+  "phm.markov": {
+    where: "Research Lab → Population & Equity → Population Health Modeler → Chronic Disease Model",
+    chart: "10-year disease state distribution",
+    items: [
+      "One bar per year (Base, then years 1–10). Each bar is the whole cohort, split into the disease states in the colour key above; the segments add up to 100%. Hover a segment for its share.",
+      "Each year the cohort moves between states using the model's yearly transition probabilities (a Markov model); with an intervention, those probabilities shift toward the healthier states. The key above gives each state's annual cost and quality-of-life weight.",
+    ],
+  },
+  "phm.savings": {
+    where: "Research Lab → Population & Equity → Population Health Modeler → Intervention Impact (Savings Breakdown)",
+    chart: "Savings by intervention",
+    items: [
+      "For each intervention: **saves** = ED visits avoided × the ED visit cost + admissions avoided × the admission cost; **net** = savings minus the intervention's cost. The bar is that intervention's share of total savings.",
+    ],
+  },
+  "phm.outcomes": {
+    where: "Research Lab → Population & Equity → Population Health Modeler → Intervention Impact (outcomes prevented)",
+    chart: "Events prevented",
+    items: [
+      "Hospitalizations, ED visits, major complications and deaths prevented under your settings. The bars share one scale: the largest of the four is full, so you can compare them.",
+    ],
+  },
+  "phm.epidemic": {
+    where: "Research Lab → Population & Equity → Population Health Modeler → SIR Epidemic Model",
+    chart: "90-day epidemic curve: active infections, with and without vaccination",
+    items: [
+      "One row per week. The **red** bar is active infections with no intervention; the **teal** bar, with your vaccination programme and distancing. Both use the same scale (the highest weekly count on the chart is full), so their lengths compare directly; the counts are on the right.",
+      "The model is a standard SIR (susceptible → infected → recovered) simulation driven by R₀. Herd immunity is reached when effective vaccine coverage is at least 1 − 1/R₀. Where shown, the hospital-capacity marker is the number of active infections the hospital beds could absorb at the model's hospitalization rate.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

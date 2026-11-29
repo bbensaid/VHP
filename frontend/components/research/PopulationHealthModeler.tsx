@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Activity,
   TrendingDown,
@@ -680,6 +681,7 @@ function ChronicDiseaseTab() {
         <div className="text-xs text-teal-400 font-semibold uppercase tracking-wider mb-4">
           10-Year Disease State Distribution{applyIntervention ? " — With Intervention" : " — Baseline"}
         </div>
+        <HowToRead id="phm.markov" className="mb-3" />
         <div className="space-y-2">
           {historyBase.map((yearDist, year) => {
             const displayDist = applyIntervention ? historyIntv[year] : yearDist;
@@ -941,6 +943,7 @@ function UtilizationTab() {
           <div className="text-xs text-teal-400 font-semibold uppercase tracking-wider mb-4">
             Savings Breakdown by Intervention
           </div>
+        <HowToRead id="phm.savings" className="mb-3" />
           <div className="space-y-3">
             {interventions.map((intv, i) => {
               const savings = intv.edReduction * ED_COST + intv.hospReduction * HOSP_COST;
@@ -1140,10 +1143,13 @@ function InterventionImpactTab() {
           <label className="text-xs text-teal-400 font-semibold uppercase tracking-wider block">
             Outcomes Prevented (Annual)
           </label>
-          <OutcomeBar label="Hospitalizations" value={hospPrevented} max={Math.max(1, hospPrevented * 2)} color="#0d9488" unit="" />
-          <OutcomeBar label="ED Visits" value={edPrevented} max={Math.max(1, edPrevented * 2)} color="#0891b2" unit="" />
-          <OutcomeBar label="Major Complications" value={complicationsPrevented} max={Math.max(1, complicationsPrevented * 2)} color="#7c3aed" unit="" />
-          <OutcomeBar label="Deaths" value={deathsPrevented} max={Math.max(1, deathsPrevented * 2)} color="#dc2626" unit="" />
+          {/* One scale for all four (fixed 2026-11-29): each bar used twice its own value as its max,
+              so every bar was always half full whatever the number. Now relative to the largest. */}
+          <HowToRead id="phm.outcomes" className="mb-2" />
+          <OutcomeBar label="Hospitalizations" value={hospPrevented} max={Math.max(1, hospPrevented, edPrevented, complicationsPrevented, deathsPrevented)} color="#0d9488" unit="" />
+          <OutcomeBar label="ED Visits" value={edPrevented} max={Math.max(1, hospPrevented, edPrevented, complicationsPrevented, deathsPrevented)} color="#0891b2" unit="" />
+          <OutcomeBar label="Major Complications" value={complicationsPrevented} max={Math.max(1, hospPrevented, edPrevented, complicationsPrevented, deathsPrevented)} color="#7c3aed" unit="" />
+          <OutcomeBar label="Deaths" value={deathsPrevented} max={Math.max(1, hospPrevented, edPrevented, complicationsPrevented, deathsPrevented)} color="#dc2626" unit="" />
 
           <div className="border-t border-slate-800 pt-3 space-y-2">
             <div className="text-xs text-slate-400 font-semibold">Evidence-Based Parameters</div>
@@ -1307,8 +1313,10 @@ function SIRTab() {
   const peakICUBase = peakBase.count * ICU_RATE;
   const peakICUVax = peakVax.count * ICU_RATE;
 
-  const maxIForChart = Math.max(peakBase.count, 1);
-  const maxIVForChart = Math.max(peakVax.count, 1);
+  // ONE scale for both scenarios (fixed 2026-11-29): each was scaled to its own peak, so a vaccine
+  // that cut cases 90% still drew bars as long as the no-vaccine ones and hid the effect.
+  const maxIForChart = Math.max(peakBase.count, peakVax.count, 1);
+  const maxIVForChart = maxIForChart;
 
   // Find overwhelm day (when peak hosp > capacity)
   const overwhelmDay = useMemo(() => {
@@ -1455,6 +1463,7 @@ function SIRTab() {
         <div className="text-xs text-teal-400 font-semibold uppercase tracking-wider mb-1">
           90-Day Epidemic Curve — Active Infections
         </div>
+        <HowToRead id="phm.epidemic" className="mb-3" />
         <div className="flex gap-4 mb-4 text-xs">
           <div className="flex items-center gap-1.5">
             <div className="w-3 h-1 rounded bg-red-500" />
