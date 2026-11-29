@@ -160,7 +160,7 @@ const Footer: React.FC = () => {
               </button>
             </div>
             <p className="text-[11px] text-slate-500 mt-3">
-              Join xxx+ healthcare executives. Unsubscribe anytime.
+              Join the HTR community. Unsubscribe anytime.
             </p>
           </div>
         </div>
