@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { Building2, GitCompare, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -99,6 +100,7 @@ export default function StatewideEHRLab() {
         </Field>
       </div>
 
+      <HowToRead id="sehr.options" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <PathCard title="Path A — Single Statewide EHR" icon={<Building2 className="w-4 h-4" />}
           win={!fhirWins} score={r.ehrScore}

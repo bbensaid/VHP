@@ -361,6 +361,56 @@ export const CHART_KEYS = {
       "Each measure earns 1–5 stars from where its rate falls against the measure's (illustrative) cut points; for measures where lower is better, the scale is reversed. A **domain's** stars are its measures' stars averaged with their weights; the bar is that average out of 5.",
     ],
   },
+  "dhl.access": {
+    where: "Research Lab → Technology & AI → Digital Health Lab (Access Improvement)",
+    chart: "Substitution vs access expansion",
+    items: [
+      "Of all telehealth visits in the scenario: **substitution** is the share that replaces an in-person visit that would have happened anyway; **access expansion** is the share that is new care that would not have happened. Each bar is that share (full = 100%).",
+    ],
+  },
+  "dhl.pam": {
+    where: "Research Lab → Technology & AI → Digital Health Lab (PAM Activation Distribution)",
+    chart: "Patients by activation level, before the intervention",
+    items: [
+      "PAM (Patient Activation Measure) sorts patients into four levels, from 1 (disengaged) to 4 (maintaining healthy behaviour). Each card gives the number of patients at that level and their assumed annual cost; the bar is the level's share relative to the largest group. The baseline shares and costs are the model's assumptions.",
+    ],
+  },
+  "dhl.roi": {
+    where: "Research Lab → Technology & AI → Digital Health Lab (Savings Breakdown)",
+    chart: "Where the interoperability savings come from",
+    items: [
+      "Each bar is one savings component's share of the total savings computed from your inputs; the dollars are on the right.",
+    ],
+  },
+  "emr.vendors": {
+    where: "Research Lab → Interoperability → EMR/EHR Lab (vendor comparison)",
+    chart: "Vendor scores by criterion",
+    items: [
+      "Each small bar is the vendor's score on one criterion, 0–100. The scores are illustrative composites informed by public KLAS and ONC market data, for comparing trade-offs, not endorsements. The large number is the **composite**: the criteria scores averaged with the weights you set.",
+    ],
+  },
+  "emr.time": {
+    where: "Research Lab → Interoperability → EMR/EHR Lab (Clinical workflow simulator)",
+    chart: "Daily EHR time vs the national benchmark",
+    items: [
+      "The bar is the modelled minutes per day a clinician spends in the EHR with your panel, levers and vendor; it is full at 576 minutes. The **black line** is the published benchmark of 360 minutes (family physicians, Arndt et al., Annals of Family Medicine, 2017). The bar turns **amber** above the benchmark.",
+    ],
+  },
+  "fhir.score": {
+    where: "Research Lab → Interoperability → FHIR Interoperability Lab (compliance checklist)",
+    chart: "Compliance score",
+    items: [
+      "The score is the number of requirements you ticked as met divided by the total, as a percentage; the bar shows the same. **Green** at 90% or more (compliant), **amber** 70–89% (partially compliant), **red** below 70%.",
+    ],
+  },
+  "sehr.options": {
+    where: "Research Lab → Interoperability → Statewide EHR Modeler",
+    chart: "Single statewide EHR vs FHIR-based exchange",
+    items: [
+      "Each option is scored 0–100 on four dimensions: data **timeliness**, **no lock-in** to one vendor, **low disruption** of the migration, and **cost** (the cheaper option's 10-year cost is 100; the other is scaled against it). Timeliness, lock-in and disruption are HTR's judgements; the costs come from your inputs and the model's per-hospital and per-practice assumptions.",
+      "The **overall score** (large number) averages the four with weights: timeliness 25, cost 30, disruption 20, lock-in 12 plus up to 25 more with the lock-in slider. The higher score is highlighted as the better fit for your priorities.",
+    ],
+  },
   "cea.wtp": {
     where: "Research Lab → Payment Models → Cost-Effectiveness Analysis Calculator (Willingness-to-Pay Threshold Comparison)",
     chart: "Your ICER against four willingness-to-pay thresholds",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   FlaskConical,
   Copy,
@@ -1844,6 +1845,7 @@ function ComplianceTab() {
   return (
     <div className="space-y-5">
       {/* Score Panel */}
+      <HowToRead id="fhir.score" />
       <div className="rounded-xl border border-indigo-100 bg-gradient-to-r from-indigo-50 to-blue-50 p-5 flex items-center gap-6">
         <div className="text-center min-w-24">
           <p className={`text-5xl font-bold ${scoreColor}`}>{score}<span className="text-2xl">%</span></p>

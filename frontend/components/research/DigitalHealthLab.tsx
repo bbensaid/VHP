@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import {
   Activity,
   Video,
@@ -852,6 +853,7 @@ function TelehealthModeler() {
 
         <div className="bg-slate-800/40 border border-slate-700 rounded-2xl p-5">
           <SectionTitle>Access Improvement</SectionTitle>
+          <HowToRead id="dhl.access" className="mb-3" />
           <div className="space-y-2">
             <Stat label="New Patients Reached / Month" value={fmt(results.newPatientsReached)} />
             <Stat label="Patient Hours Saved / Month" value={`${fmt(results.patientTimeSaved, 0)} hrs`} />
@@ -1038,6 +1040,7 @@ function EngagementComparison() {
       {/* PAM Distribution */}
       <div className="bg-slate-800/40 border border-slate-700 rounded-2xl p-5">
         <SectionTitle>PAM Activation Distribution (Baseline)</SectionTitle>
+          <HowToRead id="dhl.pam" className="mb-3" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {results.baselineDist.map((l) => (
             <div key={l.level} className="bg-slate-900/60 rounded-xl p-3">
@@ -1045,7 +1048,7 @@ function EngagementComparison() {
               <div className="text-white font-bold text-lg">{fmt(l.count)}</div>
               <div className="text-slate-400 text-xs">{l.label}</div>
               <div className="text-slate-400 text-xs">${fmt(l.costPerPatient)}/yr</div>
-              <div className={`mt-2 h-1.5 rounded-full ${l.color}`} style={{ width: `${l.pct * 3}%` }} />
+              <div className={`mt-2 h-1.5 rounded-full ${l.color}`} style={{ width: `${(l.pct / Math.max(...results.baselineDist.map((x) => x.pct))) * 100}%` }} />
             </div>
           ))}
         </div>
@@ -1505,6 +1508,7 @@ function EHROptimization() {
 
         <div className="bg-slate-800/40 border border-slate-700 rounded-2xl p-5 space-y-2">
           <SectionTitle>Savings Breakdown</SectionTitle>
+          <HowToRead id="dhl.roi" className="mb-3" />
           {[
             { label: "Documentation Reduction", value: results.docSavings, color: "text-cyan-400" },
             { label: "Intervention Time Savings", value: results.interventionDollarSavings, color: "text-teal-400" },

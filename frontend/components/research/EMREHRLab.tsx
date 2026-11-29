@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import { useSearchParams } from "next/navigation";
 import {
   Building2,
@@ -181,6 +182,7 @@ function VendorComparison({
         </span>
       </div>
       <Disclaimer text="Scores are illustrative composites informed by public KLAS/ONC market-share data — for comparing trade-offs, not endorsements or procurement advice." />
+      <HowToRead id="emr.vendors" className="mt-3" />
     </div>
   );
 }
@@ -530,6 +532,7 @@ function WorkflowSim({ vendor }: { vendor: Vendor }) {
         <Stat label="Annual burnout cost" value={fmtUSD(r.annualBurnoutCost)} tone={r.annualBurnoutCost > 0 ? "warn" : "good"} />
       </div>
 
+      <HowToRead id="emr.time" />
       <div className="rounded-xl border border-slate-200 p-4">
         <div className="flex justify-between text-xs text-slate-500 mb-1">
           <span>Daily EHR time vs. national benchmark</span>
