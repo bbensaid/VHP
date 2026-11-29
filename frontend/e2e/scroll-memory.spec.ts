@@ -80,3 +80,35 @@ for (const width of [1918, 390]) test(`link to a book chapter lands on the chapt
   await page.goBack();
   await expect.poll(() => pos(page), { timeout: 15_000 }).toBeLessThanOrEqual(2);
 });
+
+test("Academy lessons: Next updates the address; Back returns to the previous lesson at the same spot; Forward too", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // A long published lesson with a next lesson after it.
+  await page.goto("/academy/tracks/hospital-finance/direct-indirect-costs");
+  const box = page.locator("#lesson-scroll");
+  await expect(box).toBeVisible({ timeout: 120_000 });
+  await expect(page.locator('html[data-scroll-memory="ready"]')).toHaveCount(1, { timeout: 120_000 });
+  const first = new URL(page.url()).pathname;
+  const pos = () => box.evaluate((el) => el.scrollTop);
+  await expect(async () => {
+    await box.evaluate((el) => { el.scrollTop = 1200; });
+    expect(Math.abs((await pos()) - 1200)).toBeLessThanOrEqual(2);
+  }).toPass({ timeout: 60_000 });
+  await page.waitForTimeout(400);
+
+  await page.getByRole("button", { name: /Next/ }).last().click();
+  await expect.poll(() => new URL(page.url()).pathname, { timeout: 15_000 }).not.toBe(first);
+  const second = new URL(page.url()).pathname;
+  await expect.poll(pos, { timeout: 10_000 }).toBeLessThanOrEqual(2);
+  await page.waitForTimeout(1000);
+  const readTo = await box.evaluate((el) => { el.scrollTop = Math.min(900, el.scrollHeight); return el.scrollTop; });
+  await page.waitForTimeout(400);
+
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).pathname, { timeout: 15_000 }).toBe(first);
+  await expect.poll(async () => Math.abs((await pos()) - 1200), { timeout: 15_000 }).toBeLessThanOrEqual(5);
+
+  await page.goForward();
+  await expect.poll(() => new URL(page.url()).pathname, { timeout: 15_000 }).toBe(second);
+  await expect.poll(async () => Math.abs((await pos()) - readTo), { timeout: 15_000 }).toBeLessThanOrEqual(5);
+});

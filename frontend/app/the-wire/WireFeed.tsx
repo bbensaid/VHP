@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition, useEffect } from "react";
+import TimeAgo from "@/components/TimeAgo";
 import {
   ArrowPathIcon,
   ArrowTopRightOnSquareIcon,
@@ -11,7 +12,6 @@ import WireCommentDrawer from "@/components/WireCommentDrawer";
 import { PILLAR_LABELS } from "@/lib/taxonomy";
 import {
   tagItem,
-  timeAgo,
   type WireItem,
   type UnavailableSource,
   type EnrichedWireItem,
@@ -138,7 +138,7 @@ export default function WireFeed({
                     )}
                     <ImpactDots score={item.impact} />
                     {item.published_at && (
-                      <span className="text-[10px] text-slate-400">{timeAgo(item.published_at)}</span>
+                      <span className="text-[10px] text-slate-400"><TimeAgo iso={item.published_at} /></span>
                     )}
                   </div>
                   <a href={item.url} target="_blank" rel="noopener noreferrer"
@@ -178,7 +178,7 @@ export default function WireFeed({
           </button>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-slate-400">Updated {timeAgo(lastFetch)}</span>
+          <span className="text-xs text-slate-400"><TimeAgo iso={lastFetch} prefix="Updated " /></span>
           <button onClick={refresh} disabled={isPending}
             className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors disabled:opacity-50">
             <ArrowPathIcon className={`w-3.5 h-3.5 ${isPending ? "animate-spin" : ""}`} />
@@ -207,7 +207,7 @@ export default function WireFeed({
                       </span>
                       <ImpactDots score={item.impact} />
                       {item.published_at && (
-                        <span className="text-[11px] text-slate-400">{timeAgo(item.published_at)}</span>
+                        <span className="text-[11px] text-slate-400"><TimeAgo iso={item.published_at} /></span>
                       )}
                     </div>
                     <a href={item.url} target="_blank" rel="noopener noreferrer" className="block">

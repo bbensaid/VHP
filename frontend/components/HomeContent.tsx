@@ -1,13 +1,14 @@
 "use client";
 
 import { RESEARCH_LAB_TOOL_COUNT } from "@/lib/taxonomy/tools";
+import TimeAgo from "@/components/TimeAgo";
 import { useState } from "react";
 import Link from "next/link";
 import PillarHero from "@/components/home/PillarHero";
 import { PILLARS, EQUITY_IMPERATIVE } from "@/lib/taxonomy";
 import { useBrand } from "@/components/BrandContext";
 import { isAdvisoryPath } from "@/lib/brand";
-import { timeAgo, type EnrichedWireItem } from "@/lib/wire/tag";
+import { type EnrichedWireItem } from "@/lib/wire/tag";
 
 interface HomeContentProps {
   /** Live Wire headlines, already pillar-tagged (lib/wire). */
@@ -300,7 +301,7 @@ export default function HomeContent({ feed }: HomeContentProps) {
                   </p>
                   <p className="text-xs text-slate-400 mt-0.5">
                     {item.label}
-                    {item.published_at && <> · {timeAgo(item.published_at)}</>}
+                    {item.published_at && <TimeAgo iso={item.published_at} prefix=" · " />}
                     {item.equityFlag && <span className="ml-2 text-violet-600 font-semibold">⚖ Equity</span>}
                   </p>
                 </div>

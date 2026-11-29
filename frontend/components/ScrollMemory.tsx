@@ -28,14 +28,18 @@ const RESTORE_FOR_MS = 10000;
 
 const urlKey = () => location.pathname + location.search + location.hash;
 
-function load(): Record<string, number> {
-  try { return JSON.parse(sessionStorage.getItem(STORE) || "{}"); } catch { return {}; }
+function load(store: string): Record<string, number> {
+  try { return JSON.parse(sessionStorage.getItem(store) || "{}"); } catch { return {}; }
 }
-function save(map: Record<string, number>) {
-  try { sessionStorage.setItem(STORE, JSON.stringify(map)); } catch { /* private mode: in-memory only */ }
+function save(store: string, map: Record<string, number>) {
+  try { sessionStorage.setItem(store, JSON.stringify(map)); } catch { /* private mode: in-memory only */ }
 }
 
-export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLElement | null> }) {
+/**
+ * `store` separates boxes: the Academy lesson player scrolls its own box inside an
+ * overflow-hidden #app-scroll, and the two must not overwrite each other's positions.
+ */
+export default function ScrollMemory({ scrollRef, store = STORE }: { scrollRef: RefObject<HTMLElement | null>; store?: string }) {
   const pathname = usePathname();
   const positions = useRef<Record<string, number>>({});
   const currentKey = useRef<string>("");
@@ -45,7 +49,7 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
 
   // Record positions as the reader scrolls, and snapshot the page being left.
   useEffect(() => {
-    positions.current = load();
+    positions.current = load(store);
     currentKey.current = urlKey();
     const el = scrollRef.current;
     if (!el) return;
@@ -53,12 +57,13 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
     const record = () => {
       if (!currentKey.current) return; // between pages: the URL and the content disagree
       positions.current[currentKey.current] = el.scrollTop;
-      save(positions.current);
+      save(store, positions.current);
     };
     const onScroll = () => { clearTimeout(t); t = setTimeout(record, 120); };
     // Leaving by a click: snapshot before the new page replaces the content.
     const onClick = (e: MouseEvent) => {
-      if ((e.target as Element | null)?.closest?.("a[href]")) { clearTimeout(t); record(); }
+      // Buttons too: the lesson player switches lessons with buttons, then pushes the new URL.
+      if ((e.target as Element | null)?.closest?.('a[href], button, [role="button"]')) { clearTimeout(t); record(); }
     };
     // Leaving by Back/Forward: the URL has already changed, the content has not.
     const onPop = () => { clearTimeout(t); record(); isPop.current = true; };
@@ -76,7 +81,7 @@ export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLE
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("pagehide", onHide);
     };
-  }, [scrollRef]);
+  }, [scrollRef, store]);
 
   // On every page change: restore (Back/Forward/reload) or start fresh (new navigation).
   useEffect(() => {

@@ -1082,7 +1082,7 @@ export default function EvidenceLibrary() {
 
         {/* Tab bar */}
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex gap-1">
+          <div className="flex gap-1 overflow-x-auto">
             {TABS.map((tab) => (
               <button
                 key={tab.id}

@@ -47,7 +47,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-violet-600 whitespace-nowrap">Green Mountain Care Board (GMCB)</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-violet-600 sm:whitespace-nowrap">Green Mountain Care Board (GMCB)</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <p className="text-sm text-slate-600 leading-relaxed mb-5">
@@ -93,7 +93,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-sky-600 whitespace-nowrap">AHS Office of Health Care Reform — Act 68 Reports</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-sky-600 sm:whitespace-nowrap">AHS Office of Health Care Reform — Act 68 Reports</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <p className="text-sm text-slate-600 leading-relaxed mb-5">
@@ -139,7 +139,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600 whitespace-nowrap">Blueprint for Health Annual Reports</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600 sm:whitespace-nowrap">Blueprint for Health Annual Reports</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -174,7 +174,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-violet-600 whitespace-nowrap">Act 167 (2022) — Hospital Transformation</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-violet-600 sm:whitespace-nowrap">Act 167 (2022) — Hospital Transformation</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -197,7 +197,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-rose-600 whitespace-nowrap">House Health Care Committee — Key Testimony</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-rose-600 sm:whitespace-nowrap">House Health Care Committee — Key Testimony</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <p className="text-sm text-slate-600 leading-relaxed mb-4">
@@ -235,7 +235,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-rose-600 whitespace-nowrap">VCCI & Medicaid Program Reports</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-rose-600 sm:whitespace-nowrap">VCCI & Medicaid Program Reports</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -266,7 +266,7 @@ export default function VermontLegislativeResourcesPage() {
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-5">
           <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-[11px] font-black uppercase tracking-widest text-indigo-600 whitespace-nowrap">AHEAD & All-Payer ACO Model Reports</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-indigo-600 sm:whitespace-nowrap">AHEAD & All-Payer ACO Model Reports</span>
           <div className="h-px flex-1 bg-slate-200" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

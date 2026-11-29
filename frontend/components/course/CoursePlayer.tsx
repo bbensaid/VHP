@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
+import ScrollMemory from "@/components/ScrollMemory";
 import { ChevronLeft, ChevronRight, Trophy, BookOpen, ArrowLeft } from "lucide-react";
 import { SparklesIcon } from "@heroicons/react/24/outline";
 import { useSidebar } from "@/components/SidebarContext";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { CourseWithProgress } from "@/types/course";
 import { CourseSidebar } from "./CourseSidebar";
 import { LessonView } from "./LessonView";
@@ -31,6 +33,26 @@ export function CoursePlayer({ course, onProgressUpdate, onQuizAttempt, onAudioU
       : allLessons[0]);
 
   const [currentLesson, setCurrentLesson] = useState(initialLesson);
+
+  // ── The address follows the lesson, and Back/Forward follow the address ──────
+  // Lessons used to switch in place, leaving the URL on the first lesson opened: Back from a
+  // link read in lesson 5 returned to lesson 1, and positions could not be remembered per lesson.
+  // Each switch now pushes the lesson's own URL; a Back/Forward to another lesson URL selects it.
+  const pathname = usePathname() || "";
+  const urlLessonSlug = pathname.split("/").filter(Boolean)[3];
+  useEffect(() => {
+    if (!currentLesson?.slug || urlLessonSlug === currentLesson.slug) return;
+    const segs = pathname.split("/").filter(Boolean);
+    if (segs.length < 3) return;
+    window.history.pushState(null, "", `/${segs.slice(0, 3).join("/")}/${currentLesson.slug}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentLesson?.slug]);
+  useEffect(() => {
+    if (!urlLessonSlug || urlLessonSlug === currentLesson?.slug) return;
+    const fromUrl = allLessons.find((l) => l.slug === urlLessonSlug);
+    if (fromUrl) setCurrentLesson(fromUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlLessonSlug]);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [courseComplete, setCourseComplete] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -250,8 +272,10 @@ export function CoursePlayer({ course, onProgressUpdate, onQuizAttempt, onAudioU
             </div>
 
             {/* Scrollable content */}
+            <ScrollMemory scrollRef={scrollContainerRef} store="htr-scroll-memory-lesson" />
             <div
               ref={scrollContainerRef}
+              id="lesson-scroll"
               className="flex-1 overflow-y-auto overscroll-contain py-6"
             >
               <div className="flex items-stretch min-h-full">

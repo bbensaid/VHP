@@ -70,6 +70,8 @@ export default function AppShell({ children, tickerData }: AppShellProps) {
   }, [setLeftOpen, setRightOpen]);
 
   // The page scrolls inside this box, not the window — ScrollMemory gives it Back/Forward positions.
+  // overflow-x-hidden: the page itself never slides sideways on a phone (site sweep 2026-11-28 found
+  // 134 pages draggable into blank space); genuinely wide content scrolls in its own overflow-x-auto box.
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const activeTickerData = tickerData;
@@ -88,7 +90,7 @@ export default function AppShell({ children, tickerData }: AppShellProps) {
   }
 
   return (
-    <div ref={scrollRef} id="app-scroll" className={`bg-white dark:bg-slate-900 flex flex-col ${isCoursePage ? "h-full overflow-hidden" : "flex-1 overflow-y-auto"}`}>
+    <div ref={scrollRef} id="app-scroll" className={`bg-white dark:bg-slate-900 flex flex-col ${isCoursePage ? "h-full overflow-hidden" : "flex-1 overflow-y-auto overflow-x-hidden"}`}>
       <ScrollMemory scrollRef={scrollRef} />
       {/* 1. Sticky Navigation Bar */}
       {isStickyBarVisible && (

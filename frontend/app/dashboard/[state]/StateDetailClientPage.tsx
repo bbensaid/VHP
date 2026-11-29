@@ -86,7 +86,7 @@ function StateDetailClientPageInner({ code, stateSlug, rht, hospitals }: ClientP
       </div>
 
       {activeTab === "indicators" && (
-        <div className="bg-white dark:bg-slate-900 p-8 rounded-b-lg border-x border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-8 rounded-b-lg border-x border-b border-slate-200 dark:border-slate-700 shadow-sm overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="text-xs uppercase text-slate-500"><tr><th className="py-2">Indicator</th><th className="py-2">Speaks to</th><th className="py-2">{s.name}</th><th className="py-2">Rank of 50 (highest value = 1)</th><th className="py-2">Source</th></tr></thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-700">

@@ -134,7 +134,7 @@ export default function OregonCCOSimulatorClient() {
       </div>
 
       <div className="max-w-5xl mx-auto px-6 py-10">
-        <div className="flex gap-2 mb-8 border-b border-slate-200">
+        <div className="flex gap-2 mb-8 border-b border-slate-200 overflow-x-auto">
           {(['scenario', 'ccos', 'timeline'] as const).map(tab => (
             <button key={tab} onClick={() => setActiveTab(tab)}
               className={`px-5 py-2.5 text-sm font-bold capitalize border-b-2 -mb-px transition-all ${

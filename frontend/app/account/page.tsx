@@ -31,18 +31,18 @@ export default async function AccountPage() {
         </div>
 
         {/* Profile card */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6 flex items-center gap-6">
-          <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-2xl font-black text-indigo-600">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6 flex flex-wrap items-center gap-4 sm:gap-6">
+          <div className="w-16 h-16 shrink-0 bg-indigo-100 rounded-full flex items-center justify-center text-2xl font-black text-indigo-600">
             {(user.fullName ?? user.email)?.[0]?.toUpperCase() ?? "?"}
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-3 flex-wrap">
               <h2 className="ty-h3 font-black text-slate-900">{user.fullName ?? "No name set"}</h2>
               <span className={`text-xs font-bold uppercase px-2.5 py-1 rounded-full ${roleBadge[user.role] ?? roleBadge.free}`}>
                 {user.role}
               </span>
             </div>
-            <p className="text-slate-500 text-sm mt-0.5">{user.email}</p>
+            <p className="text-slate-500 text-sm mt-0.5 break-all">{user.email}</p>
           </div>
           <Link href="/account/profile"
             className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded-lg px-4 py-2 hover:bg-indigo-50 transition-colors">

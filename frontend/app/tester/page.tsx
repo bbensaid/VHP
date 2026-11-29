@@ -270,6 +270,7 @@ const SECTIONS: Section[] = [
   },
   {
     id: "connect",
+    brand: "solutions", // /connect and /community are Solutions-only (lib/brand.ts isAdvisoryPath); they 404 on Review.
     title: "Connect",
     emoji: "🔗",
     color: "bg-fuchsia-700",
@@ -287,6 +288,7 @@ const SECTIONS: Section[] = [
   },
   {
     id: "community",
+    brand: "solutions", // /connect and /community are Solutions-only (lib/brand.ts isAdvisoryPath); they 404 on Review.
     title: "Community",
     emoji: "💬",
     color: "bg-pink-700",

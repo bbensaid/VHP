@@ -618,7 +618,8 @@ export default function AcademyContent({ body: rawBody }: { body: PortableTextBl
         const text = (value as BlockValue).children?.map((c) => c.text).join("") || "";
         if (text.toLowerCase() === "sources") {
           return (
-            <div className="mt-14 mb-3 pt-6 border-t border-slate-200">
+            // id="sources": the contents list links here (it was missing on every article — site sweep 2026-11-28).
+            <div id="sources" className="scroll-mt-24 mt-14 mb-3 pt-6 border-t border-slate-200">
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">Sources</p>
             </div>
           );

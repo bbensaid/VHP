@@ -223,7 +223,8 @@ export default async function ArticlePageTemplate({
           </div>
 
           <header className="mb-10 border-b border-gray-200 dark:border-slate-700 pb-10">
-            <div className="flex items-center gap-3 mb-6">
+            {/* Wraps on phones: eight action buttons on one row ran 60–130px off the screen (site sweep 2026-11-28). */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
               {article.pillar && (
                 <span
                   className={`px-3 py-1 rounded text-xs font-bold uppercase tracking-wide ${theme.badge}`}
@@ -238,7 +239,7 @@ export default async function ArticlePageTemplate({
                   day: "numeric",
                 })}
               </span>
-              <div className="ml-auto flex items-center gap-4">
+              <div className="w-full sm:w-auto sm:ml-auto flex flex-wrap items-center gap-3 sm:gap-4">
                 {article.status && (
                   <span className="text-xs font-mono text-slate-400 dark:text-slate-500 border border-gray-200 dark:border-slate-700 px-2 py-0.5 rounded">
                     {article.status}
