@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, Suspense } from "react";
+import React, { useEffect, useRef, Suspense } from "react";
+import ScrollMemory from "@/components/ScrollMemory";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import HomeSidebar from "@/components/HomeSidebar";
@@ -68,6 +69,9 @@ export default function AppShell({ children, tickerData }: AppShellProps) {
     return () => window.removeEventListener("resize", handleResize);
   }, [setLeftOpen, setRightOpen]);
 
+  // The page scrolls inside this box, not the window — ScrollMemory gives it Back/Forward positions.
+  const scrollRef = useRef<HTMLDivElement>(null);
+
   const activeTickerData = tickerData;
 
   const showBreadcrumbs = !isStudio;
@@ -84,7 +88,8 @@ export default function AppShell({ children, tickerData }: AppShellProps) {
   }
 
   return (
-    <div className={`bg-white dark:bg-slate-900 flex flex-col ${isCoursePage ? "h-full overflow-hidden" : "flex-1 overflow-y-auto"}`}>
+    <div ref={scrollRef} id="app-scroll" className={`bg-white dark:bg-slate-900 flex flex-col ${isCoursePage ? "h-full overflow-hidden" : "flex-1 overflow-y-auto"}`}>
+      <ScrollMemory scrollRef={scrollRef} />
       {/* 1. Sticky Navigation Bar */}
       {isStickyBarVisible && (
         <div className="sticky top-0 z-(--z-sticky) h-10 flex justify-center transition-all duration-300 pointer-events-none bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 shadow-[0_4px_8px_-2px_rgba(0,0,0,0.12)]">

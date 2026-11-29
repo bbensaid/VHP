@@ -1,0 +1,148 @@
+"use client";
+
+import { useEffect, useRef, type RefObject } from "react";
+import { usePathname } from "next/navigation";
+
+/**
+ * Back/forward scroll memory for the app's scroll box.
+ *
+ * Pages do not scroll the window: they scroll inside AppShell's `overflow-y-auto`
+ * box (the layout is `h-screen`). Browsers and Next.js only save and restore the
+ * WINDOW's position, so that box kept whatever offset the last page had: Back
+ * landed at the bottom of the previous page, or somewhere unrelated, and a new
+ * page opened part-way down. This does for the box what the browser does for
+ * the window:
+ *
+ *  - link / router.push to a new page  → top of the page (or the #anchor, if any)
+ *  - Back / Forward                     → exactly where the reader left that page
+ *  - reload                             → where the reader was
+ *
+ * Positions are keyed by URL (path + query + hash) in sessionStorage, so they
+ * survive a reload and a round trip through an external site.
+ * Tested by e2e/scroll-memory.spec.ts.
+ */
+const STORE = "htr-scroll-memory";
+// Pages that load data after paint (/book on a slow phone) get this long to grow tall
+// enough. Safe to be generous: any wheel/touch/mouse/key from the reader stops it at once.
+const RESTORE_FOR_MS = 10000;
+
+const urlKey = () => location.pathname + location.search + location.hash;
+
+function load(): Record<string, number> {
+  try { return JSON.parse(sessionStorage.getItem(STORE) || "{}"); } catch { return {}; }
+}
+function save(map: Record<string, number>) {
+  try { sessionStorage.setItem(STORE, JSON.stringify(map)); } catch { /* private mode: in-memory only */ }
+}
+
+export default function ScrollMemory({ scrollRef }: { scrollRef: RefObject<HTMLElement | null> }) {
+  const pathname = usePathname();
+  const positions = useRef<Record<string, number>>({});
+  const currentKey = useRef<string>("");
+  const isPop = useRef(false);
+  const cancelRestore = useRef<() => void>(() => {});
+  const first = useRef(true);
+
+  // Record positions as the reader scrolls, and snapshot the page being left.
+  useEffect(() => {
+    positions.current = load();
+    currentKey.current = urlKey();
+    const el = scrollRef.current;
+    if (!el) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const record = () => {
+      positions.current[currentKey.current] = el.scrollTop;
+      save(positions.current);
+    };
+    const onScroll = () => { clearTimeout(t); t = setTimeout(record, 120); };
+    // Leaving by a click: snapshot before the new page replaces the content.
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.("a[href]")) { clearTimeout(t); record(); }
+    };
+    // Leaving by Back/Forward: the URL has already changed, the content has not.
+    const onPop = () => { clearTimeout(t); record(); isPop.current = true; };
+    // Leaving by a full page load (external link, typed URL, reload).
+    const onHide = () => { clearTimeout(t); record(); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("pagehide", onHide);
+    document.documentElement.dataset.scrollMemory = "ready"; // e2e waits on this
+    return () => {
+      clearTimeout(t);
+      el.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, [scrollRef]);
+
+  // On every page change: restore (Back/Forward/reload) or start fresh (new navigation).
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    cancelRestore.current();
+    const key = urlKey();
+    currentKey.current = key;
+
+    const navType = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+    const restoring = isPop.current || (first.current && (navType === "reload" || navType === "back_forward"));
+    isPop.current = false;
+    const wasFirst = first.current;
+    first.current = false;
+
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const saved = positions.current[key];
+
+    let target: () => number | null;
+    if (restoring && typeof saved === "number") {
+      target = () => saved;
+    } else if (hash) {
+      target = () => {
+        const a = document.getElementById(hash);
+        if (!a) return null;
+        const mt = parseFloat(getComputedStyle(a).scrollMarginTop) || 0;
+        return el.scrollTop + a.getBoundingClientRect().top - el.getBoundingClientRect().top - mt;
+      };
+    } else if (wasFirst) {
+      return; // a fresh visit: the browser already opened it at the top
+    } else {
+      target = () => 0;
+    }
+
+    // Keep applying the target while the page finishes rendering, until it sticks
+    // or the reader takes over (wheel, touch, keys, scrollbar drag).
+    let stopped = false;
+    const start = performance.now();
+    let raf = 0;
+    const stop = () => { stopped = true; cancelAnimationFrame(raf); off(); };
+    const userTookOver = () => stop();
+    const off = () => {
+      el.removeEventListener("wheel", userTookOver);
+      el.removeEventListener("touchstart", userTookOver);
+      el.removeEventListener("mousedown", userTookOver);
+      window.removeEventListener("keydown", userTookOver);
+    };
+    el.addEventListener("wheel", userTookOver, { passive: true });
+    el.addEventListener("touchstart", userTookOver, { passive: true });
+    el.addEventListener("mousedown", userTookOver);
+    window.addEventListener("keydown", userTookOver);
+    let settledFrames = 0;
+    const tick = () => {
+      if (stopped) return;
+      const y = target();
+      if (y !== null) {
+        const want = Math.max(0, Math.min(Math.round(y), el.scrollHeight - el.clientHeight));
+        if (Math.abs(el.scrollTop - want) > 1) { el.scrollTop = want; settledFrames = 0; }
+        else if (want === Math.round(y) && ++settledFrames > 10) return stop();
+      }
+      if (performance.now() - start > RESTORE_FOR_MS) return stop();
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    cancelRestore.current = stop;
+    return stop;
+  }, [pathname, scrollRef]);
+
+  return null;
+}
