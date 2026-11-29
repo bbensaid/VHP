@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
+import HowToRead from "@/components/ui/HowToRead";
+import { GATE_CLOSED, GATE_OPEN } from "@/lib/framework/sequence-engine";
 import { Radar, Line, Bar } from "react-chartjs-2";
 import {
   Target, TrendingUp, Info, Activity, Zap, ArrowUpRight,
@@ -484,6 +486,7 @@ export default function HTIDashboard() {
                     because the analytics vendor is not yet operational and exchange is still voluntary
                     and incomplete. A rising trend is not an open gate.
                   </div>
+                  <HowToRead id="hti.pillars" className="mb-5" />
                   <div className="flex items-center gap-4 pb-2 mb-1 border-b border-slate-100 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                     <span className="w-28">Pillar</span>
                     <span className="flex-1">Readiness (sourced)</span>
@@ -503,9 +506,9 @@ export default function HTIDashboard() {
                             {score != null && (
                               <div
                                 className={`h-full rounded-full ${
-                                  score < 50
+                                  score < GATE_CLOSED
                                     ? "bg-gradient-to-r from-rose-500 to-rose-400"
-                                    : score < 70
+                                    : score < GATE_OPEN
                                       ? "bg-gradient-to-r from-amber-500 to-amber-400"
                                       : "bg-gradient-to-r from-indigo-500 to-indigo-400"
                                 }`}

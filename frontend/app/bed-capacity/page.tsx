@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import HowToRead from "@/components/ui/HowToRead";
 import Link from "next/link";
 import {
   ArrowLeftIcon, CheckCircleIcon, PhoneIcon, TruckIcon,
@@ -661,6 +662,7 @@ function CapacityGrid() {
           <option value="stress">Sort: highest stress</option>
         </select>
       </div>
+      <HowToRead id="beds.grid" className="mb-3" />
       {/* Legend */}
       <div className="flex gap-4 mb-3 flex-wrap">
         {[
@@ -731,6 +733,7 @@ function TransferRouting({ algo, onAlgoChange }: { algo: TransferAlgoId; onAlgoC
 
   return (
     <div>
+      <HowToRead id="beds.transfer" className="mb-4" />
       {showPanel && <TransferConfirmPanel patientName={`transfer to ${panelHospital}`} onDone={() => setShowPanel(false)} />}
       <AlgoSelector algos={TRANSFER_ALGOS} value={algo} onChange={onAlgoChange} />
 
@@ -984,6 +987,7 @@ function RepatriationQueue({ algo, onAlgoChange }: { algo: RepatAlgoId; onAlgoCh
 
   return (
     <div>
+      <HowToRead id="beds.repat" className="mb-4" />
       {/* Fix #5: full-screen coordination panel */}
       {showPanel && <TransferConfirmPanel patientName={panelPatient} onDone={() => setShowPanel(false)} />}
 
@@ -1188,6 +1192,7 @@ function LiveCapacityGrid({ liveData, onUpdate, onFlag }: {
           <option value="stress">Sort: highest stress</option>
         </select>
       </div>
+      <HowToRead id="beds.grid" className="mb-3" />
       {/* Legend */}
       <div className="flex gap-4 mb-3 flex-wrap">
         {[

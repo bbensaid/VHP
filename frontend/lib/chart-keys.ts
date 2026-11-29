@@ -58,6 +58,57 @@ export const CHART_KEYS = {
       "**When it shows up** lists each downstream pillar's month, its drop in points and the dependency it arrived through. **Which components have no slack** drops every pillar in turn to the same score: “No slack” means its slip moves at least one other pillar (total points lost, and the first month); “Has slack” means it costs only its own capability.",
     ],
   },
+  // ── Five-Pillar Dashboard ────────────────────────────────────────────────────
+  "hti.pillars": {
+    title: "How to read the pillar table",
+    where: "/hti-dashboard (Five-Pillar View)",
+    chart: "Five-Pillar Status: readiness score and trend per pillar",
+    items: [
+      "**Readiness** (bar and score, 0–100) is the pillar's sourced ability to deliver what the pillars downstream of it need: the same Vermont scores the HTR Simulator runs. Only Vermont is scored; other states show a dash rather than an estimate.",
+      "Bar colour is the pillar's gate state, using the simulator's thresholds: **red** below 40 (closed), **amber** 40–69 (partial), **indigo** 70 or more (open).",
+      "**Trend since Jan 2026** counts the dated, sourced milestones logged for the pillar since January 1, 2026: ▲ advances and ▼ setbacks. More advances than setbacks reads “improving”, fewer reads “decaying”, equal reads “flat”. Each milestone and its source is listed under the table.",
+      "Readiness and trend are different measurements and can disagree: a pillar can log steady advances while its gate stays closed. A rising trend is not an open gate. Equity is a test every pillar must pass, never a score.",
+    ],
+  },
+  "hti.pace": {
+    title: "How to read the pace check",
+    where: "/hti-dashboard (under the pillar table)",
+    chart: "Operations vs. the January 15, 2028 Strategic Plan (Act 68), and the Chapter 16 deadlines",
+    items: [
+      "The gap is 70 (the score at which a gate opens) minus Operations' current readiness. Points per quarter = that gap divided by the whole quarters left until January 15, 2028: the pace Operations would need to be open when AHS delivers the plan.",
+      "In the deadline list, each date shows the months left: **red** when six months or fewer remain, grey “passed” once it has gone by. The source of each deadline is under it.",
+    ],
+  },
+  // ── Bed capacity & transfer ──────────────────────────────────────────────────
+  "beds.grid": {
+    where: "/bed-capacity → Capacity grid",
+    chart: "Hospital cards: available beds by unit",
+    items: [
+      "**Demonstration data**: Vermont publishes no real-time bed feed, so counts are illustrative unless a card shows the green “live” dot.",
+      "Each card is a hospital. Each row is a unit (ICU, med/surg, behavioral, SNF): the bar's length is **available beds as a share of that unit's beds**, and the figure is available / total.",
+      "Bar colour and the card's status badge use the same scale: **green** above 20% available, **amber** above 5% up to 20%, **red** 5% or less. The badge goes by the hospital's tightest unit.",
+      "The chips across the top are whole-hospital totals and use the site-wide ticker's scale instead: green 25% or more, amber 10–24%, red under 10%. A hospital can therefore be amber at the top and green on its card.",
+    ],
+  },
+  "beds.transfer": {
+    where: "/bed-capacity → Transfer routing",
+    chart: "Ranked receiving hospitals (top four) and their match scores",
+    items: [
+      "The score ranks candidate hospitals for the chosen unit and specialty; higher is a better match under the selected rule. Scores compare hospitals within one search, not across searches or rules.",
+      "**Best overall match**: open-bed share × 40, +35 if the specialty is offered, +15 tertiary / +10 regional, +10 with a transfer center. **Specialty first**: +60 specialty, open-bed share × 25, +10 tertiary / +5 regional, +5 transfer center.",
+      "**Closest available bed**: up to 70 for drive time (0 at 3 hours or more), +20 if a bed is open, +10 specialty. **Most available capacity**: open-bed share × 70, +20 specialty, +10 transfer center. **Conserve tertiary**: +30 critical-access / +20 regional, open-bed share × 40, +20 specialty, +10 transfer center.",
+      "Drive times are estimates between hospitals; bed figures are the demonstration data above.",
+    ],
+  },
+  "beds.repat": {
+    where: "/bed-capacity → Repatriation queue",
+    chart: "Patients waiting to return to their home hospital, in priority order",
+    items: [
+      "The order of the list is the priority under the selected rule (top = first). **Most overdue first**: days past the target length of stay. **Bed-confirmed first**: patients whose home hospital has an open bed in the needed unit come first, then by days overdue. **Shortest transfer distance**: shortest drive home first.",
+      "**Combined priority**: days overdue × 20, +40 if a home bed is open, plus up to 40 more the shorter the drive home.",
+      "Patients and beds are demonstration data.",
+    ],
+  },
   // ── RHT Program Review ───────────────────────────────────────────────────────
   "rht.stateCategories": {
     where: "/rht-review/<state> (all 50 states; Vermont under “Vermont against the other 49 states”)",

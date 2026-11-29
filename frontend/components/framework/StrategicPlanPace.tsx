@@ -12,6 +12,7 @@
  */
 
 import { GATE_OPEN, gateStatus } from "@/lib/framework/sequence-engine";
+import HowToRead from "@/components/ui/HowToRead";
 
 const DEADLINE = new Date("2028-01-15T00:00:00");
 
@@ -68,6 +69,7 @@ export default function StrategicPlanPace({ operations }: { operations: number }
         maturity index and is not evidence the gate is opening. Re-score Operations as AHS&rsquo;s reports to the
         Legislature change the record (the monthly outcome reports run through January 1, 2027).
       </p>
+      <HowToRead id="hti.pace" className="mt-3" />
       <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mt-4 mb-1">
         The deadlines Chapter 16 enumerates
       </p>
