@@ -471,7 +471,7 @@ export const CHART_KEYS = {
     chart: "10-year disease state distribution",
     items: [
       "One bar per year (Base, then years 1–10). Each bar is the whole cohort, split into the disease states in the colour key above; the segments add up to 100%. Hover a segment for its share.",
-      "Each year the cohort moves between states using the model's yearly transition probabilities (a Markov model); with an intervention, those probabilities shift toward the healthier states. The key above gives each state's annual cost and quality-of-life weight.",
+      "Each year the cohort moves between states using the model's yearly transition probabilities (a Markov model); with the intervention on, the chance of progressing to a worse state is cut by the intervention's efficacy, and those members stay in their current state instead. The key above gives each state's annual cost and quality-of-life weight.",
     ],
   },
   "phm.savings": {
