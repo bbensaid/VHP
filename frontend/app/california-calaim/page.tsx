@@ -355,10 +355,11 @@ export default function CaliforniaCalAIMPage() {
                 { date: "Jan 2026", event: "Transitional Rent becomes the 15th Community Support" },
                 { date: "May 2026", event: "DHCS submits a five-year CalAIM 1115 renewal request to CMS for Jan 2027–Dec 2031; the current waiver expires Dec 31, 2026" },
               ].map((item) => (
-                <div key={item.date} className="flex gap-6 pl-10 relative">
+                <div key={item.date} className="flex flex-col sm:flex-row gap-1 sm:gap-6 pl-10 relative">
                   <div className="absolute left-2.5 top-1 w-3 h-3 rounded-full bg-teal-500 border-2 border-white shadow-sm" />
-                  <div className="w-24 shrink-0 text-xs font-bold text-teal-600 pt-0.5">{item.date}</div>
-                  <div className="text-sm text-slate-700">{item.event}</div>
+                  {/* Phones: date above the event — beside it, the event was crushed to a ~100px strip. */}
+                  <div className="sm:w-24 shrink-0 text-xs font-bold text-teal-600 pt-0.5">{item.date}</div>
+                  <div className="flex-1 min-w-0 text-sm text-slate-700">{item.event}</div>
                 </div>
               ))}
             </div>
