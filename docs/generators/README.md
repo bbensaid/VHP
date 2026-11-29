@@ -23,3 +23,5 @@ Run the 22 November addendum from a folder with the docx package installed:
     node addendum_2026-11-22.js ../HTR_Documentation_Addendum_3_2026-11-22.docx /path/to/Vermont-Health-Platform
 
 - testing_guide.js → HTR_Testing_Guide_2026-11-28.docx (the author's step-by-step test script). The 28 Nov printable set is built into docs/Testing_Round_2026-11-28/: node testing_guide.js, ops_guide.js, master_docs.js and inventory.js (with diagrams) from this folder.
+- changes_2026-11-28.js → 0_HTR_Documentation_Changes_2026-11-28.docx: one sheet of every change to the printed guides (27–28 Nov), so the author prints only that.
+- docstyle.build() now puts a blank line between any two adjacent tables: Google Docs merges touching tables (a note box became a squeezed first column).

@@ -83,6 +83,11 @@ function titlePage(title, subtitle, intro, prepared = "14 November 2026") {
 }
 
 function build(out, docTitle, footerText, children, footerDate = "14 November 2026") {
+  // Two tables with nothing between them are merged into ONE table by Google
+  // Docs on import: a note box after a table became a squeezed first column
+  // (author's screenshots, 28 Nov). Always separate adjacent tables.
+  children = children.flatMap((el, i) =>
+    i > 0 && el instanceof Table && children[i - 1] instanceof Table ? [gap(), el] : [el]);
   const doc = new Document({
     creator: "Claude", title: docTitle,
     styles: {
