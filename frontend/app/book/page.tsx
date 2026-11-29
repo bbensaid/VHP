@@ -421,7 +421,7 @@ export default async function BookPage() {
                           </div>
 
                           {/* Right: platform links */}
-                          <div className="shrink-0 min-w-45">
+                          <div className="w-full md:w-64 md:shrink-0">
                             <p className="text-[9px] font-black uppercase tracking-widest text-slate-300 mb-1.5">
                               Platform
                             </p>
