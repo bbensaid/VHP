@@ -465,8 +465,8 @@ export default function VermontAct167Page() {
             <Link href="/ahead-model" className="inline-flex items-center gap-1.5 bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-lg hover:bg-emerald-800 transition-colors">
               Explore the AHEAD Model →
             </Link>
-            <ExternalLink href="https://humanservices.vermont.gov/src/ahead-model">
-              Vermont AHS AHEAD Model page
+            <ExternalLink href="https://humanservices.vermont.gov/health-care-reform">
+              Vermont AHS Office of Health Care Reform
             </ExternalLink>
           </div>
         </div>

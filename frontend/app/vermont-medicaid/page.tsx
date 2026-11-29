@@ -318,7 +318,7 @@ export default function VermontMedicaidPage() {
         <SectionHeader label="2026 Income Guidelines" title="Monthly Income Limits by Household Size" />
         <p className="text-xs text-slate-500 mb-4 -mt-4">
           Based on 2026 Federal Poverty Level guidelines. MAGI-based income rules apply to most programs. Asset tests apply only to AABD and Choices for Care.{" "}
-          <ExternalLink href="https://dvha.vermont.gov/members/vermont-medicaid-benefits">
+          <ExternalLink href="https://dvha.vermont.gov/members/medicaid">
             Official DVHA guidelines
           </ExternalLink>
         </p>
@@ -371,7 +371,7 @@ export default function VermontMedicaidPage() {
             title="Gather your documents"
             description="You will need: proof of Vermont residency, Social Security numbers for all household members, proof of income (pay stubs, tax returns), and citizenship/immigration documents."
             cta="Document checklist (DVHA)"
-            ctaHref="https://dvha.vermont.gov/members/applying-for-vermont-medicaid"
+            ctaHref="https://dvha.vermont.gov/apply"
             external
           />
           <StepCard
@@ -420,19 +420,19 @@ export default function VermontMedicaidPage() {
               org: "2-1-1 Vermont",
               role: "Statewide resource hotline for health and human services",
               phone: "Dial 2-1-1",
-              url: "https://www.211vt.org",
+              url: "https://vermont211.org",
             },
             {
               org: "Vermont Aging & Disabilities Resource Connection",
               role: "Choices for Care enrollment and LTSS navigation",
               phone: "1-800-642-5119",
-              url: "https://ahs.vermont.gov/adrc",
+              url: "https://asd.vermont.gov/services/adrc-nwd",
             },
             {
               org: "VT Office of the Health Care Advocate",
               role: "Independent advocate for Vermonters having trouble with health coverage",
               phone: "1-800-917-7787",
-              url: "https://healthcareadvocate.vermont.gov",
+              url: "https://vtlawhelp.org/content-categories/health",
             },
           ].map((c) => (
             <div key={c.org} className="bg-white border border-slate-200 rounded-xl p-5 hover:border-rose-200 hover:shadow-sm transition-all">

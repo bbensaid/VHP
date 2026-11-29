@@ -143,8 +143,8 @@ export default function VermontSDOHPage() {
           Social determinants drive an estimated 80% of health outcomes. Vermont&apos;s healthcare system has invested heavily in connecting clinical care to social services — through VCCI SDOH screening, Blueprint Community Health Teams, SASH, and a network of community action agencies and 2-1-1 Vermont. This page maps Vermont&apos;s social services ecosystem to the clinical programs that use it.
         </p>
         <div className="flex flex-wrap gap-3">
-          <ExternalLink href="https://211vt.org/">2-1-1 Vermont (statewide resource navigation)</ExternalLink>
-          <ExternalLink href="https://mentalhealth.vermont.gov/individuals-and-families">VT Dept. of Mental Health</ExternalLink>
+          <ExternalLink href="https://vermont211.org/">2-1-1 Vermont (statewide resource navigation)</ExternalLink>
+          <ExternalLink href="https://mentalhealth.vermont.gov/">VT Dept. of Mental Health</ExternalLink>
           <ExternalLink href="https://vermontcarepartners.org/">Vermont Care Partners</ExternalLink>
         </div>
       </div>
@@ -219,7 +219,7 @@ export default function VermontSDOHPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs mb-4">
           <div className="bg-white border border-orange-200 rounded-xl p-4">
             <p className="font-bold text-orange-800 mb-1">Coverage</p>
-            <p className="text-slate-600">All 14 Vermont counties. Available by phone (dial 2-1-1), text, and online at 211vt.org. Available in multiple languages.</p>
+            <p className="text-slate-600">All 14 Vermont counties. Available by phone (dial 2-1-1), text, and online at vermont211.org. Available in multiple languages.</p>
           </div>
           <div className="bg-white border border-orange-200 rounded-xl p-4">
             <p className="font-bold text-orange-800 mb-1">Searchable Database</p>
@@ -230,7 +230,7 @@ export default function VermontSDOHPage() {
             <p className="text-slate-600">Blueprint CHTs use 2-1-1 as their referral platform. VCCI case managers close the loop on 2-1-1 referrals through care plan follow-up. SASH coordinators use 2-1-1 for housing community resource navigation.</p>
           </div>
         </div>
-        <ExternalLink href="https://211vt.org/">Visit 2-1-1 Vermont →</ExternalLink>
+        <ExternalLink href="https://vermont211.org/">Visit 2-1-1 Vermont →</ExternalLink>
       </div>
 
       {/* COMMUNITY ACTION AGENCIES */}
@@ -299,10 +299,10 @@ export default function VermontSDOHPage() {
         <SectionHeader label="Resources" title="SDOH Tools & Reference Materials" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
-            { href: "https://211vt.org/", label: "2-1-1 Vermont — Online Search", desc: "Statewide 24/7 resource database — find food, housing, health, and social services by county" },
+            { href: "https://vermont211.org/", label: "2-1-1 Vermont — Online Search", desc: "Statewide 24/7 resource database — find food, housing, health, and social services by county" },
             { href: "https://dvha.vermont.gov/providers/vermont-chronic-care-initiative/vcci-services", label: "VCCI SDOH Screening Protocol", desc: "DVHA description of the VCCI SDOH screening domains and eligibility modification (Oct 2018)" },
             { href: "https://blueprintforhealth.vermont.gov/", label: "Blueprint for Health", desc: "Community Health Teams and SDOH navigation as part of Vermont's primary care infrastructure" },
-            { href: "https://mentalhealth.vermont.gov/individuals-and-families", label: "VT Dept. of Mental Health — Individuals & Families", desc: "Mental health and SUD services resource directory by county" },
+            { href: "https://mentalhealth.vermont.gov/", label: "VT Dept. of Mental Health — Individuals & Families", desc: "Mental health and SUD services resource directory by county" },
             { href: "https://sashvt.org/", label: "SASH Vermont", desc: "Housing-based care coordination — SDOH integration model for Vermont seniors" },
             { href: "https://vermontcarepartners.org/", label: "Vermont Care Partners", desc: "The DA network umbrella organization — behavioral health and SUD community services" },
           ].map(r => (

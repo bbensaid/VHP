@@ -151,7 +151,7 @@ export default function VermontDesignatedAgenciesPage() {
           The DAs are organized under <strong>Vermont Care Partners</strong> — the statewide collaboration and advocacy organization for the DA network. Each DA is the sole designated provider for its geographic region — meaning if your DA is in crisis, there is no backup provider in your county.
         </p>
         <div className="flex flex-wrap gap-3">
-          <ExternalLink href="https://mentalhealth.vermont.gov/services/designated-agencies-and-specialized-service-agencies">VT Dept. of Mental Health: DA Overview</ExternalLink>
+          <ExternalLink href="https://mentalhealth.vermont.gov/community-resources/das-community-mental-health-agencies">VT Dept. of Mental Health: DA Overview</ExternalLink>
           <ExternalLink href="https://vermontcarepartners.org/agencies/">Vermont Care Partners — Agency Directory</ExternalLink>
           <ExternalLink href="https://ddsd.vermont.gov/designated-agencies-listed-countyregion">DDSD: DAs by County/Region</ExternalLink>
         </div>
@@ -294,8 +294,8 @@ export default function VermontDesignatedAgenciesPage() {
         <SectionHeader label="Official Resources" title="Reports & Legislative Materials" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
-            { href: "https://mentalhealth.vermont.gov/services/designated-agencies-and-specialized-service-agencies", label: "VT Dept. of Mental Health: Designated Agencies", desc: "Official DMH list of all DAs and SSAs with contact information and service descriptions" },
-            { href: "https://mentalhealth.vermont.gov/about-us/department-initiatives/mental-health-payment-reform", label: "Mental Health Payment Reform Initiative", desc: "DMH's payment reform work for DA system sustainability — Medicaid rate structures and VBC integration" },
+            { href: "https://mentalhealth.vermont.gov/community-resources/das-community-mental-health-agencies", label: "VT Dept. of Mental Health: Designated Agencies", desc: "Official DMH list of all DAs and SSAs with contact information and service descriptions" },
+            { href: "https://mentalhealth.vermont.gov/sites/mentalhealth/files/documents/DMH%20Provider%20Manual%20-%20Oct%202025%20Update%20(1).pdf", label: "DMH Provider Manual (Oct 2025) — payment reform case rates", desc: "DMH's payment reform work for DA system sustainability — Medicaid rate structures and VBC integration" },
             { href: "https://vermontcarepartners.org/agencies/", label: "Vermont Care Partners Agency Directory", desc: "Full directory of all member agencies with links and service descriptions" },
             { href: "https://ddsd.vermont.gov/designated-agencies-listed-countyregion", label: "DDSD: DAs by County/Region", desc: "Developmental Disabilities Services Division listing of DAs by county for DD-specific services" },
             { href: "https://ago.vermont.gov/community-justice-unit/mental-health-crisis-response-commission", label: "Mental Health Crisis Response Commission", desc: "VT Attorney General's commission examining the intersection of mental health, crisis response, and law enforcement — directly relevant to DA emergency services" },

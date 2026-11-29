@@ -22,7 +22,7 @@ SRC = {
     's1506status': "Congress bill status record for S.1506 (updated Nov 20, 2026) — https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1506.xml",
     'hr3069': "H.R.3069, Medicare for All Act, 119th Congress, introduced text — https://www.govinfo.gov/content/pkg/BILLS-119hr3069ih/xhtml/BILLS-119hr3069ih.html",
     'hr10924': "H.R.10924, Medicare for America Act of 2026, introduced text and CRS summary — https://www.govinfo.gov/content/pkg/BILLS-119hr10924ih/xml/BILLS-119hr10924ih.xml",
-    'cbo': "CBO Director Phillip Swagel, A Single-Payer Health Care System That Is Based on Medicare's Fee-for-Service Program, testimony to the Senate Budget Committee, May 12, 2022 (NLM copy) — https://collections.nlm.nih.gov/txt/nlm:nlmuid-9918471188406676-pdf",
+    'cbo': "CBO Director Phillip Swagel, A Single-Payer Health Care System That Is Based on Medicare's Fee-for-Service Program, testimony to the Senate Budget Committee, May 12, 2022 (NLM copy) — https://collections.nlm.nih.gov/catalog/nlm:nlmuid-9918471188406676-pdf",
     'rollcall': "Roll Call, \"Sanders: 'Medicare for All' will be HELP priority\", Nov 18, 2026 — https://rollcall.com/2026/11/18/sanders-medicare-for-all-will-be-help-priority",
     'yahoo': "Yahoo News (A. Romano), final 2026 midterm election results, Nov 20, 2026 — https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-clinch-56-seat-senate-majority-with-peltolas-alaska-win-what-they-can--and-cant--do-next-184618858.html",
     'baldwin': "Sen. Tammy Baldwin, press release on the Medicare at 50 Act, Nov 10, 2026 (republished by Urban Milwaukee) — https://urbanmilwaukee.com/?p=1237070",

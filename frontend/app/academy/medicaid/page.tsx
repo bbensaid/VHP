@@ -155,11 +155,11 @@ export default function MedicaidLearningCenterPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
             { label: "Vermont Health Connect — Online Application", url: "https://healthconnect.vermont.gov" },
-            { label: "DVHA — Vermont Medicaid Benefits & Eligibility", url: "https://dvha.vermont.gov/members/vermont-medicaid-benefits" },
+            { label: "DVHA — Vermont Medicaid Benefits & Eligibility", url: "https://dvha.vermont.gov/members/medicaid" },
             { label: "Vermont Legal Aid — Medicaid Appeals Help", url: "https://www.vtlegalaid.org" },
-            { label: "VT Office of the Health Care Advocate", url: "https://healthcareadvocate.vermont.gov" },
-            { label: "Aging & Disability Resource Connection (ADRC)", url: "https://ahs.vermont.gov/adrc" },
-            { label: "Vermont 2-1-1 Health & Human Services Hotline", url: "https://www.211vt.org" },
+            { label: "VT Office of the Health Care Advocate", url: "https://vtlawhelp.org/content-categories/health" },
+            { label: "Aging & Disability Resource Connection (ADRC)", url: "https://asd.vermont.gov/services/adrc-nwd" },
+            { label: "Vermont 2-1-1 Health & Human Services Hotline", url: "https://vermont211.org" },
           ].map((r) => (
             <a
               key={r.label}

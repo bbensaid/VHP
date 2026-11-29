@@ -176,7 +176,7 @@ function computeResults(inputs: SimInputs): EligibilityResult[] {
         details: "Covers all standard Medicaid benefits plus long-term care services. An asset test applies (generally $2,000 individual / $3,000 couple). SSI recipients are automatically eligible. May coordinate with Medicare.",
         color: "border-amber-300",
         badge: "bg-amber-100 text-amber-700",
-        applyUrl: "https://dvha.vermont.gov/members/applying-for-vermont-medicaid",
+        applyUrl: "https://dvha.vermont.gov/apply",
       });
     } else if (fplPct <= 150) {
       results.push({
@@ -186,7 +186,7 @@ function computeResults(inputs: SimInputs): EligibilityResult[] {
         details: "AABD uses a modified income calculation that may allow certain deductions. An eligibility worker can review your full circumstances. Asset tests also apply.",
         color: "border-amber-200",
         badge: "bg-amber-50 text-amber-600",
-        applyUrl: "https://dvha.vermont.gov/members/applying-for-vermont-medicaid",
+        applyUrl: "https://dvha.vermont.gov/apply",
       });
     }
   }
@@ -200,7 +200,7 @@ function computeResults(inputs: SimInputs): EligibilityResult[] {
       details: "Choices for Care provides personal care, adult day services, and residential care for people who need nursing-facility-level assistance but want to remain at home or in the community. Eligibility requires a functional assessment (ADL evaluation) in addition to income screening. Income limit is ~300% SSI ($2,982/mo individual; 2026 SSI rate $994).",
       color: "border-teal-200",
       badge: "bg-teal-50 text-teal-700",
-      applyUrl: "https://ahs.vermont.gov/adrc",
+      applyUrl: "https://asd.vermont.gov/services/adrc-nwd",
     });
   }
 

@@ -112,7 +112,7 @@ export default function VermontLegislativeResourcesPage() {
             desc="December 2024 AHS presentation on Vermont's Health Care Reform Efforts — full system overview including AHEAD, Blueprint, and Act 167 status.">
             Vermont Health Care Reform Efforts — AHS (Dec 2024)
           </ExternalLink>
-          <ExternalLink href="https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Health%20Care/Health%20Care%20Reform/W~Brendan%20Krause~Vermont%27s%20Health%20Care%20Reform%20Efforts%20~1-31-2025.pdf"
+          <ExternalLink href="https://legislature.vermont.gov/committee/document/2026/15/Date/1-31-2025"
             desc="January 31, 2025 testimony to the House Health Care Committee on Vermont's health care reform efforts — primary care, hospital transformation, and AHEAD status.">
             Vermont Health Care Reform — House Committee Testimony (Jan 2025)
           </ExternalLink>
@@ -216,7 +216,7 @@ export default function VermontLegislativeResourcesPage() {
             desc="Vermont Care Partners presentation on the Mental Health Continuum — full spectrum from prevention through inpatient, with DA system data (January 2024).">
             VCP: Mental Health Continuum Presentation (Jan 2024)
           </ExternalLink>
-          <ExternalLink href="https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Health%20Care/Health%20Care%20Reform/W~Brendan%20Krause~Vermont%27s%20Health%20Care%20Reform%20Efforts%20~1-31-2025.pdf"
+          <ExternalLink href="https://legislature.vermont.gov/committee/document/2026/15/Date/1-31-2025"
             desc="AHS January 31, 2025 testimony on Vermont health care reform efforts — comprehensive update on Act 167, Act 68, AHEAD, Blueprint, and VCCI status.">
             AHS Health Care Reform Overview Testimony (Jan 2025)
           </ExternalLink>
@@ -224,7 +224,7 @@ export default function VermontLegislativeResourcesPage() {
             desc="AHS OHCR follow-up testimony on the Health Care Workforce Strategic Plan — joint hearing with Senate committee (January 2024).">
             AHS Workforce Strategic Plan Testimony (Jan 2024)
           </ExternalLink>
-          <ExternalLink href="https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Corrections%20and%20Institutions/Department%20of%20Corrections/Vermont%20Medicaid%20Reentry%20Program/W~Aviva%20Tevah~VCCI%20Presentation~1-21-2026.pdf"
+          <ExternalLink href="https://legislature.vermont.gov/committee/document/2026/17/Subject/633705"
             desc="VCCI presentation to the House Corrections Committee on the Vermont Medicaid Reentry Initiative — VCCI's role in Medicaid re-entry for individuals leaving incarceration (January 2026).">
             VCCI Medicaid Reentry Presentation (Jan 2026)
           </ExternalLink>
@@ -255,7 +255,7 @@ export default function VermontLegislativeResourcesPage() {
             desc="2017 House Health Care Committee presentation on VCCI — foundational program description including eligibility methodology, risk stratification approach, and outcomes data. Still the most detailed public description of the VCCI scoring model.">
             VCCI House Committee Presentation (2017 — foundational)
           </ExternalLink>
-          <ExternalLink href="https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/vt-global-commitment-to-health-annl-rpt-2018.pdf"
+          <ExternalLink href="https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/vt/Global-Commitment-to-Health/vt-global-commitment-to-health-annl-rpt-2018.pdf"
             desc="CMS annual monitoring report on Vermont's Global Commitment to Health 1115 waiver — covers VCCI as a key waiver deliverable with outcome data.">
             CMS: Vermont Global Commitment Annual Report (2018)
           </ExternalLink>

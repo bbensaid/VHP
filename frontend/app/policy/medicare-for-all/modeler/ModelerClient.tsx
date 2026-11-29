@@ -274,7 +274,7 @@ export default function ModelerClient() {
         <ol className="text-xs text-slate-600 space-y-1.5 list-decimal pl-5">
           {[SOURCE_LINKS.orders, SOURCE_LINKS.staff, SOURCE_LINKS.cms, ...COMMERCIAL_PRICE_PRESETS.map((p) => ({ label: p.source, url: p.url })),
             { label: "S.1506, Medicare for All Act, §§ 611, 615 (introduced text)", url: "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/xhtml/BILLS-119s1506is.html" },
-            { label: "CBO Director P. Swagel, testimony to the Senate Budget Committee, May 12, 2022 (NLM copy)", url: "https://collections.nlm.nih.gov/txt/nlm:nlmuid-9918471188406676-pdf" },
+            { label: "CBO Director P. Swagel, testimony to the Senate Budget Committee, May 12, 2022 (NLM copy)", url: "https://collections.nlm.nih.gov/catalog/nlm:nlmuid-9918471188406676-pdf" },
           ].filter((s, i, a) => a.findIndex((x) => x.url === s.url && x.label === s.label) === i).map((s) => (
             <li key={s.label}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{s.label}</a></li>
           ))}
