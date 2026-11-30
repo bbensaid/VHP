@@ -27,3 +27,5 @@ Run the 22 November addendum from a folder with the docx package installed:
 - docstyle.build() now puts a blank line between any two adjacent tables: Google Docs merges touching tables (a note box became a squeezed first column).
 - ahs_ads_partnership.js → HTR_AHS_ADS_RHT_Partnership_Roadmap_2026-11-29.docx (draft report for the AHS Health Reform team: AHS–ADS partnership and the ADS resources RHT needs). Reads frontend/lib/data/rht-review/vermont-year1.json: node ahs_ads_partnership.js <out.docx> <project root>
 - ahs_ads_deck.js → HTR_AHS_ADS_RHT_Partnership_Deck_2026-11-29.pptx (14-slide version with speaker notes). Needs pptxgenjs: NODE_PATH=<scratch>/node_modules node ahs_ads_deck.js <out.pptx> <project root>
+- hie_restart_roadmap.js → HTR_HIE_Program_Restart_Roadmap_2026-11-30.docx (HIE + UHDS + MDWAS + RHT support restart; workstream rubric; project-manager return process): node hie_restart_roadmap.js <out.docx> <project root>
+- hie_restart_deck.js → HTR_HIE_Program_Restart_Deck_2026-11-30.pptx (18 slides with speaker notes). Same pptxgenjs NODE_PATH as above. Both read the workstream scores from hie_restart_data.js, so report and deck cannot disagree.
