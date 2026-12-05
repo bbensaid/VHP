@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { FORCE_ROLE_PICKER } from "@/components/WelcomeRedirect";
 
 const BOOT_KEY = "htr-boot-id";
 const SKIP_PATHS = ["/welcome", "/beta", "/login", "/signup", "/studio"];
@@ -32,8 +33,8 @@ export default function StartAtHome({ bootId }: { bootId: string | null }) {
       seen = localStorage.getItem(BOOT_KEY);
       if (seen === bootId) return;
       localStorage.setItem(BOOT_KEY, bootId);
-      // First-time visitors go through /welcome (WelcomeRedirect) instead.
-      if (!localStorage.getItem("htr-user-role")) return;
+      // First-time visitors go through /welcome (WelcomeRedirect) instead, while that redirect is on.
+      if (FORCE_ROLE_PICKER && !localStorage.getItem("htr-user-role")) return;
     } catch {
       return;
     }
