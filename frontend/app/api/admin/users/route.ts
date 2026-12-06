@@ -26,14 +26,43 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: "Invalid role" }, { status: 400 });
   }
 
-  // Upsert into user_roles (one row per user — overwrite existing role)
-  const { error } = await dbAdmin
-    .from("user_roles")
-    .upsert({ user_id: userId, role }, { onConflict: "user_id" });
-
-  if (error) {
-    console.error("[admin/users] role update error:", error.message);
+  // user_roles is UNIQUE(user_id, role), NOT unique on user_id: a user may hold
+  // several rows and the app takes the highest. An upsert with
+  // onConflict "user_id" is rejected by Postgres ("no unique or exclusion
+  // constraint matching the ON CONFLICT specification"), which is what made
+  // every change from this screen fail. The admin's choice is meant to be the
+  // user's ONE role, so: keep or UPDATE a single row (an UPDATE fires the
+  // role-change audit trigger), then delete every other row.
+  const fail = (msg: string) => {
+    console.error("[admin/users] role update error:", msg);
     return NextResponse.json({ error: "Failed to update role" }, { status: 500 });
+  };
+
+  const { data: existing, error: readErr } = await dbAdmin
+    .from("user_roles")
+    .select("id,role")
+    .eq("user_id", userId);
+  if (readErr) return fail(readErr.message);
+
+  const rows = (existing ?? []) as { id: string; role: string }[];
+  let keepId = rows.find((r) => r.role === role)?.id;
+
+  if (!keepId && rows.length > 0) {
+    keepId = rows[0].id;
+    const { error } = await dbAdmin.from("user_roles").update({ role }).eq("id", keepId);
+    if (error) return fail(error.message);
+  } else if (!keepId) {
+    const { error } = await dbAdmin.from("user_roles").insert({ user_id: userId, role });
+    if (error) return fail(error.message);
+  }
+
+  if (keepId) {
+    const { error } = await dbAdmin
+      .from("user_roles")
+      .delete()
+      .eq("user_id", userId)
+      .neq("id", keepId);
+    if (error) return fail(error.message);
   }
 
   return NextResponse.json({ ok: true });
