@@ -243,6 +243,10 @@ export async function proxy(request: NextRequest) {
     }
 
     if (userRoleIdx < requiredIdx) {
+      // Admin pages cannot be bought: refuse plainly instead of offering an upgrade.
+      if (match.prefix === "/admin") {
+        return NextResponse.redirect(new URL("/not-authorized", request.url));
+      }
       const upgradeUrl = new URL("/upgrade", request.url);
       upgradeUrl.searchParams.set("from", pathname);
       return NextResponse.redirect(upgradeUrl);

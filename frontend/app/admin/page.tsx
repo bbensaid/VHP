@@ -104,7 +104,7 @@ function StatCard({ icon: Icon, label, value, sub, color = "indigo" }: {
 }
 
 export default async function AdminDashboard() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
 
   const [stats, ingest] = await Promise.all([getStats(), getIngestStatus()]);
 

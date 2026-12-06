@@ -12,7 +12,7 @@ export const revalidate = 0;
 const HIERARCHY = ["free", "student", "subscriber", "professional", "advisory", "admin"];
 
 export default async function AdminUsersPage() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
 
   const { data: authUsers } = await dbAdmin.auth.admin.listUsers({ perPage: 500 });
   const users = authUsers?.users ?? [];

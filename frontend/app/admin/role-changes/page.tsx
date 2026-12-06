@@ -52,7 +52,7 @@ export default async function RoleChangesPage({
   searchParams: Promise<{ page?: string; user?: string }>;
 }) {
   const user = await requireAuth("/admin/role-changes");
-  if (!roleAtLeast(user.role, "admin")) redirect("/account");
+  if (!roleAtLeast(user.role, "admin")) redirect("/not-authorized");
 
   const { page: pageStr, user: filterUser } = await searchParams;
   const page = Math.max(1, parseInt(pageStr ?? "1", 10));

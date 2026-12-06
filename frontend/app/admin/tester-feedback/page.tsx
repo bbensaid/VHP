@@ -8,7 +8,7 @@ export const metadata = { title: "Tester Feedback | HTR Admin" };
 export const revalidate = 0;
 
 export default async function TesterFeedbackPage() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
 
   const { data, error } = await dbAdmin
     .from("tester_feedback")

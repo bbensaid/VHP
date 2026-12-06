@@ -20,7 +20,7 @@ async function getIngestData() {
 }
 
 export default async function IngestMonitorPage() {
-  await requireRole("admin");
+  await requireRole("admin", "/not-authorized");
   const { queryLog } = await getIngestData();
 
   const avgResponseMs = queryLog.length > 0

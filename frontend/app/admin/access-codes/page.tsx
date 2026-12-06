@@ -8,7 +8,7 @@ export const metadata = { title: "Beta Access Codes | HTR Admin" };
 export const revalidate = 0;
 
 export default async function AccessCodesPage() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
 
   const { data: codes, error } = await dbAdmin
     .from("beta_access_codes")

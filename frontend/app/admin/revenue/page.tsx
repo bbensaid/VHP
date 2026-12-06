@@ -85,7 +85,7 @@ function StatCard({ label, value, sub, icon: Icon, color = "indigo" }: {
 }
 
 export default async function RevenuePage() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
   const data = await getRevenueData();
 
   return (

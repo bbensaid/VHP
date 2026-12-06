@@ -118,7 +118,7 @@ function MetricCard({ label, value, sub, color = "indigo" }: {
 }
 
 export default async function AdminAnalyticsPage() {
-  await requireRole("admin", "/");
+  await requireRole("admin", "/not-authorized");
   const stats = await getAiStats();
 
   return (
