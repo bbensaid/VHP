@@ -79,6 +79,7 @@ type Protection =
 
 const PROTECTED_ROUTES: Array<{ prefix: string; protection: Protection }> = [
   { prefix: "/admin",         protection: { type: "role",     role: "admin" } },
+  { prefix: "/studio",        protection: { type: "role",     role: "admin" } },
   { prefix: "/advisory-hub", protection: { type: "role",     role: "subscriber" } },
   { prefix: "/dashboard",    protection: { type: "role",     role: "subscriber" } },
   { prefix: "/chat",         protection: { type: "role",     role: "subscriber" } },
@@ -244,7 +245,7 @@ export async function proxy(request: NextRequest) {
 
     if (userRoleIdx < requiredIdx) {
       // Admin pages cannot be bought: refuse plainly instead of offering an upgrade.
-      if (match.prefix === "/admin") {
+      if (match.protection.role === "admin") {
         return NextResponse.redirect(new URL("/not-authorized", request.url));
       }
       const upgradeUrl = new URL("/upgrade", request.url);
