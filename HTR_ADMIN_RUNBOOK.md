@@ -244,8 +244,9 @@ cd frontend && PLAYWRIGHT_BASE_URL=https://healthtransformationreview.org node_m
 Project `fxz10xl7` ("HealthTransformationReview"), dataset `production`,
 **free plan** (verified). Studio at `/studio` on any domain (exempt from the
 access-code gate). Full guide: the Content Production Guide in `docs/`.
-Anyone can load `/studio`; reading drafts or editing needs a Sanity account
-invited to the project. Each live origin must be a Sanity CORS origin **with
+`/studio` is **admins only** since 2026-12-06 (`app/studio/layout.tsx`):
+signed-out visitors go to /login, other roles see "Access refused". Editing also
+needs a Sanity account invited to the project. Each live origin must be a Sanity CORS origin **with
 credentials**, or the Studio spins on "Loading" forever (fixed 2026-12-06:
 `npx sanity cors list` / `cors add <origin> --credentials` from `frontend/`).
 Current: healthtransformationreview.org, healthtransformationreview.com,
