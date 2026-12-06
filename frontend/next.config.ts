@@ -31,11 +31,12 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Next.js + styled-components + Stripe.js
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://challenges.cloudflare.com",
+      // core.sanity-cdn.com: Sanity Studio's bridge.js (/studio)
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://challenges.cloudflare.com https://core.sanity-cdn.com",
       // Tailwind + styled-components inline styles
       "style-src 'self' 'unsafe-inline'",
-      // Self-hosted fonts only
-      "font-src 'self' data:",
+      // Self-hosted fonts, plus Sanity Studio's Inter (/studio)
+      "font-src 'self' data: https://design-system-static.sanity.io",
       // Sanity CDN images + YouTube thumbnails + blob (react-simple-maps SVG) + data URIs
       // OpenStreetMap tile servers (a/b/c.tile.openstreetmap.org) for Leaflet map
       "img-src 'self' blob: data: https://cdn.sanity.io https://img.youtube.com https://*.tile.openstreetmap.org https://upload.wikimedia.org",

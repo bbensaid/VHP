@@ -692,7 +692,8 @@ const Header = () => {
       return path && (pathname === path || pathname.startsWith(path + "/"));
     });
 
-  if (isWelcomePage) return null;
+  // The Sanity Studio is a full-screen app; its global CSS also flattens this header.
+  if (isWelcomePage || isStudio) return null;
 
   return (
     <header className="sticky top-0 z-50 flex flex-col font-sans bg-white dark:bg-slate-900" style={{ paddingTop: "env(safe-area-inset-top)" }}>

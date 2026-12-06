@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 // "Ask AI" button, which shares the same corner.
 export default function TesterHubButton() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/tester")) return null;
+  if (pathname?.startsWith("/tester") || pathname?.startsWith("/studio")) return null;
 
   return (
     <Link
