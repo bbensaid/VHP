@@ -1,12 +1,15 @@
 // components/CommandPalette.tsx
-// CONTRAST FIX: All text-slate-400 on white backgrounds replaced with
-// text-slate-600 (≥ 4.5:1 vs white). Icon/decorative uses left as-is.
+// ⌘K palette. One grouped, keyboard-navigable list (Pages → Articles →
+// Glossary) — no tabs. Titles wrap to two lines instead of truncating, the
+// query is highlighted, and each article carries its pillar colour.
+// Contrast: all text on white is slate-500 or darker (≥ 4.5:1).
 
 "use client";
 import { useBrand } from "@/components/BrandContext";
 import { isAdvisoryPath } from "@/lib/brand";
+import { PILLARS } from "@/lib/taxonomy/pillars";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { client } from "@/lib/sanity";
 import {
@@ -24,10 +27,10 @@ import {
   UserCircleIcon,
   CreditCardIcon,
   BookmarkIcon,
-  ClipboardDocumentListIcon,
   WrenchScrewdriverIcon,
   NewspaperIcon,
   BookOpenIcon,
+  MapPinIcon,
 } from "@heroicons/react/24/outline";
 
 export type CommandItem = {
@@ -72,10 +75,10 @@ export const COMMANDS: CommandItem[] = [
   { id: "nav-10", title: "Go to Account", category: "Navigation", href: "/account", icon: UserCircleIcon },
   { id: "nav-11", title: "Go to Pricing", category: "Navigation", href: "/pricing", icon: CreditCardIcon },
   // State
-  { id: "st-1", title: "Vermont Profile", category: "State", href: "/dashboard/vermont", icon: ArrowRightIcon },
-  { id: "st-2", title: "Texas Profile", category: "State", href: "/dashboard/texas", icon: ArrowRightIcon },
-  { id: "st-3", title: "California Profile", category: "State", href: "/dashboard/california", icon: ArrowRightIcon },
-  { id: "st-4", title: "New York Profile", category: "State", href: "/dashboard/new_york", icon: ArrowRightIcon },
+  { id: "st-1", title: "Vermont Profile", category: "State", href: "/dashboard/vermont", icon: MapPinIcon },
+  { id: "st-2", title: "Texas Profile", category: "State", href: "/dashboard/texas", icon: MapPinIcon },
+  { id: "st-3", title: "California Profile", category: "State", href: "/dashboard/california", icon: MapPinIcon },
+  { id: "st-4", title: "New York Profile", category: "State", href: "/dashboard/new_york", icon: MapPinIcon },
   // Actions
   { id: "act-1", title: "Start new conversation", category: "Actions", href: "/chat", icon: ChatBubbleLeftRightIcon },
   { id: "act-2", title: "Upgrade plan", category: "Actions", href: "/pricing", icon: CreditCardIcon },
@@ -87,23 +90,73 @@ export const COMMANDS: CommandItem[] = [
   { id: "tool-4", title: "Open FHIR Lab", category: "Launch Tool", href: "/research-lab?tool=fhir", icon: WrenchScrewdriverIcon },
 ];
 
-type Section = "nav" | "articles" | "glossary";
-const SECTION_ORDER: Section[] = ["nav", "articles", "glossary"];
-const SECTION_LABELS: Record<Section, string> = {
-  nav: "Navigation",
-  articles: "Articles",
-  glossary: "Glossary",
+// Page groups, in display order.
+const PAGE_GROUPS: { label: string; categories: CommandItem["category"][] }[] = [
+  { label: "Pages", categories: ["Navigation"] },
+  { label: "State profiles", categories: ["State"] },
+  { label: "Tools", categories: ["Tool", "Launch Tool"] },
+  { label: "Actions", categories: ["Actions"] },
+];
+
+// One flat row model drives rendering AND keyboard navigation, so the arrow
+// keys walk every visible result top to bottom.
+type Row = {
+  key: string;
+  group: string;
+  href: string;
+  title: string;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  subtitle?: string;
+  pillar?: { label: string; dot: string };
+  kind?: string;
 };
+
+function pillarMeta(raw?: string): Row["pillar"] {
+  if (!raw) return undefined;
+  const id = raw.toLowerCase();
+  const p = PILLARS.find((x) => x.id === id);
+  if (p) return { label: p.label, dot: p.classes.dot };
+  // Equity is the cross-cutting test, not a pillar: neutral dot, never a pillar colour.
+  if (id === "equity") return { label: "Equity", dot: "bg-slate-400" };
+  return { label: raw.charAt(0).toUpperCase() + raw.slice(1), dot: "bg-slate-300" };
+}
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  const q = query.trim();
+  if (!q) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig"));
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.toLowerCase() === q.toLowerCase() ? (
+          <mark key={i} className="bg-transparent text-indigo-700 dark:text-indigo-300 font-semibold underline decoration-indigo-300 dark:decoration-indigo-500 decoration-2 underline-offset-2">
+            {part}
+          </mark>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-flex min-w-5 items-center justify-center rounded border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-1 font-sans text-xs font-medium text-slate-600 dark:text-slate-300 shadow-sm">
+      {children}
+    </kbd>
+  );
+}
 
 export default function CommandPalette() {
   const { config: brand } = useBrand();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [selectedSection, setSelectedSection] = useState<Section>("nav");
   const [articles, setArticles] = useState<SanityArticle[]>([]);
   const [glossary, setGlossary] = useState<SanityGlossary[]>([]);
   const [searching, setSearching] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -129,9 +182,10 @@ export default function CommandPalette() {
 
   // Sanity content search — debounced, fires when query ≥ 2 chars
   useEffect(() => {
-    if (query.length < 2) {
+    if (query.trim().length < 2) {
       setArticles([]);
       setGlossary([]);
+      setSearching(false);
       return;
     }
     setSearching(true);
@@ -140,32 +194,56 @@ export default function CommandPalette() {
         const q = query.trim();
         const [arts, defs] = await Promise.all([
           client.fetch<SanityArticle[]>(
-            `*[_type == "policyAnalysis" && title match $q + "*"][0..4]{_id, title, slug, pillar}`,
+            `*[_type == "policyAnalysis" && title match $q + "*"][0..7]{_id, title, slug, pillar}`,
             { q }
           ),
           client.fetch<SanityGlossary[]>(
-            `*[_type == "definition" && term match $q + "*"][0..3]{_id, term, description}`,
+            `*[_type == "definition" && term match $q + "*"][0..4]{_id, term, description}`,
             { q }
           ),
         ]);
         setArticles(arts ?? []);
         setGlossary(defs ?? []);
       } catch {
-        // Search failed silently — nav results still available
+        // Search failed silently — page results still available
       } finally {
         setSearching(false);
       }
-    }, 250);
+    }, 200);
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Active section items (for keyboard nav)
-  const activeSectionItems = useMemo(() => {
-    if (selectedSection === "nav") return filteredCommands;
-    if (selectedSection === "articles") return articles;
-    if (selectedSection === "glossary") return glossary;
-    return [];
-  }, [selectedSection, filteredCommands, articles, glossary]);
+  const rows = useMemo((): Row[] => {
+    const out: Row[] = [];
+    for (const g of PAGE_GROUPS) {
+      for (const c of filteredCommands.filter((c) => g.categories.includes(c.category))) {
+        out.push({ key: c.id, group: g.label, href: c.href, title: c.title, icon: c.icon });
+      }
+    }
+    for (const a of articles) {
+      out.push({
+        key: a._id,
+        group: "Articles",
+        href: `/articles/${a.slug.current}`,
+        title: a.title,
+        icon: NewspaperIcon,
+        pillar: pillarMeta(a.pillar),
+        kind: "Article",
+      });
+    }
+    for (const g of glossary) {
+      out.push({
+        key: g._id,
+        group: "Glossary",
+        href: `/academy/glossary#${g._id}`,
+        title: g.term,
+        icon: BookOpenIcon,
+        subtitle: g.description,
+        kind: "Definition",
+      });
+    }
+    return out;
+  }, [filteredCommands, articles, glossary]);
 
   const runCommand = useCallback((href: string) => {
     setIsOpen(false);
@@ -173,62 +251,32 @@ export default function CommandPalette() {
     router.push(href);
   }, [router]);
 
-  // Sections that have results (to show only non-empty tabs)
-  const activeSections = useMemo((): Section[] => {
-    const s: Section[] = [];
-    if (filteredCommands.length > 0) s.push("nav");
-    if (articles.length > 0) s.push("articles");
-    if (glossary.length > 0) s.push("glossary");
-    return s.length ? s : ["nav"];
-  }, [filteredCommands, articles, glossary]);
-
-  // Keep selectedSection valid when results change
-  useEffect(() => {
-    if (!activeSections.includes(selectedSection)) {
-      setSelectedSection(activeSections[0]);
+  const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!rows.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSelectedIndex((i) => (i + 1) % rows.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSelectedIndex((i) => (i - 1 + rows.length) % rows.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const r = rows[selectedIndex];
+      if (r) runCommand(r.href);
     }
-  }, [activeSections, selectedSection]);
+  };
 
+  useEffect(() => { setSelectedIndex(0); }, [query]);
   useEffect(() => {
-    const onListKeydown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setSelectedIndex((i) => (i + 1) % Math.max(activeSectionItems.length, 1));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setSelectedIndex((i) => (i - 1 + Math.max(activeSectionItems.length, 1)) % Math.max(activeSectionItems.length, 1));
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        const idx = SECTION_ORDER.indexOf(selectedSection);
-        const next = activeSections[(activeSections.indexOf(selectedSection) + 1) % activeSections.length];
-        setSelectedSection(next);
-        setSelectedIndex(0);
-        void idx;
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        const prev = activeSections[(activeSections.indexOf(selectedSection) - 1 + activeSections.length) % activeSections.length];
-        setSelectedSection(prev);
-        setSelectedIndex(0);
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        if (selectedSection === "nav") {
-          const cmd = filteredCommands[selectedIndex];
-          if (cmd) runCommand(cmd.href);
-        } else if (selectedSection === "articles") {
-          const art = articles[selectedIndex];
-          if (art) runCommand(`/articles/${art.slug.current}`);
-        } else if (selectedSection === "glossary") {
-          const g = glossary[selectedIndex];
-          if (g) runCommand(`/academy/glossary#${g._id}`);
-        }
-      }
-    };
-    if (isOpen) window.addEventListener("keydown", onListKeydown);
-    return () => window.removeEventListener("keydown", onListKeydown);
-  }, [isOpen, activeSectionItems.length, selectedSection, filteredCommands, articles, glossary, selectedIndex, activeSections, runCommand]);
+    if (selectedIndex >= rows.length) setSelectedIndex(0);
+  }, [rows.length, selectedIndex]);
 
-  useEffect(() => { setSelectedIndex(0); }, [query, selectedSection]);
+  // Keep the active row in view while arrowing.
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>(`[data-row-index="${selectedIndex}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [selectedIndex]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "unset";
@@ -236,212 +284,155 @@ export default function CommandPalette() {
 
   if (!isOpen) return null;
 
+  const showSkeleton = searching && articles.length === 0 && glossary.length === 0;
+  const noResults = !searching && rows.length === 0;
+  const contentCount = articles.length + glossary.length;
+
+  let lastGroup = "";
+
   return (
-    <div className="fixed inset-0 z-(--z-modal) flex items-start justify-center pt-[15vh] px-4">
+    <div className="cmdk-top fixed inset-0 z-(--z-modal) flex items-start justify-center px-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
         onClick={() => setIsOpen(false)}
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden ring-1 ring-slate-900/5 dark:ring-slate-700/50 flex flex-col animate-in fade-in zoom-in-95 duration-100">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-700 flex flex-col animate-in fade-in zoom-in-95 duration-100"
+      >
         {/* Input */}
-        <div className="flex items-center border-b border-slate-100 dark:border-slate-700 px-4 py-3 bg-white dark:bg-slate-900">
-          <MagnifyingGlassIcon
-            className="w-5 h-5 text-slate-500 mr-3 shrink-0"
-            aria-hidden="true"
-          />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <MagnifyingGlassIcon className="w-5 h-5 text-slate-500 shrink-0" aria-hidden="true" />
           <input
             type="text"
-            className="flex-1 bg-transparent text-lg text-slate-800 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-600 focus:outline-none"
-            placeholder="Type a command or search content…"
+            className="flex-1 bg-transparent text-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none cmdk-input"
+            placeholder="Search pages, articles, glossary…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onInputKeyDown}
             autoFocus
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmdk-list"
+            aria-activedescendant={rows[selectedIndex] ? `cmdk-row-${selectedIndex}` : undefined}
             aria-label="Command palette search"
           />
           {searching && (
-            <div className="w-4 h-4 border-2 border-slate-300 border-t-indigo-500 rounded-full animate-spin mr-2 shrink-0" />
+            <div className="w-4 h-4 border-2 border-slate-200 border-t-indigo-500 rounded-full animate-spin shrink-0" aria-label="Searching" />
           )}
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-400 transition-colors"
+            className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             aria-label="Close command palette"
           >
-            <span className="text-[10px] font-bold px-1.5 py-0.5 bg-slate-100 dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300">
-              ESC
-            </span>
+            <Kbd>esc</Kbd>
           </button>
         </div>
 
-        {/* Section tabs — only shown when there are content results */}
-        {(articles.length > 0 || glossary.length > 0) && (
-          <div className="flex border-b border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 pt-1">
-            {activeSections.map((sec) => (
-              <button
-                key={sec}
-                onClick={() => { setSelectedSection(sec); setSelectedIndex(0); }}
-                className={`px-3 py-2 text-xs font-bold rounded-t-md transition-colors mr-1 ${
-                  selectedSection === sec
-                    ? "text-indigo-700 dark:text-indigo-400 border-b-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30"
-                    : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
-                }`}
-              >
-                {SECTION_LABELS[sec]}
-                {sec === "articles" && articles.length > 0 && (
-                  <span className="ml-1.5 text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 rounded-full px-1.5 py-0.5">
-                    {articles.length}
-                  </span>
+        {/* Results */}
+        <div ref={listRef} id="cmdk-list" role="listbox" className="cmdk-list overflow-y-auto overscroll-contain pb-2">
+          {rows.map((r, index) => {
+            const active = index === selectedIndex;
+            const Icon = r.icon;
+            const header = r.group !== lastGroup ? r.group : null;
+            lastGroup = r.group;
+            return (
+              <React.Fragment key={r.key}>
+                {header && (
+                  <div className="sticky top-0 z-10 flex items-center justify-between bg-white/95 dark:bg-slate-900/95 backdrop-blur px-5 pt-3 pb-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span>{header}</span>
+                    {header === "Articles" && <span className="font-normal">{articles.length} found</span>}
+                    {header === "Glossary" && <span className="font-normal">{glossary.length} found</span>}
+                  </div>
                 )}
-                {sec === "glossary" && glossary.length > 0 && (
-                  <span className="ml-1.5 text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 rounded-full px-1.5 py-0.5">
-                    {glossary.length}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* List */}
-        <div className="max-h-[60vh] overflow-y-auto py-2 bg-slate-50/50 dark:bg-slate-800/50">
-          {/* Navigation section */}
-          {selectedSection === "nav" && (
-            filteredCommands.length > 0 ? (
-              <div className="px-2 space-y-1">
-                {filteredCommands.map((command, index) => {
-                  const active = index === selectedIndex;
-                  const Icon = command.icon;
-                  return (
-                    <div
-                      key={command.id}
-                      onClick={() => runCommand(command.href)}
-                      onMouseEnter={() => setSelectedIndex(index)}
-                      role="option"
-                      aria-selected={active}
-                      className={`flex items-center justify-between px-3 py-3 rounded-lg cursor-pointer transition-all ${
-                        active
-                          ? "bg-white dark:bg-slate-700 shadow-sm ring-1 ring-slate-200 dark:ring-slate-600 text-indigo-700 dark:text-indigo-400"
-                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-700/50"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`p-1.5 rounded-md ${
-                            active
-                              ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400"
-                              : "bg-white dark:bg-slate-700 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-600"
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <span className={`font-medium ${active ? "font-bold" : ""}`}>
-                          {command.title}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {command.category === "State" && (
-                          <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-1.5 py-0.5 rounded">
-                            State
+                <div
+                  id={`cmdk-row-${index}`}
+                  data-row-index={index}
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => runCommand(r.href)}
+                  onMouseMove={() => { if (!active) setSelectedIndex(index); }}
+                  className={`group relative mx-2 flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+                    active ? "bg-indigo-50 dark:bg-indigo-500/15" : ""
+                  }`}
+                >
+                  {active && <span className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-indigo-500" aria-hidden="true" />}
+                  <Icon
+                    className={`mt-0.5 w-5 h-5 shrink-0 ${active ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400 dark:text-slate-500"}`}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className={`text-sm leading-snug line-clamp-2 ${active ? "text-slate-900 dark:text-white font-medium" : "text-slate-800 dark:text-slate-200"}`}>
+                      <Highlight text={r.title} query={query} />
+                    </p>
+                    {(r.pillar || r.subtitle) && (
+                      <div className="mt-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        {r.pillar && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className={`w-2 h-2 rounded-full ${r.pillar.dot}`} aria-hidden="true" />
+                            {r.pillar.label}
                           </span>
                         )}
-                        {active && (
-                          <ArrowRightIcon className="w-4 h-4 text-indigo-400" aria-hidden="true" />
-                        )}
+                        {r.subtitle && <span className="line-clamp-1">{r.subtitle}</span>}
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="py-12 text-center text-slate-600 dark:text-slate-400">
-                <p>No results found for &ldquo;{query}&rdquo;</p>
-              </div>
-            )
-          )}
-
-          {/* Articles section */}
-          {selectedSection === "articles" && (
-            <div className="px-2 space-y-1">
-              {articles.map((art, index) => {
-                const active = index === selectedIndex;
-                return (
-                  <div
-                    key={art._id}
-                    onClick={() => runCommand(`/articles/${art.slug.current}`)}
-                    onMouseEnter={() => setSelectedIndex(index)}
-                    role="option"
-                    aria-selected={active}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-lg cursor-pointer transition-all ${
-                      active
-                        ? "bg-white dark:bg-slate-700 shadow-sm ring-1 ring-slate-200 dark:ring-slate-600"
-                        : "hover:bg-slate-100/50 dark:hover:bg-slate-700/50"
-                    }`}
-                  >
-                    <div className={`p-1.5 rounded-md shrink-0 ${active ? "bg-indigo-50 text-indigo-600" : "bg-white dark:bg-slate-700 text-slate-500 border border-slate-100 dark:border-slate-600"}`}>
-                      <NewspaperIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${active ? "text-indigo-700 dark:text-indigo-400 font-bold" : "text-slate-800 dark:text-slate-200"}`}>
-                        {art.title}
-                      </p>
-                      {art.pillar && (
-                        <p className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-0.5">{art.pillar}</p>
-                      )}
-                    </div>
-                    {active && <ArrowRightIcon className="w-4 h-4 text-indigo-400 shrink-0" />}
+                    )}
                   </div>
-                );
-              })}
+                  <ArrowRightIcon
+                    className={`mt-0.5 w-4 h-4 shrink-0 text-indigo-500 transition-opacity ${active ? "opacity-100" : "opacity-0"}`}
+                    aria-hidden="true"
+                  />
+                </div>
+              </React.Fragment>
+            );
+          })}
+
+          {showSkeleton && (
+            <div aria-hidden="true">
+              <div className="px-5 pt-3 pb-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Articles</div>
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="mx-2 flex items-start gap-3 px-3 py-2.5">
+                  <div className="w-5 h-5 rounded bg-slate-100 dark:bg-slate-800 animate-pulse shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3.5 w-4/5 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                    <div className="h-3 w-1/4 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
-          {/* Glossary section */}
-          {selectedSection === "glossary" && (
-            <div className="px-2 space-y-1">
-              {glossary.map((g, index) => {
-                const active = index === selectedIndex;
-                return (
-                  <div
-                    key={g._id}
-                    onClick={() => runCommand(`/academy/glossary#${g._id}`)}
-                    onMouseEnter={() => setSelectedIndex(index)}
-                    role="option"
-                    aria-selected={active}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-lg cursor-pointer transition-all ${
-                      active
-                        ? "bg-white dark:bg-slate-700 shadow-sm ring-1 ring-slate-200 dark:ring-slate-600"
-                        : "hover:bg-slate-100/50 dark:hover:bg-slate-700/50"
-                    }`}
-                  >
-                    <div className={`p-1.5 rounded-md shrink-0 ${active ? "bg-indigo-50 text-indigo-600" : "bg-white dark:bg-slate-700 text-slate-500 border border-slate-100 dark:border-slate-600"}`}>
-                      <BookOpenIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium truncate ${active ? "text-indigo-700 dark:text-indigo-400 font-bold" : "text-slate-800 dark:text-slate-200"}`}>
-                        {g.term}
-                      </p>
-                      {g.description && (
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">{g.description}</p>
-                      )}
-                    </div>
-                    {active && <ArrowRightIcon className="w-4 h-4 text-indigo-400 shrink-0" />}
-                  </div>
-                );
-              })}
+          {noResults && (
+            <div className="px-6 py-14 text-center">
+              <MagnifyingGlassIcon className="mx-auto w-8 h-8 text-slate-300 dark:text-slate-600" aria-hidden="true" />
+              <p className="mt-3 text-sm font-medium text-slate-800 dark:text-slate-200">
+                No results for &ldquo;{query}&rdquo;
+              </p>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Try a shorter word, or ask the{" "}
+                <button onClick={() => runCommand("/chat")} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                  AI Analyst
+                </button>
+                .
+              </p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="bg-white dark:bg-slate-900 px-4 py-2 text-[10px] text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700 flex justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)]">
-          <div className="flex gap-4">
-            <span><strong>↑↓</strong> navigate</span>
-            <span><strong>←→</strong> switch section</span>
-            <span><strong>Enter</strong> select</span>
+        <div className="flex items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-5 py-2.5 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
+            <span className="inline-flex items-center gap-1.5"><Kbd>↵</Kbd> open</span>
+            <span className="hidden sm:inline-flex items-center gap-1.5"><Kbd>esc</Kbd> close</span>
           </div>
-          <span><strong>Cmd+K</strong> to close</span>
+          {query.trim().length >= 2 && !searching && (
+            <span>{contentCount} content {contentCount === 1 ? "match" : "matches"}</span>
+          )}
         </div>
       </div>
     </div>

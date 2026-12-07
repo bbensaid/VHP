@@ -127,6 +127,10 @@ button {
   outline-offset: 2px;
 }
 
+/* ⌘K palette input: it is the dialog's only field and always focused, so the
+   caret is the indicator; the ring boxed the text in. */
+.cmdk-input:focus-visible { outline: none; }
+
 /* Remove default focus ring for mouse users only */
 :focus:not(:focus-visible) {
   outline: none;
@@ -156,6 +160,10 @@ button {
      shrink when the sidebars are open and grow when they close; no per-breakpoint sizes. */
   .ty-fluid-title  { font-size: clamp(1.125rem, 0.75rem + 2.2cqi, 1.75rem); line-height: 1.2; }
   .ty-fluid-figure { font-size: clamp(1.125rem, 0.8rem + 1.8cqi, 1.5rem); line-height: 1.2; }
+
+  /* ⌘K command palette: sits ~12% down the viewport; results scroll within 60% of it. */
+  .cmdk-top  { padding-top: clamp(1rem, 12svh, 8rem); }
+  .cmdk-list { max-height: min(60svh, 34rem); }
 }
 
 @layer utilities {
