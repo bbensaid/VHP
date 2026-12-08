@@ -40,6 +40,8 @@ export type CommandItem = {
   href: string;
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   shortcut?: string;
+  // Other names for the same page: matched by search and voice, never shown as rows.
+  aliases?: string[];
 };
 
 type SanityArticle = {
@@ -65,23 +67,20 @@ export const COMMANDS: CommandItem[] = [
   { id: "nav-5", title: "Operations Intelligence", category: "Navigation", href: "/operations", icon: BuildingLibraryIcon, shortcut: "O" },
   // Not a pillar — the cross-cutting test applied to the five above.
   { id: "nav-5b", title: "The Equity Imperative", category: "Navigation", href: "/equity", icon: ScaleIcon, shortcut: "Q" },
-  { id: "dash-1", title: "National Dashboard", category: "Navigation", href: "/dashboard", icon: MapIcon },
+  { id: "dash-1", title: "National Dashboard", category: "Navigation", href: "/dashboard", icon: MapIcon, aliases: ["Go to State Dashboard", "State Dashboard"] },
   { id: "dash-2", title: "Investment Tracker", category: "Navigation", href: "/economics/investment", icon: DocumentTextIcon },
   { id: "dash-3", title: "HTI Dashboard (five-pillar status)", category: "Tool", href: "/hti-dashboard", icon: ChartBarIcon },
-  { id: "nav-6", title: "Go to AI Analyst", category: "Navigation", href: "/chat", icon: ChatBubbleLeftRightIcon },
+  { id: "nav-6", title: "Go to AI Analyst", category: "Navigation", href: "/chat", icon: ChatBubbleLeftRightIcon, aliases: ["Start new conversation"] },
   { id: "nav-7", title: "Go to Research Lab", category: "Navigation", href: "/research-lab", icon: BeakerIcon },
-  { id: "nav-8", title: "Go to State Dashboard", category: "Navigation", href: "/dashboard", icon: MapIcon },
   { id: "nav-9", title: "Go to Community", category: "Navigation", href: "/community", icon: GlobeAmericasIcon },
   { id: "nav-10", title: "Go to Account", category: "Navigation", href: "/account", icon: UserCircleIcon },
-  { id: "nav-11", title: "Go to Pricing", category: "Navigation", href: "/pricing", icon: CreditCardIcon },
+  { id: "nav-11", title: "Go to Pricing", category: "Navigation", href: "/pricing", icon: CreditCardIcon, aliases: ["Upgrade plan"] },
   // State
   { id: "st-1", title: "Vermont Profile", category: "State", href: "/dashboard/vermont", icon: MapPinIcon },
   { id: "st-2", title: "Texas Profile", category: "State", href: "/dashboard/texas", icon: MapPinIcon },
   { id: "st-3", title: "California Profile", category: "State", href: "/dashboard/california", icon: MapPinIcon },
   { id: "st-4", title: "New York Profile", category: "State", href: "/dashboard/new_york", icon: MapPinIcon },
   // Actions
-  { id: "act-1", title: "Start new conversation", category: "Actions", href: "/chat", icon: ChatBubbleLeftRightIcon },
-  { id: "act-2", title: "Upgrade plan", category: "Actions", href: "/pricing", icon: CreditCardIcon },
   { id: "act-3", title: "View saved articles", category: "Actions", href: "/account/bookmarks", icon: BookmarkIcon },
   // Launch Tool
   { id: "tool-1", title: "Open APM Calculator", category: "Launch Tool", href: "/research-lab?tool=apm", icon: WrenchScrewdriverIcon },
@@ -176,7 +175,7 @@ export default function CommandPalette() {
     const available = COMMANDS.filter((c) => brand.showAdvisory || !isAdvisoryPath(c.href));
     if (!query) return available;
     return available.filter((c) =>
-      c.title.toLowerCase().includes(query.toLowerCase())
+      [c.title, ...(c.aliases ?? [])].some((n) => n.toLowerCase().includes(query.toLowerCase()))
     );
   }, [query, brand.showAdvisory]);
 

@@ -119,7 +119,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     if (t.includes("close ai")      || t.includes("close analyst")) { bag.current.sidebar.setRightOpen(false); return; }
 
     for (const cmd of COMMANDS) {
-      if (t.includes(cmd.title.toLowerCase())) {
+      if ([cmd.title, ...(cmd.aliases ?? [])].some((n) => t.includes(n.toLowerCase()))) {
         bag.current.router.push(cmd.href);
         return;
       }
@@ -129,7 +129,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     if (m) {
       const q = m[1].trim();
       for (const cmd of COMMANDS) {
-        if (cmd.title.toLowerCase().includes(q) || q.includes(cmd.title.toLowerCase().split(" ")[0])) {
+        const names = [cmd.title, ...(cmd.aliases ?? [])].map((n) => n.toLowerCase());
+        if (names.some((n) => n.includes(q) || q.includes(n.split(" ")[0]))) {
           bag.current.router.push(cmd.href);
           return;
         }
