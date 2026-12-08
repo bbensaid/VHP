@@ -48,3 +48,6 @@ frontend/public/audio/narration/*.wav
 
 # Licensed reference books used by the AI Analyst. Keep them off the public repo.
 backend/data/Dictionary of Health Economics.pdf
+book-print/rounds/*.pdf
+book-print/rounds/*.docx
+book-print/*.pdf
