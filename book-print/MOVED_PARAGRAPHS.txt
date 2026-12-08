@@ -1,0 +1,81 @@
+MOVED PARAGRAPHS — 7x8.5 print copy only (the master book is unchanged)
+Each paragraph below was moved up to sit just BEFORE the table/box named, so that the table starts whole on the next page.
+Text was never reworded. Printed page = page number at the foot of the page.
+
+Page 21 — before: WORKED EXAMPLE — ONE DECISION THROUGH THE MODELPillarVerdict on mandat
+    moved: "Vermont’s move to mandatory hospital global budgets (Act 68: first hospitals by FY2028, al…"
+
+Page 30 — before: FROM ↓ / TO →PolicyTechnologyEconomicsClinicalOperationsPolicy—ENABLES
+    moved: "Where two pillars depend on each other, the two arrows carry different content — Policy → …"
+
+Page 33 — before: WHAT A “GATE” MEANS IN THIS BOOKPicture the pillars as a series of loc
+    moved: "The sections that follow take the nine relationships one source pillar at a time: the mech…"
+
+Page 37 — before: BEYOND VERMONTThis dependency is where most states are structurally di
+    moved: "Technology → Clinical: Data infrastructure enables population health management · ENABLES…"
+    moved: "The clinical programs developed later in this book — Blueprint PCMH, CoCM, CCBHC, CHT depl…"
+
+Page 38 — before: VERMONT EVIDENCEVermont’s race/ethnicity data in VHCURES is incomplete
+
+Page 40 — before: VERMONT EVIDENCEAHS’s November 2025 transformation report found that V
+    moved: "The Equity Imperative on Clinical — effective, and effective for whom?…"
+    moved: "Geographic and demographic disparities in access are primarily clinical access problems — …"
+
+Page 45 — before: PillarPrimary Vermont interventionSecondary interventionsDeveloped inP
+    moved: "This table is a navigation map rather than a comprehensive inventory of Vermont’s healthca…"
+
+Page 72 — before: Common perceptionWhat the data actually showsVermont has an ‘All Payer
+    moved: "These corrections matter for the book’s argument because they explain why Vermont’s reform…"
+
+Page 74 — before: VERMONT IN PRACTICE — Oliver Wyman’s Priority Action Lists for 2025The
+
+Page 77 — before: HospitalCOE CountKey SpecialtiesUVM Medical Center (Burlington)16Cance
+    moved: "The COE framework serves multiple goals simultaneously. Concentrating surgical and special…"
+    moved: "The system redesign blueprint also calls for a fundamental shift in the geography of care:…"
+
+Page 97 — before: BEYOND VERMONTEvery state pursuing a 1115 waiver or CMMI model faces t
+
+Page 133 — before: Do thisOn this toolWhat to look forBuild FHIR R4 resources and map ter
+    moved: "In the Academy: Track 3 of the companion course, Five Pillars, One Imperative — “Technolog…"
+
+Page 139 — before: BEYOND VERMONTA master patient index is the unglamorous, easy-to-defer
+
+Page 165 — before: ScenarioAssumptions and 5-year system deficitConservative: 3.5% revenu
+    moved: "The UVM Health Network requires separate attention because it dominates Vermont’s hospital…"
+
+Page 166 — before: In a fee-for-service environment, watch:In a global budget environment
+    moved: "This metric shift is not cosmetic. It requires fundamental changes to hospital management …"
+
+Page 167 — before: Source of savings (Oliver Wyman, 5-year total)EstimateClose financiall
+    moved: "Among the indirect sources, shifting procedures from hospital to ambulatory surgical and o…"
+
+Page 194 — before: BEYOND VERMONTA quality-measure crosswalk with gaps where programs dem
+
+Page 231 — before: Root cause categoryMechanisms and Vermont interventions1 Geographic Ac
+    moved: "The five root cause categories are not mutually exclusive — a Black rural resident of Wind…"
+
+Page 234 — before: BEYOND VERMONTThe Northeast Kingdom is Vermont’s version of a pattern 
+
+Page 258 — before: ActorStatutory RoleKey AuthorityCurrent CapacityAgency of Human Servic
+    moved: "The governance architecture has one significant design tension worth naming: AHS is simult…"
+
+Page 281 — before: VERMONT IN PRACTICE — HCC Coding at Vermont Community HospitalsOliver 
+
+Page 301 — before: Do thisOn this toolWhat to look forSearch the evidence base behind a c
+    moved: "In the Academy: Track 8’s lesson “Knowledge Infrastructure and Technical Assistance” (/aca…"
+
+Page 305 — before: Pillar2022 Baseline2026 Status2028 TargetSignalPolicyVoluntary ACO mod
+    moved: "Reading this scorecard as a system rather than as five independent measures is essential. …"
+
+Page 318 — before: Do thisOn this toolWhat to look forTrack Vermont’s five-pillar status 
+    moved: "In the Academy: Track 8 closes with “Capstone — Apply the Framework to Your Own System” (/…"
+
+Page 343 — before: ConditionWhy every state needs itWhere Vermont stands (2026)1. A manda
+    moved: "Read the right-hand column as a sequencing diagnosis. Vermont has met the conditions that …"
+
+Page 383 — before: IndicatorValueSignificancePopulation aged 65+ by 204030%+Up from about
+    moved: "The implications are not complicated, only severe. An aging population shifts the payer mi…"
+
+Page 389 — before: Initiative themeCountRepresentative examplesClinical service redesign~
+    moved: "Three case studies from the plans. Grace Cottage Hospital’s plan centers on same-day prima…"
+    moved: "What the plans reveal about constraints. Interoperability remains solved only on paper — t…"

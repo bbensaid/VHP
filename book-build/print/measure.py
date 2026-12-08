@@ -54,8 +54,28 @@ def _norm(s):
     return "".join(c for c in s if not c.isspace())
 
 
+_CACHE = {}
+
+
 def page_stream(pdf_path):
     """Whole document as one whitespace-free string, with page and y per char."""
+    if pdf_path in _CACHE:
+        return _CACHE[pdf_path]
+    _CACHE[pdf_path] = _page_stream(pdf_path)
+    return _CACHE[pdf_path]
+
+
+def page_fill(pdf_path, bottom=612 - 43.2):
+    """{page_index: lowest text baseline y (from top)}, ignoring the footer folio."""
+    s, where, n = page_stream(pdf_path)
+    low = {}
+    for pg, y in where:
+        if y < bottom - 2:
+            low[pg] = max(low.get(pg, 0.0), y)
+    return low
+
+
+def _page_stream(pdf_path):
     r = pypdf.PdfReader(pdf_path)
     text, where = [], []
     for pi, page in enumerate(r.pages):
@@ -80,6 +100,7 @@ def locate_text(pdf_path, probes, window=16000):
     Returns ({key: (page, y)}, missing, npages)."""
     s, where, n = page_stream(pdf_path)
     found, missing, cur = {}, [], 0
+    approx = []
     for key, cands in probes:
         end = key.startswith("QQE")
         hit = -1
@@ -110,11 +131,29 @@ def locate_text(pdf_path, probes, window=16000):
             if hit >= 0:
                 break
         if hit < 0:
+            if key.startswith("QQS"):
+                # e.g. stat strips: big numerals and short labels are drawn apart, so
+                # no long run survives. The group must begin right after the previous
+                # located item; use that, and report it as approximate.
+                found[key] = where[min(cur + 1, len(where) - 1)]
+                approx.append(key)
+                continue
             if any(len(_norm(c)) >= 10 for c in cands):
                 missing.append(key)
             continue
+        if key.startswith("QQS") and cands:
+            # Callout boxes keep their label ("VERMONT EVIDENCE") apart from the body
+            # in Google's PDF; if the body matched, the label just before it is the
+            # box's true top (a label stranded at a page foot was missed 2026-12-08).
+            lab = _norm(cands[1]) if len(cands) > 1 else ""
+            if lab and lab.upper() == lab and 4 <= len(lab) < 60:
+                k = s.rfind(lab, max(0, hit - 600), hit)
+                if k >= 0:
+                    hit = k
         found[key] = where[hit]
         cur = hit if key.startswith("QQS") else hit + 1
+    if approx:
+        print("approximate group starts:", approx)
     return found, missing, n
 
 

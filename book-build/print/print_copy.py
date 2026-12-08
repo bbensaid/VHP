@@ -278,7 +278,7 @@ PAGE_BREAK = ('<w:p w:rsidR="00000000" w:rsidDel="00000000" w:rsidP="00000000" w
               'w:rsidRPr="00000000"><w:rPr><w:rtl w:val="0"/></w:rPr></w:r></w:p>')
 
 
-def arrange(blocks, groups, moves, markers=False, breaks=()):
+def arrange(blocks, groups, moves, markers=False, breaks=(), hbreaks=()):
     """Apply float moves; optionally tag group starts/ends and movable paragraphs."""
     blocks = list(blocks)
     if markers:
@@ -307,6 +307,8 @@ def arrange(blocks, groups, moves, markers=False, breaks=()):
             brk_before[g["start"]] = True
         else:
             brk_before[g["start"] - 1] = True
+    for j in hbreaks:            # stranded headings: start them on a fresh page
+        brk_before[j] = True
     starts = {g["start"]: g for g in groups}
     out = []
     for j in order:
@@ -334,7 +336,7 @@ def segment_of(blocks):
     return out
 
 
-def build(out_path, moves=None, markers=False, master=MASTER, breaks=()):
+def build(out_path, moves=None, markers=False, master=MASTER, breaks=(), hbreaks=(), toc=None):
     moves = moves or {}
     z = zipfile.ZipFile(master)
     xml = z.read("word/document.xml").decode("utf-8")
@@ -344,12 +346,17 @@ def build(out_path, moves=None, markers=False, master=MASTER, breaks=()):
         g = groups[gid]
         if k and g["heading_before"] and not g["lead"]:
             raise ValueError("group %d: moving text would cross a heading" % gid)
-    body = "".join(arrange(blocks, groups, moves, markers, breaks))
+    for j in hbreaks:
+        assert is_heading(blocks[j]), ("hbreak on a non-heading block", j)
+    body = "".join(arrange(blocks, groups, moves, markers, breaks, hbreaks))
     new = page_setup(head + body + tail)
     new, counts = scale_tables(new)
     new, rebalanced = rebalance_columns(new)
     counts = counts + (len(rebalanced),)
     new = scale_images(new)
+    if toc:
+        new, n_toc = apply_toc(new, toc)
+        counts = counts + (n_toc,)
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as o:
         for item in z.infolist():
             data = new.encode("utf-8") if item.filename == "word/document.xml" else z.read(item.filename)
@@ -362,3 +369,25 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(out), exist_ok=True)
     groups, counts = build(out, markers="--markers" in sys.argv)
     print("groups", len(groups), "scaled tblW/gridCol/tcW", counts, "->", out)
+
+
+# --- table of contents ----------------------------------------------------------
+def apply_toc(xml, folios):
+    """Rewrite each TOC entry's page number. folios: {bookmark_anchor: "123"}.
+    The entry is <w:hyperlink w:anchor=A> ... <w:tab/><w:t>N</w:t> ...; only N
+    changes. The right tab stop is moved to the 5.5 in text column."""
+    count = [0]
+
+    def fix(m):
+        h = m.group(0)
+        a = m.group(1)
+        if a not in folios:
+            return h
+        new, k = re.subn(r'(<w:tab/><w:t(?: [^>]*)?>)\d+(</w:t>)',
+                         lambda mm: mm.group(1) + folios[a] + mm.group(2), h, count=1)
+        count[0] += k
+        return new
+    xml = re.sub(r'<w:hyperlink w:anchor="([^"]+)">.*?</w:hyperlink>', fix, xml, flags=re.S)
+    xml = xml.replace('<w:tab w:val="right" w:leader="none" w:pos="12000"/>',
+                      '<w:tab w:val="right" w:leader="none" w:pos="%d"/>' % TEXT_W)
+    return xml, count[0]
