@@ -15,7 +15,9 @@ file. See .claude/hooks/stop-gate.sh, which refuses to end a turn if the
 import os, shutil, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCX = os.path.join(ROOT, 'HTR_Book_v42.docx')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+DOCX = book_file.DOCX
 OUT = '/tmp/htr_render'
 LOG = os.path.join(ROOT, '.claude', 'render-log')
 
@@ -38,7 +40,7 @@ r = subprocess.run([soffice, '--headless', '--convert-to', 'pdf', '--outdir', OU
 if r.returncode != 0:
     sys.exit('LibreOffice conversion failed: %s' % r.stderr[:300])
 
-pdf = os.path.join(OUT, 'HTR_Book_v42.pdf')
+pdf = os.path.join(OUT, book_file.STEM + '.pdf')
 first = sys.argv[1] if len(sys.argv) > 1 else '1'
 last = sys.argv[2] if len(sys.argv) > 2 else '999'
 

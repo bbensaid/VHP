@@ -19,7 +19,7 @@ print(d.get("file_path") or d.get("command") or "")' 2>/dev/null)
 
 case "$tool" in
   Write|Edit|NotebookEdit)
-    if printf '%s' "$field" | grep -qE 'HTR_Book_v42\.(docx|md|pdf)$'; then
+    if printf '%s' "$field" | grep -qE 'HTR_Book_v4[0-9]\.(docx|md|pdf)$'; then
       echo "BLOCKED: direct $tool on the manuscript is not allowed." >&2
       echo "The .docx is the author's source of truth and must be backed up first." >&2
       echo "Use: python3 book-build/patch_docx.py <edits.py>   (backs up, validates, repacks)" >&2
@@ -52,7 +52,7 @@ case "$tool" in
       echo "Edit surgically with book-build/patch_docx.py instead." >&2
       exit 2
     fi
-    if printf '%s' "$field" | grep -qE '>\s*HTR_Book_v42\.(docx|md)|(cp|mv)\s+[^|;]*\s+HTR_Book_v42\.(docx|md)'; then
+    if printf '%s' "$field" | grep -qE '>\s*HTR_Book_v4[0-9]\.(docx|md)|(cp|mv)\s+[^|;]*\s+HTR_Book_v4[0-9]\.(docx|md)'; then
       echo "BLOCKED: do not overwrite the manuscript by shell redirect or copy." >&2
       echo "Use book-build/patch_docx.py, which backs up to book-backups/ first." >&2
       exit 2

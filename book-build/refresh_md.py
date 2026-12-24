@@ -35,8 +35,10 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCX = os.path.join(ROOT, "HTR_Book_v42.docx")
-MD = os.path.join(ROOT, "HTR_Book_v42.md")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+DOCX = book_file.DOCX
+MD = book_file.MD
 STAMP = os.path.join(ROOT, "book-build", ".md-source.sha256")
 
 
@@ -70,9 +72,9 @@ def main():
 
     if "--check" in sys.argv:
         if recorded == current:
-            print("HTR_Book_v42.md is current with the .docx.")
+            print(os.path.basename(MD), "is current with the .docx.")
             return 0
-        print("STALE: HTR_Book_v42.docx has changed since the .md was built.")
+        print("STALE:", os.path.basename(DOCX), "has changed since the .md was built.")
         print("Run: python3 book-build/refresh_md.py")
         return 1
 
@@ -83,7 +85,7 @@ def main():
         f.write(current + "\n")
 
     lines = text.count("\n") + 1
-    print(f"HTR_Book_v42.md refreshed from the .docx — {lines:,} lines.")
+    print(f"{os.path.basename(MD)} refreshed from the .docx — {lines:,} lines.")
     print("The .docx was not touched.")
 
     # The web reader (/read/<slug>) renders from the same .docx; keep it in step.

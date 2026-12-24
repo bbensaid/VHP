@@ -12,9 +12,9 @@ Checks the defects that have actually recurred:
 """
 import re, sys, zipfile, os
 
-DOCX = (sys.argv[1] if len(sys.argv) > 1 else
-        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                     'HTR_Book_v42.docx'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+DOCX = sys.argv[1] if len(sys.argv) > 1 else book_file.DOCX
 LIGHT = {'edf2f9', 'fff6e5', 'e7f4f2', 'eaf3ea', 'eceefb', 'f0f1f4', 'e8f0fb'}
 TXT = re.compile(r'<w:t(?:\s[^>]*)?>(.*?)</w:t>', re.S)
 

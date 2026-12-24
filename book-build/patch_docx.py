@@ -18,7 +18,9 @@ existing image file in place (same name and type, so no XML changes).
 import os, re, sys, zipfile, shutil, datetime
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCX = os.path.join(REPO, 'HTR_Book_v42.docx')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+DOCX = book_file.DOCX
 BACKUPS = os.path.join(REPO, 'book-backups')
 
 TXT = re.compile(r'<w:t(?:\s[^>]*)?>(.*?)</w:t>', re.S)
@@ -241,7 +243,7 @@ def main(edits, media=None):
     media = media or {}
     os.makedirs(BACKUPS, exist_ok=True)
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    bak = os.path.join(BACKUPS, 'HTR_Book_v42_%s.docx' % stamp)
+    bak = os.path.join(BACKUPS, book_file.STEM + '_%s.docx' % stamp)
     shutil.copy2(DOCX, bak)
     print('backup -> %s' % os.path.relpath(bak, REPO))
 

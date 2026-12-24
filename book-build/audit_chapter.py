@@ -17,7 +17,9 @@ audit that only checked route existence and title matching.
 import os, re, subprocess, sys, zipfile, difflib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MD = os.path.join(ROOT, 'HTR_Book_v42.md')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+MD = book_file.MD
 APP = os.path.join(ROOT, 'frontend', 'app')
 N = sys.argv[1] if len(sys.argv) > 1 else '1'
 fails, notes = [], []

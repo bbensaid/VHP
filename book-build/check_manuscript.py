@@ -22,7 +22,10 @@ import re
 import sys
 import collections
 
-BOOK = sys.argv[1] if len(sys.argv) > 1 else '/Users/baba/Vermont-Health-Platform/HTR_Book_v42.md'
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+BOOK = sys.argv[1] if len(sys.argv) > 1 else book_file.MD
 raw = open(BOOK, encoding='utf-8').read()
 lines = raw.split('\n')
 findings = []

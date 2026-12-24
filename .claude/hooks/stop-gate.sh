@@ -10,7 +10,7 @@
 # the turn may end. Exit 2 blocks the stop and returns the reason to Claude.
 
 DIR="${CLAUDE_PROJECT_DIR:-/Users/baba/Vermont-Health-Platform}"
-BOOK="$DIR/HTR_Book_v42.docx"
+BOOK="$DIR/$(cat "$DIR/book-build/BOOK_STEM").docx"
 STAMP="$DIR/.claude/.last-book-gate"
 
 [ -f "$BOOK" ] || exit 0

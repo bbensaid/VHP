@@ -20,7 +20,9 @@ Re-run after any manuscript change, alongside refresh_md.py.
 import html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'HTR_Book_v42.docx')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book_file
+SRC = book_file.DOCX
 OUT = os.path.join(ROOT, 'frontend', 'content', 'book-html')
 FIG_OUT = os.path.join(ROOT, 'frontend', 'public', 'book-figures')
 

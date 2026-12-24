@@ -35,6 +35,7 @@ yarn-error.log*
 
 # The book manuscript IS the .docx — track it (overrides *.docx above)
 !HTR_Book_v42.docx
+!HTR_Book_v45.docx
 
 # Company formation docs — contain personal data (SSN, address). Keep out of git.
 formation/
