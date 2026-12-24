@@ -52,3 +52,5 @@ backend/data/Dictionary of Health Economics.pdf
 book-print/rounds/*.pdf
 book-print/rounds/*.docx
 book-print/*.pdf
+book-print/rounds_v42/*.pdf
+book-print/rounds_v42/*.docx
