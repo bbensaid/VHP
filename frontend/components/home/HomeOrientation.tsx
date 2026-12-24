@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FrameworkMapDiagram from "@/components/framework/FrameworkMapDiagram";
+import IntroVideo from "@/components/home/IntroVideo";
 import { readVisit, VISIT_LABEL, type LastVisit } from "@/lib/last-visit";
 import { readRole, ROLES, ROLE_HOME, type RoleId } from "@/lib/user-role";
 import { getTool } from "@/lib/taxonomy/tools";
@@ -60,6 +61,7 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
             <Link href="/research-lab" className="px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:border-slate-400">
               Explore the tools
             </Link>
+            <IntroVideo />
           </div>
           {forYou && roleLabel && (
             <p className="mt-2.5 text-xs text-slate-500">
