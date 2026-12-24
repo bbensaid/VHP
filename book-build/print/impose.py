@@ -24,14 +24,25 @@ W, H = 504.0, 612.0          # 7 x 8.5 in, points
 SHEET_W, SHEET_H = 2 * W, H  # 14 x 8.5 in landscape
 
 
-def plan(npages, sheets_per_sig):
+def sig_sizes(npages, sheets_per_sig, merge_last=False):
+    """Sheets in each signature. merge_last folds a short final signature into the
+    one before it (author, 2026-12-24: no thin 2-sheet signature at the end)."""
+    sizes, start = [], 0
+    while start < npages:
+        s = min(sheets_per_sig, math.ceil((npages - start) / 4))
+        sizes.append(s); start += 4 * s
+    if merge_last and len(sizes) > 1 and sizes[-1] < sheets_per_sig:
+        rem = npages - 4 * sum(sizes[:-2])
+        sizes[-2:] = [math.ceil(rem / 4)]
+    return sizes
+
+
+def plan(npages, sheets_per_sig, merge_last=False):
     """List of sheet sides; each side is (left_page_index, right_page_index), None = blank.
     Indices are 0-based into the book."""
     sides = []
     start = 0
-    while start < npages:
-        rem = npages - start
-        s = min(sheets_per_sig, math.ceil(rem / 4))
+    for s in sig_sizes(npages, sheets_per_sig, merge_last):
         n = 4 * s
 
         def idx(p):  # p is 1-based within the signature
@@ -50,14 +61,14 @@ def check_plan(npages, sides):
     return True
 
 
-def impose(src, out, sheets_per_sig=4, gutter_in=0.15):
+def impose(src, out, sheets_per_sig=4, gutter_in=0.15, merge_last=False):
     r = pypdf.PdfReader(src)
     n = len(r.pages)
     for p in r.pages:
         mb = p.mediabox
         assert abs(float(mb.width) - W) < 1 and abs(float(mb.height) - H) < 1, \
             "expected 7x8.5 pages, got %sx%s" % (mb.width, mb.height)
-    sides = plan(n, sheets_per_sig)
+    sides = plan(n, sheets_per_sig, merge_last)
     check_plan(n, sides)
     g = gutter_in * 72
     w = pypdf.PdfWriter()
@@ -71,11 +82,7 @@ def impose(src, out, sheets_per_sig=4, gutter_in=0.15):
         w.add_page(sheet)
     with open(out, "wb") as f:
         w.write(f)
-    sigs = []
-    start = 0
-    while start < n:
-        s = min(sheets_per_sig, math.ceil((n - start) / 4)); sigs.append(s); start += 4 * s
-    return n, len(sides) // 2, sigs
+    return n, len(sides) // 2, sig_sizes(n, sheets_per_sig, merge_last)
 
 
 def test_sheet(out):
@@ -113,9 +120,10 @@ if __name__ == "__main__":
     ap.add_argument("--sheets", type=int, default=4)
     ap.add_argument("--gutter", type=float, default=0.15)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--merge-last", action="store_true", help="fold a short last signature into the previous one")
     a = ap.parse_args()
     if a.test:
         print(test_sheet(a.out))
         sys.exit()
-    n, nsheets, sigs = impose(a.src, a.out, a.sheets, a.gutter)
+    n, nsheets, sigs = impose(a.src, a.out, a.sheets, a.gutter, a.merge_last)
     print("pages %d -> %d legal sheets (%d sides), signatures: %s" % (n, nsheets, 2 * nsheets, sigs))
