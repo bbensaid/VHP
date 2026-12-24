@@ -4,7 +4,7 @@
 
 **Bechir BenSaid**
 
-![](media/image1.jpg){width="6.3in" height="6.305555555555555in"}
+![](media/image3.jpg){width="6.4717443132108485in" height="6.4717443132108485in"}
 
 Table of Contents
 
@@ -40,21 +40,21 @@ Table of Contents
 >
 > [1.4 The Architecture of Interdependency: The Dependency Matrix 21](#the-architecture-of-interdependency-the-dependency-matrix)
 >
-> [1.5 The Failure Cascade: What Happens When a Pillar Is Missing 30](#the-failure-cascade-what-happens-when-a-pillar-is-missing)
+> [1.5 The Failure Cascade: What Happens When a Pillar Is Missing 29](#the-failure-cascade-what-happens-when-a-pillar-is-missing)
 >
 > [1.6 Using the Dependency Map as an Analytical Tool 31](#using-the-dependency-map-as-an-analytical-tool)
 >
-> [1.7 The Vermont Thread: Five Pillars in One System 32](#the-vermont-thread-five-pillars-in-one-system)
+> [1.7 The Vermont Thread: Five Pillars in One System 31](#the-vermont-thread-five-pillars-in-one-system)
 >
-> [1.8 From Framework to Sequence: Why Order Is Not Optional 33](#from-framework-to-sequence-why-order-is-not-optional)
+> [1.8 From Framework to Sequence: Why Order Is Not Optional 32](#from-framework-to-sequence-why-order-is-not-optional)
 >
-> [1.9 The Core Argument: Dependency Logic Determines Sequence 33](#the-core-argument-dependency-logic-determines-sequence)
+> [1.9 The Core Argument: Dependency Logic Determines Sequence 32](#the-core-argument-dependency-logic-determines-sequence)
 >
-> [1.10 The Critics: Why Sequencing Logic Has Real Opponents 34](#the-critics-why-sequencing-logic-has-real-opponents)
+> [1.10 The Critics: Why Sequencing Logic Has Real Opponents 33](#the-critics-why-sequencing-logic-has-real-opponents)
 >
-> [1.11 The Five Stages: Resolved 35](#the-five-stages-resolved)
+> [1.11 The Five Stages: Resolved 34](#the-five-stages-resolved)
 >
-> [1.12 Three Sequencing Principles in Practice 38](#three-sequencing-principles-in-practice)
+> [1.12 Three Sequencing Principles in Practice 37](#three-sequencing-principles-in-practice)
 >
 > [1.13 Five Sequencing Decisions That Organizations Get Wrong 39](#five-sequencing-decisions-that-organizations-get-wrong)
 >
@@ -64,171 +64,171 @@ Table of Contents
 >
 > [1.16 GO DEEPER --- ACADEMY 42](#go-deeper-academy)
 >
-> [1.17 Implications for You 43](#implications-for-you)
+> [1.17 Implications for You 42](#implications-for-you)
 >
 > [1.18 Key Concepts in This Chapter 43](#key-concepts-in-this-chapter)
 
-[**Chapter 2: The Policy Pillar --- Legislative Architecture for Structural Reform 45**](#chapter-2-the-policy-pillar-legislative-architecture-for-structural-reform)
+[**Chapter 2: The Policy Pillar --- Legislative Architecture for Structural Reform 44**](#chapter-2-the-policy-pillar-legislative-architecture-for-structural-reform)
 
-> [2.1 The Anatomy of a System-Level Reform Mandate 45](#the-anatomy-of-a-system-level-reform-mandate)
+> [2.1 The Anatomy of a System-Level Reform Mandate 44](#the-anatomy-of-a-system-level-reform-mandate)
 >
-> [2.2 The Three Imperatives: Oliver Wyman's Central Finding 47](#the-three-imperatives-oliver-wymans-central-finding)
+> [2.2 The Three Imperatives: Oliver Wyman's Central Finding 46](#the-three-imperatives-oliver-wymans-central-finding)
 >
-> [2.3 The Platform for Change: Vermont's System in Crisis 48](#the-platform-for-change-vermonts-system-in-crisis)
+> [2.3 The Platform for Change: Vermont's System in Crisis 47](#the-platform-for-change-vermonts-system-in-crisis)
 >
-> [2.4 The Perception vs. Reality Problem 51](#the-perception-vs.-reality-problem)
+> [2.4 The Perception vs. Reality Problem 50](#the-perception-vs.-reality-problem)
 >
-> [2.5 Act 167 (2022): The Diagnostic Mandate 51](#act-167-2022-the-diagnostic-mandate)
+> [2.5 Act 167 (2022): The Diagnostic Mandate 50](#act-167-2022-the-diagnostic-mandate)
 >
-> [2.6 The Oliver Wyman System Redesign Blueprint 53](#the-oliver-wyman-system-redesign-blueprint)
+> [2.6 The Oliver Wyman System Redesign Blueprint 52](#the-oliver-wyman-system-redesign-blueprint)
 >
-> [2.7 Act 68 (2025): The Operational Mandate 56](#act-68-2025-the-operational-mandate)
+> [2.7 Act 68 (2025): The Operational Mandate 55](#act-68-2025-the-operational-mandate)
 >
-> [2.8 The Rural Health Transformation Program: Capital for an Operational Strategy 59](#the-rural-health-transformation-program-capital-for-an-operational-strategy)
+> [2.8 The Rural Health Transformation Program: Capital for an Operational Strategy 58](#the-rural-health-transformation-program-capital-for-an-operational-strategy)
 >
-> [2.9 Cross-State Lessons: What Vermont's Model Generalizes 60](#cross-state-lessons-what-vermonts-model-generalizes)
+> [2.9 Cross-State Lessons: What Vermont's Model Generalizes 59](#cross-state-lessons-what-vermonts-model-generalizes)
 >
-> [2.10 Work This Chapter on the Platform 61](#work-this-chapter-on-the-platform)
+> [2.10 Work This Chapter on the Platform 60](#work-this-chapter-on-the-platform)
 >
-> [2.11 Implications for You 62](#implications-for-you-1)
+> [2.11 Implications for You 61](#implications-for-you-1)
 >
-> [2.12 Key Concepts in This Chapter 62](#key-concepts-in-this-chapter-1)
+> [2.12 Key Concepts in This Chapter 61](#key-concepts-in-this-chapter-1)
 
-[**Chapter 3: The Policy Pillar in Practice --- CMMI Models, Waiver Strategy, and the Federal-State Interface 64**](#chapter-3-the-policy-pillar-in-practice-cmmi-models-waiver-strategy-and-the-federal-state-interface)
+[**Chapter 3: The Policy Pillar in Practice --- CMMI Models, Waiver Strategy, and the Federal-State Interface 63**](#chapter-3-the-policy-pillar-in-practice-cmmi-models-waiver-strategy-and-the-federal-state-interface)
 
-> [3.1 From Policy Architecture to Policy Practice 64](#from-policy-architecture-to-policy-practice)
+> [3.1 From Policy Architecture to Policy Practice 63](#from-policy-architecture-to-policy-practice)
 >
-> [3.2 The CMMI Landscape --- What Exists, What Works, and What Has Been Discontinued 64](#the-cmmi-landscape-what-exists-what-works-and-what-has-been-discontinued)
+> [3.2 The CMMI Landscape --- What Exists, What Works, and What Has Been Discontinued 63](#the-cmmi-landscape-what-exists-what-works-and-what-has-been-discontinued)
 >
-> [3.3 Section 1115 Waivers --- The State's Primary Federal Policy Tool 67](#section-1115-waivers-the-states-primary-federal-policy-tool)
+> [3.3 Section 1115 Waivers --- The State's Primary Federal Policy Tool 64](#section-1115-waivers-the-states-primary-federal-policy-tool)
 >
-> [3.4 Prior Authorization Reform --- The Administrative Pillar of Policy Strategy 68](#prior-authorization-reform-the-administrative-pillar-of-policy-strategy)
+> [3.4 Prior Authorization Reform --- The Administrative Pillar of Policy Strategy 67](#prior-authorization-reform-the-administrative-pillar-of-policy-strategy)
 >
-> [3.5 The State-Federal Policy Interface --- Navigating the Relationship 69](#the-state-federal-policy-interface-navigating-the-relationship)
+> [3.5 The State-Federal Policy Interface --- Navigating the Relationship 68](#the-state-federal-policy-interface-navigating-the-relationship)
 >
-> [3.6 The Medicaid Policy Landscape --- What H.R. 1 Changes and What It Does Not 70](#the-medicaid-policy-landscape-what-h.r.-1-changes-and-what-it-does-not)
+> [3.6 The Medicaid Policy Landscape --- What H.R. 1 Changes and What It Does Not 69](#the-medicaid-policy-landscape-what-h.r.-1-changes-and-what-it-does-not)
 >
-> [3.7 Policy Strategy for Healthcare Leaders --- The Practitioner Framework 72](#policy-strategy-for-healthcare-leaders-the-practitioner-framework)
+> [3.7 Policy Strategy for Healthcare Leaders --- The Practitioner Framework 70](#policy-strategy-for-healthcare-leaders-the-practitioner-framework)
 >
-> [3.8 Work This Chapter on the Platform 73](#work-this-chapter-on-the-platform-1)
+> [3.8 Work This Chapter on the Platform 71](#work-this-chapter-on-the-platform-1)
 >
-> [3.9 Implications for You 73](#implications-for-you-2)
+> [3.9 Implications for You 72](#implications-for-you-2)
 >
-> [3.10 Key Concepts in This Chapter 74](#key-concepts-in-this-chapter-2)
+> [3.10 Key Concepts in This Chapter 73](#key-concepts-in-this-chapter-2)
 
-[**Chapter 4: The Technology Pillar --- Data Infrastructure for a Transformed Health System 75**](#chapter-4-the-technology-pillar-data-infrastructure-for-a-transformed-health-system)
+[**Chapter 4: The Technology Pillar --- Data Infrastructure for a Transformed Health System 74**](#chapter-4-the-technology-pillar-data-infrastructure-for-a-transformed-health-system)
 
-> [4.1 The Technology Pillar: Why Data Infrastructure Is the Foundation of Everything Else 75](#the-technology-pillar-why-data-infrastructure-is-the-foundation-of-everything-else)
+> [4.1 The Technology Pillar: Why Data Infrastructure Is the Foundation of Everything Else 74](#the-technology-pillar-why-data-infrastructure-is-the-foundation-of-everything-else)
 >
-> [4.2 VHCURES --- Vermont's All-Payer Claims Database 76](#vhcures-vermonts-all-payer-claims-database)
+> [4.2 VHCURES --- Vermont's All-Payer Claims Database 75](#vhcures-vermonts-all-payer-claims-database)
 >
-> [4.3 The Vermont HIE --- VITL, the Governance Shift, and the Integration Imperative 77](#the-vermont-hie-vitl-the-governance-shift-and-the-integration-imperative)
+> [4.3 The Vermont HIE --- VITL, the Governance Shift, and the Integration Imperative 76](#the-vermont-hie-vitl-the-governance-shift-and-the-integration-imperative)
 >
-> [4.4 The Vermont Clinically Integrated Network --- A New Technology Institution 85](#the-vermont-clinically-integrated-network-a-new-technology-institution)
+> [4.4 The Vermont Clinically Integrated Network --- A New Technology Institution 84](#the-vermont-clinically-integrated-network-a-new-technology-institution)
 >
-> [4.5 FHIR Interoperability --- The National Standard and Vermont's Compliance Path 86](#fhir-interoperability-the-national-standard-and-vermonts-compliance-path)
+> [4.5 FHIR Interoperability --- The National Standard and Vermont's Compliance Path 85](#fhir-interoperability-the-national-standard-and-vermonts-compliance-path)
 >
-> [4.6 AI and Digital Health Technologies --- Vermont's Targeted Investment Strategy 88](#ai-and-digital-health-technologies-vermonts-targeted-investment-strategy)
+> [4.6 AI and Digital Health Technologies --- Vermont's Targeted Investment Strategy 87](#ai-and-digital-health-technologies-vermonts-targeted-investment-strategy)
 >
-> [4.7 AI Governance --- Vermont's Responsibility Before the Risk Arrives 90](#ai-governance-vermonts-responsibility-before-the-risk-arrives)
+> [4.7 AI Governance --- Vermont's Responsibility Before the Risk Arrives 89](#ai-governance-vermonts-responsibility-before-the-risk-arrives)
 >
-> [4.8 Vermont's Target Technology Architecture --- A Framework for the Strategic Plan 91](#vermonts-target-technology-architecture-a-framework-for-the-strategic-plan)
+> [4.8 Vermont's Target Technology Architecture --- A Framework for the Strategic Plan 90](#vermonts-target-technology-architecture-a-framework-for-the-strategic-plan)
 >
-> [4.9 Work This Chapter on the Platform 92](#work-this-chapter-on-the-platform-2)
+> [4.9 Work This Chapter on the Platform 91](#work-this-chapter-on-the-platform-2)
 >
-> [4.10 Implications for You 93](#implications-for-you-3)
+> [4.10 Implications for You 92](#implications-for-you-3)
 >
-> [4.11 Key Concepts in This Chapter 94](#key-concepts-in-this-chapter-3)
+> [4.11 Key Concepts in This Chapter 93](#key-concepts-in-this-chapter-3)
 
-[**Chapter 5: The Technology Pillar in Practice --- FHIR, AI Governance, and Clinical Decision Support 96**](#chapter-5-the-technology-pillar-in-practice-fhir-ai-governance-and-clinical-decision-support)
+[**Chapter 5: The Technology Pillar in Practice --- FHIR, AI Governance, and Clinical Decision Support 95**](#chapter-5-the-technology-pillar-in-practice-fhir-ai-governance-and-clinical-decision-support)
 
-> [5.1 From Architecture to Implementation 96](#from-architecture-to-implementation)
+> [5.1 From Architecture to Implementation 95](#from-architecture-to-implementation)
 >
-> [5.2 FHIR Implementation --- From Standard to Working System 96](#fhir-implementation-from-standard-to-working-system)
+> [5.2 FHIR Implementation --- From Standard to Working System 95](#fhir-implementation-from-standard-to-working-system)
 >
-> [5.3 AI Clinical Governance --- The Complete Framework 98](#ai-clinical-governance-the-complete-framework)
+> [5.3 AI Clinical Governance --- The Complete Framework 97](#ai-clinical-governance-the-complete-framework)
 >
-> [5.4 Clinical Decision Support --- From Alerts to Intelligence 100](#clinical-decision-support-from-alerts-to-intelligence)
+> [5.4 Clinical Decision Support --- From Alerts to Intelligence 99](#clinical-decision-support-from-alerts-to-intelligence)
 >
-> [5.5 Cybersecurity in Rural Health Infrastructure 101](#cybersecurity-in-rural-health-infrastructure)
+> [5.5 Cybersecurity in Rural Health Infrastructure 100](#cybersecurity-in-rural-health-infrastructure)
 >
-> [5.6 Technology Pillar Implementation Matrix 102](#technology-pillar-implementation-matrix)
+> [5.6 Technology Pillar Implementation Matrix 101](#technology-pillar-implementation-matrix)
 >
-> [5.7 Work This Chapter on the Platform 102](#work-this-chapter-on-the-platform-3)
+> [5.7 Work This Chapter on the Platform 101](#work-this-chapter-on-the-platform-3)
 >
-> [5.8 Implications for You 103](#implications-for-you-4)
+> [5.8 Implications for You 102](#implications-for-you-4)
 >
-> [5.9 Key Concepts in This Chapter 104](#key-concepts-in-this-chapter-4)
+> [5.9 Key Concepts in This Chapter 103](#key-concepts-in-this-chapter-4)
 
-[**Chapter 6: The Economics Pillar --- Global Budgets, Reference-Based Pricing, and Financial Reform 106**](#chapter-6-the-economics-pillar-global-budgets-reference-based-pricing-and-financial-reform)
+[**Chapter 6: The Economics Pillar --- Global Budgets, Reference-Based Pricing, and Financial Reform 105**](#chapter-6-the-economics-pillar-global-budgets-reference-based-pricing-and-financial-reform)
 
-> [6.1 The Economics Pillar: Why Payment Reform Is a Master Variable 106](#the-economics-pillar-why-payment-reform-is-a-master-variable)
+> [6.1 The Economics Pillar: Why Payment Reform Is a Master Variable 105](#the-economics-pillar-why-payment-reform-is-a-master-variable)
 >
-> [6.2 The Fee-for-Service Trap --- Why the Current System Fails 106](#the-fee-for-service-trap-why-the-current-system-fails)
+> [6.2 The Fee-for-Service Trap --- Why the Current System Fails 105](#the-fee-for-service-trap-why-the-current-system-fails)
 >
-> [6.3 Reference-Based Pricing --- Mechanics, Evidence, and Vermont's Design 108](#reference-based-pricing-mechanics-evidence-and-vermonts-design)
+> [6.3 Reference-Based Pricing --- Mechanics, Evidence, and Vermont's Design 107](#reference-based-pricing-mechanics-evidence-and-vermonts-design)
 >
-> [6.4 Hospital Global Budgets --- Architecture, History, and Vermont's Mandate 111](#hospital-global-budgets-architecture-history-and-vermonts-mandate)
+> [6.4 Hospital Global Budgets --- Architecture, History, and Vermont's Mandate 110](#hospital-global-budgets-architecture-history-and-vermonts-mandate)
 >
-> [6.5 Maryland --- A Decade of Global Budget Evidence 114](#maryland-a-decade-of-global-budget-evidence)
+> [6.5 Maryland --- A Decade of Global Budget Evidence 113](#maryland-a-decade-of-global-budget-evidence)
 >
-> [6.6 The AHEAD Model --- Medicare's Entry That Vermont Signed, Then Withdrew 116](#the-ahead-model-medicares-entry-that-vermont-signed-then-withdrew)
+> [6.6 The AHEAD Model --- Medicare's Entry That Vermont Signed, Then Withdrew 115](#the-ahead-model-medicares-entry-that-vermont-signed-then-withdrew)
 >
-> [6.7 Hospital Financial Modeling --- Reading the Numbers That Matter 116](#hospital-financial-modeling-reading-the-numbers-that-matter)
+> [6.7 Hospital Financial Modeling --- Reading the Numbers That Matter 115](#hospital-financial-modeling-reading-the-numbers-that-matter)
 >
-> [6.8 APM Transition Strategy for Vermont Healthcare Organizations 118](#apm-transition-strategy-for-vermont-healthcare-organizations)
+> [6.8 APM Transition Strategy for Vermont Healthcare Organizations 117](#apm-transition-strategy-for-vermont-healthcare-organizations)
 >
 > [6.9 Work This Chapter on the Platform 119](#work-this-chapter-on-the-platform-4)
 >
-> [6.10 Implications for You 120](#implications-for-you-5)
+> [6.10 Implications for You 119](#implications-for-you-5)
 >
-> [6.11 Key Concepts in This Chapter 121](#key-concepts-in-this-chapter-5)
+> [6.11 Key Concepts in This Chapter 120](#key-concepts-in-this-chapter-5)
 
-[**Chapter 7: The Economics Pillar in Practice --- VBC Financial Modeling and APM Readiness 123**](#chapter-7-the-economics-pillar-in-practice-vbc-financial-modeling-and-apm-readiness)
+[**Chapter 7: The Economics Pillar in Practice --- VBC Financial Modeling and APM Readiness 122**](#chapter-7-the-economics-pillar-in-practice-vbc-financial-modeling-and-apm-readiness)
 
-> [7.1 From Payment Architecture to Financial Practice 123](#from-payment-architecture-to-financial-practice)
+> [7.1 From Payment Architecture to Financial Practice 122](#from-payment-architecture-to-financial-practice)
 >
-> [7.2 The APM Financial Modeling Framework 123](#the-apm-financial-modeling-framework)
+> [7.2 The APM Financial Modeling Framework 122](#the-apm-financial-modeling-framework)
 >
-> [7.3 Economics Pillar Implementation Matrix 126](#economics-pillar-implementation-matrix)
+> [7.3 Economics Pillar Implementation Matrix 125](#economics-pillar-implementation-matrix)
 >
-> [7.4 APM Readiness Assessment --- The 30-Dimension Framework 126](#apm-readiness-assessment-the-30-dimension-framework)
+> [7.4 APM Readiness Assessment --- The 30-Dimension Framework 125](#apm-readiness-assessment-the-30-dimension-framework)
 >
-> [7.5 Contract Analysis --- Reading an APM Contract for Financial Risk 127](#contract-analysis-reading-an-apm-contract-for-financial-risk)
+> [7.5 Contract Analysis --- Reading an APM Contract for Financial Risk 126](#contract-analysis-reading-an-apm-contract-for-financial-risk)
 >
-> [7.6 Hospital Financial Modeling Under Global Budgets --- The Vermont Framework 128](#hospital-financial-modeling-under-global-budgets-the-vermont-framework)
+> [7.6 Hospital Financial Modeling Under Global Budgets --- The Vermont Framework 127](#hospital-financial-modeling-under-global-budgets-the-vermont-framework)
 >
-> [7.7 The ROI of Transformation --- Building the Financial Case 130](#the-roi-of-transformation-building-the-financial-case)
+> [7.7 The ROI of Transformation --- Building the Financial Case 129](#the-roi-of-transformation-building-the-financial-case)
 >
-> [7.8 Primary Care Investment --- Vermont's Primary Care Economics 131](#primary-care-investment-vermonts-primary-care-economics)
+> [7.8 Primary Care Investment --- Vermont's Primary Care Economics 130](#primary-care-investment-vermonts-primary-care-economics)
 >
-> [7.9 Work This Chapter on the Platform 131](#work-this-chapter-on-the-platform-5)
+> [7.9 Work This Chapter on the Platform 130](#work-this-chapter-on-the-platform-5)
 >
-> [7.10 Implications for You 132](#implications-for-you-6)
+> [7.10 Implications for You 131](#implications-for-you-6)
 >
-> [7.11 Key Concepts in This Chapter 133](#key-concepts-in-this-chapter-6)
+> [7.11 Key Concepts in This Chapter 132](#key-concepts-in-this-chapter-6)
 
-[**Chapter 8: The Clinical Pillar --- Redesigning Care Delivery for a Transformed System 135**](#chapter-8-the-clinical-pillar-redesigning-care-delivery-for-a-transformed-system)
+[**Chapter 8: The Clinical Pillar --- Redesigning Care Delivery for a Transformed System 134**](#chapter-8-the-clinical-pillar-redesigning-care-delivery-for-a-transformed-system)
 
-> [8.1 The Clinical Pillar: What It Is and Why It Is Not the Same as Clinical Quality 135](#the-clinical-pillar-what-it-is-and-why-it-is-not-the-same-as-clinical-quality)
+> [8.1 The Clinical Pillar: What It Is and Why It Is Not the Same as Clinical Quality 134](#the-clinical-pillar-what-it-is-and-why-it-is-not-the-same-as-clinical-quality)
 >
-> [8.2 The Vermont Blueprint for Health --- Two Decades of Primary Care Transformation 135](#the-vermont-blueprint-for-health-two-decades-of-primary-care-transformation)
+> [8.2 The Vermont Blueprint for Health --- Two Decades of Primary Care Transformation 134](#the-vermont-blueprint-for-health-two-decades-of-primary-care-transformation)
 >
-> [8.3 The Behavioral Health Crisis --- Vermont's Most Urgent Clinical Challenge 138](#the-behavioral-health-crisis-vermonts-most-urgent-clinical-challenge)
+> [8.3 The Behavioral Health Crisis --- Vermont's Most Urgent Clinical Challenge 137](#the-behavioral-health-crisis-vermonts-most-urgent-clinical-challenge)
 >
 > [8.4 Primary Care Redesign --- Vermont's Strategy for the Front Door 140](#primary-care-redesign-vermonts-strategy-for-the-front-door)
 >
-> [8.5 Vermont's Clinical Quality Architecture --- Measuring What Matters 142](#vermonts-clinical-quality-architecture-measuring-what-matters)
+> [8.5 Vermont's Clinical Quality Architecture --- Measuring What Matters 141](#vermonts-clinical-quality-architecture-measuring-what-matters)
 >
-> [8.6 Care for Vermont's Aging Population --- The Clinical Imperative 144](#care-for-vermonts-aging-population-the-clinical-imperative)
+> [8.6 Care for Vermont's Aging Population --- The Clinical Imperative 143](#care-for-vermonts-aging-population-the-clinical-imperative)
 >
-> [8.7 Clinical Pillar Implications for AHS's Statewide Strategic Plan 145](#clinical-pillar-implications-for-ahss-statewide-strategic-plan)
+> [8.7 Clinical Pillar Implications for AHS's Statewide Strategic Plan 144](#clinical-pillar-implications-for-ahss-statewide-strategic-plan)
 >
-> [8.8 Work This Chapter on the Platform 145](#work-this-chapter-on-the-platform-6)
+> [8.8 Work This Chapter on the Platform 144](#work-this-chapter-on-the-platform-6)
 >
-> [8.9 Implications for You 146](#implications-for-you-7)
+> [8.9 Implications for You 145](#implications-for-you-7)
 >
-> [8.10 Key Concepts in This Chapter 147](#key-concepts-in-this-chapter-7)
+> [8.10 Key Concepts in This Chapter 146](#key-concepts-in-this-chapter-7)
 
 [**Chapter 9: The Clinical Pillar in Practice --- Care Model Implementation, Quality Mechanics, and the Vermont Clinical Transformation Toolkit 148**](#chapter-9-the-clinical-pillar-in-practice-care-model-implementation-quality-mechanics-and-the-vermont-clinical-transformation-toolkit)
 
@@ -252,7 +252,7 @@ Table of Contents
 >
 > [9.10 Work This Chapter on the Platform 158](#work-this-chapter-on-the-platform-7)
 >
-> [9.11 Implications for You 158](#implications-for-you-8)
+> [9.11 Implications for You 159](#implications-for-you-8)
 >
 > [9.12 Key Concepts in This Chapter 159](#key-concepts-in-this-chapter-8)
 
@@ -416,13 +416,13 @@ Table of Contents
 >
 > [15.9 Predictive vs. Adaptive Approaches 243](#predictive-vs.-adaptive-approaches)
 >
-> [15.10 The Portfolio Risk Register 244](#the-portfolio-risk-register)
+> [15.10 The Portfolio Risk Register 243](#the-portfolio-risk-register)
 >
 > [15.11 Benefits Realization: Connecting the PMO to Act 167's Five Goals 245](#benefits-realization-connecting-the-pmo-to-act-167s-five-goals)
 >
 > [15.12 The Business Case 246](#the-business-case)
 >
-> [15.13 Implementation Roadmap 247](#implementation-roadmap)
+> [15.13 Implementation Roadmap 246](#implementation-roadmap)
 >
 > [15.14 Answering the Five Objections 247](#answering-the-five-objections)
 >
@@ -2185,19 +2185,19 @@ A 2023 Congressional Budget Office analysis found that CMMI's first decade of mo
 
 As of 2026, the CMMI model portfolio has been significantly rationalized from its peak breadth under prior administrations. The models with the highest relevance to Vermont-style transformation are:
 
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Model**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 **Key features and relevance**
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **AHEAD (Achieving Healthcare Efficiency through Accountable Design)** Voluntary total cost of care model with five participants (Maryland, Connecticut, Hawaii, Rhode Island, and a downstate New York region). Hospital global budgets for Medicare FFS. Enhanced primary care payments. Vermont signed for Cohort 2 in January 2025 but withdrew in July 2026 after CMS cut the expected EAST Fund from an estimated \~\$138M in the first performance year to a \~\$10M cap. Still the most relevant model for state-level transformation --- and Vermont's experience with it is the clearest evidence yet of the risk it carries.   
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  **Model**                                                            **Key features and relevance**
+  -------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  AHEAD (Achieving Healthcare Efficiency through Accountable Design)   Voluntary total cost of care model with five participants (Maryland, Connecticut, Hawaii, Rhode Island, and a downstate New York region). Hospital global budgets for Medicare FFS. Enhanced primary care payments. Vermont signed for Cohort 2 in January 2025 but withdrew in July 2026 after CMS cut the expected EAST Fund from an estimated \~\$138M in the first performance year to a \~\$10M cap. Still the most relevant model for state-level transformation --- and Vermont's experience with it is the clearest evidence yet of the risk it carries.
 
-  ACO REACH (Realizing Equity, Access, and Community Health)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Medicare FFS ACO model with mandatory two-sided risk. Full-risk capitation option. Equity focus including SDOH requirements. For organizations managing attributed Medicare populations outside of a state-level model, ACO REACH is the highest-accountability federal ACO option through its final performance year, 2026; CMS's voluntary LEAD model succeeds it in January 2027.
+  ACO REACH (Realizing Equity, Access, and Community Health)           Medicare FFS ACO model with mandatory two-sided risk. Full-risk capitation option. Equity focus including SDOH requirements. For organizations managing attributed Medicare populations outside of a state-level model, ACO REACH is the highest-accountability federal ACO option through its final performance year, 2026; CMS's voluntary LEAD model succeeds it in January 2027.
 
-  Making Care Primary (MCP)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Multi-payer primary care transformation model launched in 2024 in an 8-state cohort as a 10-year model, with a three-stage progression from basic to advanced primary care capabilities. CMS ended it early, on December 31, 2025.
+  Making Care Primary (MCP)                                            Multi-payer primary care transformation model launched in 2024 in an 8-state cohort as a 10-year model, with a three-stage progression from basic to advanced primary care capabilities. CMS ended it early, on December 31, 2025.
 
-  BALANCE Model                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             GLP-1 obesity drug coverage for Medicare and Medicaid enrollees at negotiated prices. Voluntary for manufacturers, states, and plans. Medicaid participation from as early as May 2026; Medicare Part D launch postponed by CMS in April 2026, with a temporary Medicare GLP-1 Bridge demonstration in its place. Critical equity and chronic disease management model.
+  BALANCE Model                                                        GLP-1 obesity drug coverage for Medicare and Medicaid enrollees at negotiated prices. Voluntary for manufacturers, states, and plans. Medicaid participation from as early as May 2026; Medicare Part D launch postponed by CMS in April 2026, with a temporary Medicare GLP-1 Bridge demonstration in its place. Critical equity and chronic disease management model.
 
-  Bundled Payments for Care Improvement Advanced (BPCI-A)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Episode-based payment for acute and post-acute care episodes. Voluntary. Ended December 31, 2025; CMS's mandatory Transforming Episode Accountability Model (TEAM, 2026--2030) now carries episode-based risk for selected surgical episodes.
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Bundled Payments for Care Improvement Advanced (BPCI-A)              Episode-based payment for acute and post-acute care episodes. Voluntary. Ended December 31, 2025; CMS's mandatory Transforming Episode Accountability Model (TEAM, 2026--2030) now carries episode-based risk for selected surgical episodes.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 *Figure 3.2 --- CMMI models most relevant to Vermont's transformation. Source: CMS Innovation Center.*
 
@@ -6249,7 +6249,7 @@ Not all 19 components should be managed identically. Predictive (waterfall) mana
 
 Plotted by probability and impact (Figure 15.9), the register's shape is clearer than its rows: the two risks scored 20 share the critical corner, and one of them is the absence of the portfolio function itself. Social-risk adjustment (R-08) sits mid-map at 12 --- a reminder that a moderate score is not a licence to wait, since the sequencing test above says it should already be running.
 
-![](media/image2.png){width="6.2in" height="4.189189632545932in"}
+![](media/image1.png){width="6.2in" height="4.189189632545932in"}
 
 *Figure 15.9 --- The portfolio risk register plotted by probability and impact; cell values are the register's own scores. Source: Figure 15.8.*
 
@@ -6299,7 +6299,7 @@ The cost-benefit table omits the cost of failure. Without adequate PMO infrastru
 
 The roadmap is anchored to the one date that cannot move: the Statewide Strategic Plan, due January 15, 2028. AHS's March 2026 Act 68 report lists contracted transformation support (Manatt, Phelps & Phillips; a new hospital technical-assistance vendor; an analytics contract for regional planning still under negotiation) but describes no portfolio-management function. Figure 15.12 schedules the recommended build-out backward from that deadline and against the components it exists to sequence. A Portfolio Manager hired by January 2027 has nine months before FY2028 hospital budgets take effect in October 2027 --- enough only if the PMO is running before the Technology gate it is meant to protect.
 
-![](media/image3.png){width="6.2in" height="4.411538713910761in"}
+![](media/image2.png){width="6.2in" height="4.411538713910761in"}
 
 *Figure 15.12 --- Implementation roadmap: the PMO build-out (top) scheduled against the gating components of Figure 15.3 (bottom); dashed bars mark design work permitted before the Technology gate opens. Sources: Figures 15.3 and 15.8; Act 68 of 2025; AHS Act 68 Transformation Report (March 2026).*
 

@@ -164,6 +164,33 @@ def scale_tables(xml):
     return xml, (a, b, c)
 
 
+def fit_wide_tables(xml):
+    """After scaling, a table the author dragged wider than the master's text column
+    (2026-12-24: callouts at 9375 vs 9072 twips) would overrun the 5.5in print column.
+    Shrink any such table's grid to TEXT_W, keeping the author's column proportions."""
+    n = [0]
+
+    def fix(m):
+        t = m.group(0)
+        pre_end = t.index("<w:tr")
+        pre = t[:pre_end]
+        allw = [int(v) for v in re.findall(r'<w:gridCol w:w="(\d+)"/>', pre)]
+        copies = 2 if "<w:tblGridChange" in pre else 1
+        k = len(allw) // copies
+        total = sum(allw[:k])
+        if total <= TEXT_W:
+            return t
+        f = TEXT_W / total
+        new = [round(w * f) for w in allw[:k]]
+        new[-1] += TEXT_W - sum(new)
+        it = iter(new * copies)
+        pre2 = re.sub(r'<w:gridCol w:w="\d+"/>', lambda _: '<w:gridCol w:w="%d"/>' % next(it), pre)
+        pre2 = re.sub(r'(<w:tblW w:w=)"\d+"(?= w:type="dxa")', r'\1"%d"' % TEXT_W, pre2)
+        n[0] += 1
+        return pre2 + t[pre_end:]
+    return re.sub(r"<w:tbl>.*?</w:tbl>", fix, xml, flags=re.S), n[0]
+
+
 # Rough Garamond/Calibri advance widths in em. Deliberately generous: the cost of
 # overestimating is a slightly wider column; underestimating breaks a word.
 def _char_em(c):
@@ -389,6 +416,8 @@ def build(out_path, moves=None, markers=False, master=MASTER, breaks=(), hbreaks
     body = "".join(arrange(blocks, groups, moves, markers, breaks, hbreaks))
     new = page_setup(head + body + tail)
     new, counts = scale_tables(new)
+    new, n_fit = fit_wide_tables(new)
+    counts = counts + (n_fit,)
     new, rebalanced = rebalance_columns(new)
     counts = counts + (len(rebalanced),)
     new = scale_images(new)
