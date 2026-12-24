@@ -104,7 +104,8 @@ function chunks(text) {
 }
 
 // ── 3. Render cards + caption PNGs ──
-const FONT = `-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+// Single quotes only: this string goes inside style="..." attributes.
+const FONT = `-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif`;
 const dots = PILLARS.map(([n, c], i) =>
   `<div style="display:flex;align-items:center;gap:14px"><span style="width:44px;height:44px;border-radius:50%;background:${c};color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center">${i + 1}</span><span style="color:#e2e8f0;font-size:30px;font-weight:600">${n}</span></div>`
 ).join(`<span style="color:#475569;font-size:30px">→</span>`);
@@ -165,7 +166,15 @@ for (const s of SCENES) {
   segs.forEach((g, i) => {
     const L = d[i] + (i < segs.length - 1 ? XF : 0);
     const ih = parseInt(probe(g.file, "stream=height"));
-    const y0 = Math.min(g.y0 ?? 0, ih - H), y1 = Math.min(g.y1 ?? g.y0 ?? 0, ih - H);
+    let y0 = Math.min(g.y0 ?? 0, ih - H), y1 = Math.min(g.y1 ?? g.y0 ?? 0, ih - H);
+    // Pre-crop tall pages to just the panned band: decoding a 10k-px PNG per frame is very slow.
+    const top = Math.min(y0, y1), bandH = Math.abs(y1 - y0) + H;
+    if (!s.card && ih > bandH) {
+      const band = join(WORK, "crops", `${s.id}_${i}.png`);
+      mkdirSync(join(WORK, "crops"), { recursive: true });
+      run("ffmpeg", ["-y", "-v", "error", "-i", g.file, "-vf", `crop=${W}:${bandH}:0:${top}`, band]);
+      g.file = band; y0 -= top; y1 -= top;
+    }
     // smoothstep pan from y0 to y1 across the segment
     const p = `min(t/${L.toFixed(3)},1)`;
     const y = `${y0}+(${y1 - y0})*(3*pow(${p},2)-2*pow(${p},3))`;
