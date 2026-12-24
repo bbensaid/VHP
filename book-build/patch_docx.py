@@ -9,6 +9,8 @@ Ops (each anchored by a distinctive substring, NOT by byte offset):
   {"op":"del_para",  "find":"marker"}
   {"op":"raw",       "find":"exact xml", "replace":"exact xml"}
   {"op":"ins_after", "find":"marker", "xml":"<w:p>...</w:p>"}
+  {"op":"replace_n", "find":"exact text", "replace":"new", "count":N}
+      (replaces every occurrence; refuses unless there are exactly N)
 
 Usage:  python3 book-build/patch_docx.py edits.py
 where edits.py defines EDITS = [ ... ] and, optionally,
@@ -233,6 +235,11 @@ def apply(x, edits):
             x = tbl_regex(x, e['find'], e['pattern'], e['replace'])
         elif op == 'append_row':
             x = append_row(x, e['find'], e['xml'])
+        elif op == 'replace_n':
+            n = x.count(e['find'])
+            if n != e['count']:
+                raise SystemExit('REPLACE_N %r occurs %d times (expected %d)' % (e['find'][:80], n, e['count']))
+            x = x.replace(e['find'], e['replace'])
         else:
             raise SystemExit('unknown op %r' % op)
         print('  ok: %s %r' % (op, (e.get('find') or '')[:60]))

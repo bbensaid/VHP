@@ -24,7 +24,9 @@ sys.path.insert(0, os.path.dirname(HERE))
 from docx_build import run  # noqa: E402  (rule 24: never hand-roll runs)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-MASTER = os.path.join(ROOT, "HTR_Book_v42.docx")
+import book_file  # noqa: E402  (book-build/BOOK_STEM names the live master)
+MASTER = book_file.DOCX
+COVER_JPG = os.path.join(ROOT, "book-build", "cover", "cover_map_bold.jpg")
 
 # --- page geometry (twips) ---------------------------------------------------
 PG_W, PG_H = 10080, 12240                 # 7 x 8.5 in
@@ -256,6 +258,42 @@ def scale_images(xml):
     return re.sub(r"<w:drawing>.*?</w:drawing>", fix, xml, flags=re.S)
 
 
+# --- title page ------------------------------------------------------------------
+# Author, 2026-12-24: the cover diagram must sit on the title page under the title,
+# subtitle and author, as large as possible, lines and type bold. So the title page
+# is its own section with narrow margins (the section break rides on the image
+# paragraph itself, so it adds no line), the 1in drop above the title goes, and
+# the image fills the column. The table of contents then starts on a fresh page.
+TITLE_MAR_LR, TITLE_MAR_T, TITLE_MAR_B = 504, 504, 432     # 0.35 / 0.35 / 0.3 in
+COVER_IN = 6.25                                            # placed size, inches (square)
+
+
+def title_page(xml):
+    b0 = xml.index("<w:body>") + len("<w:body>")
+    k = xml.index("</w:drawing>", b0)                      # the first drawing is the cover
+    p_end = xml.index("</w:p>", k)
+    p_start = xml.rindex("<w:p ", b0, k)
+    head = xml[b0:p_start]
+    assert "TRANSFORMING HEALTHCARE" in head and head.count("<w:p ") == 4, "title block changed"
+    para = xml[p_start:p_end]
+    emu = round(COVER_IN * 914400)
+    para, n = re.subn(r'<wp:extent cx="\d+" cy="\d+"/>', '<wp:extent cx="%d" cy="%d"/>' % (emu, emu), para)
+    para, m = re.subn(r'<a:ext cx="\d+" cy="\d+"/>', '<a:ext cx="%d" cy="%d"/>' % (emu, emu), para)
+    assert n == 1 and m == 1, (n, m)
+    sect = ('<w:sectPr><w:pgSz w:h="%d" w:w="%d" w:orient="portrait"/>'
+            '<w:pgMar w:bottom="%d" w:top="%d" w:left="%d" w:right="%d" w:header="288" w:footer="288"/>'
+            '</w:sectPr>' % (PG_H, PG_W, TITLE_MAR_B, TITLE_MAR_T, TITLE_MAR_LR, TITLE_MAR_LR))
+    para = para.replace('<w:spacing w:after="0" w:line="276" w:lineRule="auto"/><w:rPr/></w:pPr>',
+                        '<w:spacing w:after="0" w:before="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>'
+                        '<w:rPr/>' + sect + '</w:pPr>', 1)
+    assert sect in para, "cover paragraph pPr changed"
+    head = head.replace('<w:spacing w:after="120" w:before="1440" w:lineRule="auto"/>',
+                        '<w:spacing w:after="120" w:before="0" w:lineRule="auto"/>', 1)
+    head = head.replace('<w:spacing w:after="280" w:lineRule="auto"/>',
+                        '<w:spacing w:after="60" w:lineRule="auto"/>', 1)
+    return xml[:b0] + head + para + xml[p_end:]
+
+
 # --- markers (measurement copies only) ----------------------------------------
 def _mark_start(b, tag):
     r = run(tag, color="ffffff", sz=2)
@@ -354,12 +392,15 @@ def build(out_path, moves=None, markers=False, master=MASTER, breaks=(), hbreaks
     new, rebalanced = rebalance_columns(new)
     counts = counts + (len(rebalanced),)
     new = scale_images(new)
+    new = title_page(new)
     if toc:
         new, n_toc = apply_toc(new, toc)
         counts = counts + (n_toc,)
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as o:
         for item in z.infolist():
             data = new.encode("utf-8") if item.filename == "word/document.xml" else z.read(item.filename)
+            if item.filename == "word/media/image1.jpg":
+                data = open(COVER_JPG, "rb").read()   # bold cover variant (cover_bold.py)
             o.writestr(item, data)
     return groups, counts
 
