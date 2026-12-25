@@ -58,7 +58,8 @@ from typing import Iterator
 
 REPO = Path(__file__).resolve().parent.parent
 BACKEND = REPO / "backend"
-MD_PATH = REPO / "HTR_Book_v42.md"
+_STEM = (REPO / "book-build" / "BOOK_STEM").read_text().strip()   # live manuscript name
+MD_PATH = REPO / (_STEM + ".md")
 
 sys.path.insert(0, str(BACKEND))
 
@@ -72,7 +73,7 @@ SOURCE_KEY = "htr_book_md"   # idempotency delete key (metadata `source`)
 SOURCE_TYPE = "htr_book"     # taxonomy value, matches indexing.py's PDF entry
 PILLAR = "HTR Framework"     # matches indexing.py's PDF entry
 BOOK_URL = "/book"           # verified route: frontend/app/book/page.tsx
-BOOK_EDITION = "v42"
+BOOK_EDITION = _STEM.rsplit("_", 1)[-1]   # e.g. "v45"
 
 TAGS = (
     "htr,book,framework,five pillars,equity imperative,policy,technology,"

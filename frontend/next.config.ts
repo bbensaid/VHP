@@ -53,7 +53,7 @@ const securityHeaders = [
       //   - jsDelivr CDN: US Atlas TopoJSON for react-simple-maps maps
       //   - Stripe payment API
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.supabase.io https://*.api.sanity.io https://*.apicdn.sanity.io https://api.sanity.io https://cdn.jsdelivr.net https://api.stripe.com https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.us.sentry.io",
-      // 'self' so the same-origin book PDF (/HTR_Book_v42.pdf) can be
+      // 'self' so the same-origin book PDF (/HTR_Book_v45.pdf) can be
       // framed (frame-src does NOT inherit default-src when set explicitly).
       // YouTube embeds + Spotify/SoundCloud audio + Stripe Checkout / 3DS.
       // player.vimeo.com: course VideoBlock (components/course/content-blocks/VideoBlock.tsx).
@@ -109,6 +109,7 @@ const nextConfig: NextConfig = {
     const vbc = (lesson: string) => `/academy/tracks/value-based-care/${lesson}`;
     return [
       { source: "/advisory/reports", destination: "/briefings", permanent: true },
+      { source: "/HTR_Book_v42.pdf", destination: "/HTR_Book_v45.pdf", permanent: true },
       // 2026-11-23: hospital "detail" pages removed — NVRH's showed an invented
       // "Watchlist Tier 1" status and cash projections; the generic one called any
       // hospital "stable". Send visitors to the sourced hospital dashboards instead.
