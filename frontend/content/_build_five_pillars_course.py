@@ -4787,9 +4787,9 @@ TECHNOLOGY = [{'id': 'lesson_5p_data_infrastructure_gate',
                              'measure.\n'
                              '\n'
                              'Two developments since then pull in opposite directions. ASTP/ONC\'s '
-                             'HTI-5 proposed rule, published December 29, 2025, would remove most of '
+                             'HTI-5 rule, proposed December 29, 2025 and finalized in October 2026 (effective December 28, 2026), removed '
                              "HTI-1's source-attribute and risk-management requirements for "
-                             'predictive decision support; it was not final as of October 2026. '
+                             'predictive decision support. '
                              'Meanwhile a different federal rule reaches the hospital directly: since '
                              'May 1, 2025, the Section 1557 nondiscrimination rule (45 CFR § 92.210) '
                              'has required covered health programs to make reasonable efforts to '
@@ -5095,7 +5095,7 @@ ECONOMICS = [{'id': 'lesson_5p_global_budgets_rbp',
                              '\n'
                              'The consequence for insurance premiums is direct and arithmetically '
                              "straightforward. Vermont's average monthly silver marketplace "
-                             'premium rose from $456 in 2018 to $948 in 2024 -- a 108% increase in '
+                             'premium rose from $474 in 2018 to $948 in 2024 -- it doubled in '
                              'six years -- tracking hospital charge growth with high fidelity '
                              '(Oliver Wyman Act 167 Report; GMCB analysis). These are not '
                              'coincidental trends; they are the mathematical output of a price '
@@ -5386,9 +5386,9 @@ ECONOMICS = [{'id': 'lesson_5p_global_budgets_rbp',
                                {'value': '~136%',
                                 'label': 'Approximate break-even point for Vermont hospitals',
                                 'source': 'GMCB Act 68 Update, February 2026'},
-                               {'value': '108%',
+                               {'value': '100%',
                                 'label': "Increase in Vermont's average silver marketplace "
-                                         'premium, 2018-2024 ($456 to $948)',
+                                         'premium, 2018-2024 ($474 to $948)',
                                 'source': 'Oliver Wyman Act 167 Report / GMCB analysis'}]},
                     {'type': 'callout',
                      'variant': 'warning',

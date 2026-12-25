@@ -237,7 +237,7 @@ export default function VermontAct167Page() {
           <FindingCard
             number="1"
             title="Rising Healthcare Costs"
-            detail="The lowest-cost silver marketplace premium rose 108% from 2018 to 2024 while household income rose 22% — driven by high hospital prices and an aging, high-need population."
+            detail="The lowest-cost silver marketplace premium doubled from 2018 to 2024 ($474 to $948 a month) while household income rose 22% — driven by high hospital prices and an aging, high-need population."
           />
           <FindingCard
             number="2"

@@ -247,9 +247,16 @@ export default function MedicaidWorkRequirementsCalculator() {
       <div className="bg-white border border-slate-200 rounded-2xl p-6">
         <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 mb-4">Implementation Timeline</h3>
         <HowToRead id="mwr.timeline" className="mb-4" />
+        <div className="mb-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-xs leading-relaxed text-sky-900">
+          <span className="font-bold">Where the rule stands (December 2026):</span> CMS issued the interim final rule
+          (CMS-2454-IFC) in June 2026, and the requirement applies to expansion adults from January 1, 2027. On
+          November 13, 2026 CMS offered states an optional hold-harmless period through June 30, 2027, during which
+          people are assessed but not denied or disenrolled for not meeting the requirement. Vermont joined it in
+          December 2026, so its effective enforcement delay is about six months.
+        </div>
         <div className="space-y-3">
           {[
-            { label: 'Rule finalization & systems build', start: 0, end: 6, color: 'bg-slate-300' },
+            { label: 'State systems build (CMS rule issued June 2026)', start: 0, end: 6, color: 'bg-slate-300' },
             { label: 'State outreach & enrollment prep', start: 3, end: enforcementDelay, color: 'bg-sky-300' },
             { label: 'Enforcement begins', start: enforcementDelay, end: enforcementDelay + 3, color: 'bg-amber-400' },
             { label: 'Coverage losses materialize', start: enforcementDelay + 1, end: enforcementDelay + 9, color: 'bg-rose-400' },

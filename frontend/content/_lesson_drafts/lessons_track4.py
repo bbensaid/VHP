@@ -36,7 +36,7 @@ LESSONS = [
             },
             {"type": "text", "heading": "Vermont's Price Extraction Problem, in Numbers", "body":
                 "Fee-for-service creates a second structural problem distinct from the volume incentive: in concentrated hospital markets -- which describes the majority of U.S. hospital markets, and all of Vermont's -- it lets hospitals with market power charge commercial payers far above their actual cost of care. Vermont's data, documented in the Green Mountain Care Board's February 2026 report, sits well above the national average: UVMMC's commercial prices ran 358% of Medicare in RAND's 2020 study, the average Vermont hospital charges commercial payers 250-300% of Medicare, and the approximate break-even point is roughly 136% of Medicare.\n\n"
-                "The consequence for insurance premiums is direct and arithmetically straightforward. Vermont's lowest-cost silver marketplace premium rose from $456 a month in 2018 to $948 in 2024 -- a 108% increase in six years -- and GMCB reports 169% growth from 2018 to 2025, tracking hospital charge growth closely (Oliver Wyman Act 167 Report; GMCB, January 2026). These are not coincidental trends; they are the mathematical output of a price structure with no regulatory discipline.\n\n"
+                "The consequence for insurance premiums is direct and arithmetically straightforward. Vermont's lowest-cost silver marketplace premium rose from $474 a month in 2018 to $948 in 2024 -- it doubled in six years -- and GMCB reports 169% growth from 2018 to 2025, tracking hospital charge growth closely (Oliver Wyman Act 167 Report; GMCB, January 2026). These are not coincidental trends; they are the mathematical output of a price structure with no regulatory discipline.\n\n"
                 "Oliver Wyman's analysis found no relationship between price and quality across Vermont's hospital system. The gap between break-even and actual commercial charges is not explained by complexity or outcomes. It is market power -- the ability of a dominant provider to demand above-cost prices from payers with no viable network alternative."
             },
             {"type": "text", "heading": "What Reference-Based Pricing Actually Does, Mechanically", "body":
@@ -92,7 +92,7 @@ LESSONS = [
             {"type": "key_stat", "stats": [
                 {"value": "358%", "label": "UVMMC commercial hospital prices as a share of Medicare", "source": "RAND hospital price study (2020)"},
                 {"value": "~136%", "label": "Approximate break-even point for Vermont hospitals", "source": "GMCB Act 68 Update, February 2026"},
-                {"value": "108%", "label": "Increase in Vermont's lowest-cost silver marketplace premium, 2018-2024 ($456 to $948)", "source": "Oliver Wyman Act 167 Report / GMCB analysis"},
+                {"value": "100%", "label": "Increase in Vermont's lowest-cost silver marketplace premium, 2018-2024 ($474 to $948)", "source": "Oliver Wyman Act 167 Report / GMCB analysis"},
             ]},
             {"type": "callout", "variant": "warning", "heading": "Voluntary Models Fail", "body":
                 "Vermont's own All-Payer ACO Model (2017-2025) proves this concretely: OneCare Vermont could not compel the state's highest-cost commercial payers to participate, so the model never achieved the all-payer alignment that makes global budgets work, and it expired at the end of 2025. This is why Act 68 made participation mandatory rather than trying to improve the voluntary model."},

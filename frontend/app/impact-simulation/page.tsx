@@ -247,7 +247,7 @@ const SCENARIOS: ScenarioTemplate[] = [
           direction: "positive",
           headline: "Bends premium trend — reduces affordability burden on working Vermonters",
           details: [
-            "Vermont silver plan premiums up 108% from 2018 to 2024 (Oliver Wyman, Act 167 report) — reference pricing directly addresses this",
+            "Vermont's lowest-cost silver premium doubled from 2018 to 2024, $474 to $948 a month (KFF; Oliver Wyman, Act 167 report) — reference pricing directly addresses this",
             scope === "all_payer" ? "All-payer scope: maximum premium reduction benefit for commercially insured Vermonters" : "Limited scope: premium reduction benefit only for covered population",
             "Savings must be reinvested in SDOH, housing, and rural access — otherwise equity gains are lost",
             "Low-income populations benefit most from premium reduction",

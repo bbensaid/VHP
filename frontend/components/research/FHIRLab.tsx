@@ -1831,7 +1831,7 @@ function ComplianceTab() {
     c4: "Implement SMART on FHIR with HL7 FHIR R4 patient-access API",
     c5: "Publish FHIR R4 provider directory endpoint per NPPES standards",
     c6: "Impacted payers (MA, Medicaid, CHIP, FFE plans): implement the Payer-to-Payer FHIR API required by CMS-0057-F by January 1, 2027",
-    c7: "Request HTI-1 source attributes for every predictive DSI in your EHR. Note: ASTP/ONC's HTI-5 proposal (Dec 2025) would remove most of this developer requirement — keep your own inventory either way",
+    c7: "Request HTI-1 source attributes for every predictive DSI in your EHR. Note: ASTP/ONC's HTI-5 final rule (October 2026) removed this developer requirement, so vendors no longer have to supply them — keep your own inventory and ask anyway",
     c8: "Upgrade certified EHR to support all USCDI v3 data elements",
     c9: "Submit and execute real-world testing plans per ONC §170.315(g)(3)",
     c10: "Remove cost barriers for patients accessing their EHI",
