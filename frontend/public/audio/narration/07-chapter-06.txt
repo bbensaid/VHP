@@ -28,13 +28,14 @@ Average commercial-to-Medicare ratio, Vermont hospitals 250--300% vs. ~136% bre
 UVMMC commercial prices 358% of Medicare (RAND's 2020 study) --- then the highest in Vermont; RAND's 2024 round put Vermont systems at 148--321%   Potential savings at 200% Medicare (2018--2023) $400M VEHI + VSEA combined, per GMCB analysis
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 The gap between the break-even point (~136% of Medicare) and the actual commercial prices being charged (250--300% on average, with outliers reaching 944%) is not driven by higher quality, better outcomes, or greater complexity. GMCB's February 2026 analysis found that prices vary widely within and across Vermont hospitals for the same service, with no relationship to quality. It is driven by market power --- the ability of a dominant provider to demand above-cost prices from payers who have no viable alternative for their members.
-The consequence for insurance premiums is direct and arithmetically straightforward. When a hospital charges 300% of Medicare for a service instead of 136%, and when commercial insurance covers the majority of that cost, premiums must rise to cover the difference. Vermont's premium trajectory --- silver marketplace average monthly premium from $456 in 2018 to $948 in 2024, a 108% increase in six years --- moves with hospital charge growth (38% from FY2018 to FY2024, Chapter 2) but far faster, because premiums also absorb utilization and the cost shifted onto a shrinking commercial base. These are not coincidental trends. They are the mathematical output of a price structure that has no regulatory discipline.
+The consequence for insurance premiums is direct and arithmetically straightforward. When a hospital charges 300% of Medicare for a service instead of 136%, and when commercial insurance covers the majority of that cost, premiums must rise to cover the difference. Vermont's premium trajectory --- silver marketplace average monthly premium from $474 in 2018 to $948 in 2024, a 100% increase in six years --- moves with hospital charge growth (38% from FY2018 to FY2024, Chapter 2) but far faster, because premiums also absorb utilization and the cost shifted onto a shrinking commercial base. These are not coincidental trends. They are the mathematical output of a price structure that has no regulatory discipline.
 Vermont lowest-cost silver marketplace premium, monthly (years labelled in the Oliver Wyman chart)
 -----------------------------------------------------------------------
-2018                            $456
+Year                            Monthly premium
 ----------------------------------- -----------------------------------
-2019                                $474
-2020                                $468
+2018                                $474
+2019                                $598
+2020                                $645
 2024                                $948
 -----------------------------------------------------------------------
 

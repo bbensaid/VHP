@@ -16,9 +16,9 @@ Writing the .txt files is only step one. To (re)render the audio afterwards:
   ./scripts/generate-narration-piper.sh          # Piper (more natural voice)
 Both are local and free; regenerate only the chapters whose text actually moved.
 """
-import re, os, sys
+import os, re, os, sys
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else 'HTR_Book_v42.md'
+SRC = sys.argv[1] if len(sys.argv) > 1 else open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BOOK_STEM')).read().strip() + '.md'
 OUT='frontend/public/audio/narration'
 os.makedirs(OUT, exist_ok=True)
 text=open(SRC, encoding='utf-8').read()

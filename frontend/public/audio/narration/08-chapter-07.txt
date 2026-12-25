@@ -160,7 +160,7 @@ Run a cost-effectiveness analysis on a proposed intervention                    
 Stress-test a hospital's finances against reference-based pricing and global budget scenarios       Hospital Financial Stress Test ---    The years the hospital is thinnest. For most Vermont hospitals that is FY2027-28, not the FY2030 destination.
 Track capital committed against each pillar and find where funding runs ahead of dependency order   Investment Tracker ---                                       Money moving faster than the sequence is the early signal of premature investment.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-In the Academy: Track 4's lesson "APM Readiness and VBC Financial Modeling"  works this chapter's models step by step, and the Value-Based Care course  covers ACOs, bundled payments, quality reporting, and risk adjustment before your next contract cycle.
+In the Academy: Track 4's lesson "APM Readiness and VBC Financial Modeling"  works this chapter's models step by step, and the Value-Based Care course  covers ACOs, bundled payments, quality reporting, and risk adjustment before your next contract cycle. The VBC Financial Modeling and APM Readiness course  builds the same models in five tracks, including hospital finance under global budgets and reference-based pricing, and ends with a capstone in which you build and defend a financial case.
 
 7.10 Implications for You.
 

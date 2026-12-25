@@ -54,3 +54,8 @@ book-print/rounds/*.docx
 book-print/*.pdf
 book-print/rounds_v42/*.pdf
 book-print/rounds_v42/*.docx
+
+# ChatGPT-produced v43/v44 drafts + assessments (reference only, not the book; see memory project_chatgpt_v43_v44)
+ChatGPT Content/
+book-print/rounds_v45_first/*.pdf
+book-print/rounds_v45_first/*.docx
