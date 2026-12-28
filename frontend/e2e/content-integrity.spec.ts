@@ -50,30 +50,32 @@ test("Act 68 Explorer shows statutory provisions, not invented savings", async (
   await expect(page.locator("body")).not.toContainText(/Annual Savings|Net Impact|RBP Readiness/);
 });
 
-test("pricing makes no CME claim", async ({ page }) => {
-  await page.goto("/pricing");
+test("academy makes no CME claim", async ({ page }) => {
+  await page.goto("/academy");
   await expect(page.locator("body")).not.toContainText(/CME/);
 });
 
 test("Research Lab advisory panel carries no invented client statistics", async ({ page, context }) => {
-  // The panel renders only on the Solutions brand (lib/brand.ts showAdvisory), so check that host
+  // The panel renders only on the Solutions .com brand (lib/brand.ts showAdvisory), so check that host
   // explicitly, and assert the panel is present so the test cannot pass on an empty page.
-  const host = "www.healthtransformationsolutions.org";
+  const host = "www.healthtransformationsolutions.com";
   await context.addCookies([{ name: "htr_beta", value: `granted:${host}`, domain: `.${host}`, path: "/" }]);
   await page.goto(`https://${host}/research-lab/policy-quality`);
   await expect(page.getByText("Talk to an HTR Advisor", { exact: false }).first()).toBeAttached({ timeout: 20_000 });
   await expect(page.locator("body")).not.toContainText(/client satisfaction|states served|to proposal/i);
 });
 
-test("pricing carries no invented social proof (subscribers, ratings, testimonials)", async ({ page }) => {
-  await page.goto("/pricing");
+test("commercial .com pages carry no invented social proof", async ({ page, context }) => {
+  const host = "www.healthtransformationsolutions.com";
+  await context.addCookies([{ name: "htr_beta", value: `granted:${host}`, domain: `.${host}`, path: "/" }]);
+  await page.goto(`https://${host}/pricing`);
   await expect(page.getByRole("heading").first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/Active subscribers|Avg\. rating|Trusted by healthcare leaders|Boston University/i);
 });
 
 test("advisory pages make no track-record claims", async ({ page, context }) => {
-  // Advisory renders only on the Solutions brand (lib/brand.ts showAdvisory).
-  const host = "www.healthtransformationsolutions.org";
+  // Advisory renders only on the Solutions .com brand (lib/brand.ts showAdvisory).
+  const host = "www.healthtransformationsolutions.com";
   await context.addCookies([{ name: "htr_beta", value: `granted:${host}`, domain: `.${host}`, path: "/" }]);
   for (const path of ["/advisory", "/advisory-hub"]) {
     await page.goto(`https://${host}${path}`);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { brandedMetadata } from "@/lib/brand-server";
+import { brandedMetadata, currentConfig } from "@/lib/brand-server";
+import { isVisibleHref } from "@/lib/brand";
 import Link from 'next/link'
 import {
   CodeBracketIcon,
@@ -21,7 +22,8 @@ const PAGES = [
   { href: '/upgrade',    icon: ArrowUpCircleIcon,   label: 'Upgrade',    desc: 'Subscription upgrade flow.',               color: 'text-amber-700',  bg: 'bg-amber-50',  border: 'border-amber-200',  hover: 'hover:border-amber-400'  },
 ]
 
-export default function SetupPage() {
+export default async function SetupPage() {
+  const config = await currentConfig();
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
       <div className="mb-8">
@@ -30,7 +32,7 @@ export default function SetupPage() {
         <p className="text-slate-500 text-sm">Configuration and supporting pages.</p>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
-        {PAGES.map(({ href, icon: Icon, label, desc, color, bg, border, hover }) => (
+        {PAGES.filter((p) => isVisibleHref(p.href, config)).map(({ href, icon: Icon, label, desc, color, bg, border, hover }) => (
           <Link key={href} href={href} className={`group flex items-start gap-4 p-5 rounded-2xl border-2 ${border} ${bg} ${hover} transition-all`}>
             <div className={`w-10 h-10 rounded-xl ${bg} border ${border} flex items-center justify-center shrink-0`}>
               <Icon className={`w-5 h-5 ${color}`} />

@@ -100,7 +100,7 @@ Table of Contents
 >
 > [3.2 The CMMI Landscape --- What Exists, What Works, and What Has Been Discontinued 63](#the-cmmi-landscape-what-exists-what-works-and-what-has-been-discontinued)
 >
-> [3.3 Section 1115 Waivers --- The State's Primary Federal Policy Tool 64](#section-1115-waivers-the-states-primary-federal-policy-tool)
+> [3.3 Section 1115 Waivers --- The State's Primary Federal Policy Tool 65](#section-1115-waivers-the-states-primary-federal-policy-tool)
 >
 > [3.4 Prior Authorization Reform --- The Administrative Pillar of Policy Strategy 67](#prior-authorization-reform-the-administrative-pillar-of-policy-strategy)
 >
@@ -176,7 +176,7 @@ Table of Contents
 >
 > [6.7 Hospital Financial Modeling --- Reading the Numbers That Matter 115](#hospital-financial-modeling-reading-the-numbers-that-matter)
 >
-> [6.8 APM Transition Strategy for Vermont Healthcare Organizations 117](#apm-transition-strategy-for-vermont-healthcare-organizations)
+> [6.8 APM Transition Strategy for Vermont Healthcare Organizations 118](#apm-transition-strategy-for-vermont-healthcare-organizations)
 >
 > [6.9 Work This Chapter on the Platform 119](#work-this-chapter-on-the-platform-4)
 >
@@ -510,7 +510,7 @@ Table of Contents
 >
 > [F.7 Free Pro Bono Help and the AI Analyst 287](#f.7-free-pro-bono-help-and-the-ai-analyst)
 >
-> [F.8 Reader Profiles and Recommended Paths 287](#f.8-reader-profiles-and-recommended-paths)
+> [F.8 Reader Profiles and Recommended Paths 288](#f.8-reader-profiles-and-recommended-paths)
 
 [**Appendix G --- Adapting and Stress-Testing the Framework 289**](#appendix-g-adapting-and-stress-testing-the-framework)
 
@@ -544,7 +544,7 @@ Table of Contents
 
 [**Index (Selected) 303**](#index-selected)
 
-[**About the Author 303**](#about-the-author)
+[**About the Author 304**](#about-the-author)
 
 # **PREFACE**
 

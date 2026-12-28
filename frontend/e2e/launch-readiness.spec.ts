@@ -58,7 +58,7 @@ test.describe("sitemap.xml", () => {
 });
 
 test.describe("page metadata", () => {
-  const PAGES = ["/", "/book", "/briefings", "/academy", "/research-lab", "/vermont-act-167", "/faq", "/htr-simulator", "/pricing"];
+  const PAGES = ["/", "/book", "/briefings", "/academy", "/research-lab", "/vermont-act-167", "/faq", "/htr-simulator", "/teach", "/pro-bono"];
 
   for (const path of PAGES) {
     test(`${path} has a title, description and Open Graph site name`, async ({ page }) => {

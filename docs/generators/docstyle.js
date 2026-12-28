@@ -89,7 +89,7 @@ function build(out, docTitle, footerText, children, footerDate = "14 November 20
   children = children.flatMap((el, i) =>
     i > 0 && el instanceof Table && children[i - 1] instanceof Table ? [gap(), el] : [el]);
   const doc = new Document({
-    creator: "Claude", title: docTitle,
+    creator: process.env.DOC_AUTHOR || "Claude", title: docTitle,
     styles: {
       default: { document: { run: { font: "Arial", size: 21, color: INK } } },
       paragraphStyles: [

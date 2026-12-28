@@ -72,7 +72,7 @@ export default async function FacultyPage() {
         <div className="mt-20 p-10 bg-indigo-700 rounded-2xl text-center text-white">
           <h2 className="text-3xl font-bold mb-4">Become a Fellow</h2>
           <p className="text-indigo-100 max-w-2xl mx-auto mb-8">
-            Are you a recognized expert in your field? HTR Academy is always looking for visiting faculty to lead masterclasses.
+            Are you a recognized expert in your field? HTR Academy is always looking for visiting faculty to lead sessions.
           </p>
           <Link href={contactHref} className="px-6 py-3 bg-white text-indigo-700 font-bold rounded-lg hover:bg-indigo-50 transition-colors">
             Apply to Teach
