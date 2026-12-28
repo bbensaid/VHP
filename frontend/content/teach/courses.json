@@ -1,0 +1,572 @@
+[
+ {
+  "slug": "ai-in-health-care",
+  "title": "AI in Health Care",
+  "subtitle": "What works, what is hype, and who regulates it",
+  "format": "Six weekly sessions of two hours",
+  "audience": "Adults with no technical or clinical background. Patients, caregivers, health workers, managers and technologists all bring something to the discussion.",
+  "why": "Software already listens to doctor visits, flags patients at risk and helps insurers review claims. Most people meet it without being told. This course follows one tool from the data it learns on to the committee that decides whether to use it.",
+  "outcomes": [
+   "Name the main uses of AI in health care today and tell a prediction tool from a generative one",
+   "Ask five questions that expose a weak claim about a health AI product",
+   "Explain in plain words how a biased data set produces a biased decision",
+   "Say which agency or law covers a given tool, and where no one does",
+   "Run a short approval review of an AI tool, as a hospital committee would"
+  ],
+  "assessment": "Each student picks one real AI product in week 1 and adds a paragraph a week. In week 6 the class acts as the governance committee and votes on three of them.",
+  "weeks": [
+   {
+    "title": "What it already does",
+    "question": "Where have you met AI in health care without being told?",
+    "topics": [
+     "Prediction tools and generative tools: two different things with two different risks",
+     "AI scribes, imaging, risk flags, claims review",
+     "Why pilots look better than daily use"
+    ],
+    "readings": [
+     [
+      "chapter-04",
+      "§4.6 AI and Digital Health Technologies"
+     ]
+    ],
+    "tools": [
+     "digital-health-lab"
+    ],
+    "activity": "Pick a product you have used or been offered. Write down exactly what it claims to do, in the company's own words.",
+    "discuss": [
+     "Would you want to be told that software drafted your visit note? What would you do with that information?",
+     "Which job in a clinic would you most like AI to take over, and which would you never hand to it?"
+    ]
+   },
+   {
+    "title": "Where the data comes from",
+    "question": "What does a model never see?",
+    "topics": [
+     "How a medical record is made, and why it leaves things out",
+     "FHIR: the shared format that lets systems exchange records",
+     "Why missing data is not random"
+    ],
+    "readings": [
+     [
+      "chapter-04",
+      "§4.1 Why Data Infrastructure Is the Foundation; §4.5 FHIR Interoperability"
+     ],
+     [
+      "chapter-05",
+      "§5.2 FHIR Implementation"
+     ]
+    ],
+    "tools": [
+     "fhir-lab",
+     "emr-ehr-lab"
+    ],
+    "activity": "Open a sample patient record in the FHIR lab. List three things about that person's life that would change their care and are not in it.",
+    "discuss": [
+     "Someone who rarely sees a doctor has a short record. What will a model conclude about them?",
+     "Who should own the record: the patient, the hospital or the software company?"
+    ]
+   },
+   {
+    "title": "Does it work?",
+    "question": "What evidence would change your mind?",
+    "topics": [
+     "Sensitivity, specificity and false alarms, worked through with 1,000 patients",
+     "Alert fatigue: when a correct warning is still ignored",
+     "Testing at one hospital, using it at another"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.4 Clinical Decision Support: From Alerts to Intelligence"
+     ]
+    ],
+    "tools": [
+     "risk-stratification-engine",
+     "risk-stratification-methodology"
+    ],
+    "activity": "In groups, set the alarm threshold for a risk tool. Then trade places: one group is the nurse who answers the alarms, the other is the patient who was missed.",
+    "discuss": [
+     "Is a tool that is right 90 percent of the time good enough? What do you need to know before you answer?",
+     "A doctor overrides the software and is wrong. A doctor follows the software and is wrong. Should we treat them differently?"
+    ]
+   },
+   {
+    "title": "Who gets hurt",
+    "question": "Can a fair process produce an unfair result?",
+    "topics": [
+     "Using cost as a stand-in for need, and what goes wrong",
+     "Averages that hide a gap",
+     "Checking results by group before and after launch"
+    ],
+    "readings": [
+     [
+      "chapter-10",
+      "§10.1 Why Average Outcomes Are the Wrong Target; §10.3 The Disparity Root Cause Taxonomy"
+     ]
+    ],
+    "tools": [
+     "equity-studio"
+    ],
+    "activity": "Take your product from week 1. Write the one sentence you would add to its label about who it was not tested on.",
+    "discuss": [
+     "If a tool helps everyone but helps some groups more, should a hospital use it?",
+     "Who should pay to find out whether a product works for a small group of patients?"
+    ]
+   },
+   {
+    "title": "Who regulates it",
+    "question": "If it goes wrong, who answers?",
+    "topics": [
+     "The FDA: which software counts as a medical device, and its revised January 2026 guidance on decision support",
+     "Federal rules on record software and on discrimination by patient care tools",
+     "California: AB 3030 requires a disclaimer when generative AI writes to patients about clinical matters, unless a licensed provider reviewed it first; SB 1120 requires a licensed professional, not software, to decide medical necessity in insurance review. Both took effect January 1, 2025"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.3 AI Clinical Governance: The Complete Framework"
+     ],
+     [
+      "chapter-04",
+      "§4.7 AI Governance"
+     ]
+    ],
+    "tools": [
+     "ai-governance-lab"
+    ],
+    "activity": "Sort six example tools into three piles: covered by the FDA, covered by some other rule, covered by nothing.",
+    "discuss": [
+     "Should your insurer be allowed to use software to approve care faster? To deny it faster?",
+     "What does a disclaimer do for a patient?"
+    ]
+   },
+   {
+    "title": "Saying yes or no",
+    "question": "Would you approve it?",
+    "topics": [
+     "What an approval committee asks before, during and after launch",
+     "Who watches the tool once the vendor has left",
+     "How to turn a tool off"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.3 The AI Clinical Governance Lifecycle; §5.6 Implementation Matrix"
+     ]
+    ],
+    "tools": [
+     "ai-governance-lab"
+    ],
+    "activity": "The class sits as the governance committee. Three students present their product, the committee questions them, and everyone votes: approve, approve with conditions, or refuse.",
+    "discuss": [
+     "What condition would you put on every approval?",
+     "Six weeks on, what do you now ask that you did not ask in week 1?"
+    ]
+   }
+  ],
+  "sources": [
+   [
+    "FDA, Clinical Decision Support Software guidance (revised January 2026)",
+    "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software"
+   ],
+   [
+    "California AB 3030 (2024), text",
+    "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB3030"
+   ],
+   [
+    "California SB 1120 (2024), text",
+    "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1120"
+   ]
+  ]
+ },
+ {
+  "slug": "why-health-care-is-hard-to-fix",
+  "title": "Why Health Care Is So Hard to Fix",
+  "subtitle": "Four states, five questions, and what actually changed",
+  "format": "Eight weekly sessions of two hours",
+  "audience": "Anyone who has paid a medical bill. No background in economics or policy is needed.",
+  "why": "Americans have been reforming health care for decades, and the bill keeps rising. Rather than argue about who is to blame, this course looks at four states that tried something: Vermont, Maryland, Oregon and California. What did each change, in what order, and what happened?",
+  "outcomes": [
+   "Explain how paying for each service shapes what hospitals do",
+   "Use five questions to size up any reform proposal: is it permitted, possible, affordable, effective and doable?",
+   "Compare how four states tried to control cost, and what each one learned",
+   "Spot the step a reform plan has skipped",
+   "Judge a proposal you disagree with on its merits"
+  ],
+  "assessment": "Each student adopts a reform proposal, from any state or party, and completes the one-page worksheet in Appendix G of the book. Short presentations fill the last session.",
+  "weeks": [
+   {
+    "title": "Following the money",
+    "question": "Who gets paid when you get sick?",
+    "topics": [
+     "Paying for each service, and the behavior it rewards",
+     "Who pays: employers, Medicare, Medicaid, you",
+     "Why a hospital can be full and still lose money"
+    ],
+    "readings": [
+     [
+      "preface",
+      "A System at the Breaking Point"
+     ],
+     [
+      "chapter-06",
+      "§6.2 The Fee-for-Service Trap"
+     ]
+    ],
+    "tools": [
+     "hospital-stress-test"
+    ],
+    "activity": "Bring a real medical bill or explanation of benefits with your name removed. Together we find out who was paid, and for what.",
+    "discuss": [
+     "If a hospital keeps people healthy, what happens to its income?",
+     "What would you have needed to know before you agreed to the care on that bill?"
+    ]
+   },
+   {
+    "title": "Five questions for any reform",
+    "question": "Why do good ideas fail?",
+    "topics": [
+     "Policy, technology, economics, clinical care and operations: five things that must all hold",
+     "Which depends on which",
+     "The test that applies to all five: is it fair?"
+    ],
+    "readings": [
+     [
+      "introduction",
+      "What Transformation Actually Means"
+     ],
+     [
+      "chapter-01",
+      "§1.3 The Five Pillars; §1.4 The Dependency Matrix"
+     ]
+    ],
+    "tools": [
+     "framework-map"
+    ],
+    "activity": "Take a reform you remember from the news. Which of the five questions did nobody ask?",
+    "discuss": [
+     "Is the order the book argues for convincing? Where would you change it?",
+     "Which of the five do politicians talk about most, and which least?"
+    ]
+   },
+   {
+    "title": "A reform that failed",
+    "question": "What went wrong at OneCare?",
+    "topics": [
+     "Vermont's first attempt to pay for health rather than visits",
+     "What was missing when the money started to move",
+     "Honest disagreement about the results"
+    ],
+    "readings": [
+     [
+      "chapter-01",
+      "§1.2 The OneCare Failure; §1.5 The Failure Cascade"
+     ]
+    ],
+    "tools": [
+     "transformation-friction-index"
+    ],
+    "activity": "Two teams write the headline and first paragraph of a news story: one blames the idea, the other blames the execution.",
+    "discuss": [
+     "How would you tell a bad idea from a good idea done badly?",
+     "Who should have stopped it, and when?"
+    ]
+   },
+   {
+    "title": "Vermont tries again, by law",
+    "question": "Can you order a health system to change?",
+    "topics": [
+     "From voluntary to mandatory",
+     "Prices set against Medicare, and a budget for each hospital",
+     "What a small state can do that a large one cannot"
+    ],
+    "readings": [
+     [
+      "chapter-02",
+      "§2.5 Act 167; §2.7 Act 68"
+     ]
+    ],
+    "tools": [
+     "policy-simulator"
+    ],
+    "activity": "Hold a mock hearing: hospital, insurer, nurse, patient and taxpayer each get two minutes on the same proposal.",
+    "discuss": [
+     "When is it fair to make participation compulsory?",
+     "What would you protect if your local hospital had to shrink?"
+    ]
+   },
+   {
+    "title": "Maryland gives hospitals a budget",
+    "question": "What if a hospital earned the same whether it was full or empty?",
+    "topics": [
+     "How a global budget works",
+     "A decade of evidence, and its limits",
+     "What a hospital does differently the morning after"
+    ],
+    "readings": [
+     [
+      "chapter-06",
+      "§6.4 Hospital Global Budgets; §6.5 Maryland"
+     ]
+    ],
+    "tools": [
+     "global-budget-modeler"
+    ],
+    "activity": "Run the same hospital through the modeler twice, once paid by the visit and once on a fixed budget. What did you cut, and why?",
+    "discuss": [
+     "What might a hospital on a fixed budget be tempted to do that you would not like?",
+     "Why has almost no other state copied Maryland?"
+    ]
+   },
+   {
+    "title": "Oregon and California",
+    "question": "Is there a West Coast way?",
+    "topics": [
+     "Oregon: local organizations with one budget for physical, mental and dental care",
+     "CalAIM: Medi-Cal pays for housing help and meals for some members",
+     "California's spending target: 3.5 percent growth in 2025 and 2026, falling to 3 percent by 2029, set by the Office of Health Care Affordability"
+    ],
+    "readings": [
+     [
+      "chapter-02",
+      "§2.9 Cross-State Lessons"
+     ]
+    ],
+    "pages": [
+     [
+      "/california-calaim",
+      "California: CalAIM, spending targets and data exchange"
+     ],
+     [
+      "/oregon-cco",
+      "Oregon's Coordinated Care Organizations"
+     ]
+    ],
+    "tools": [],
+    "activity": "Your county has one extra dollar per resident. Spend it on clinics, housing or lower premiums, and defend the choice.",
+    "discuss": [
+     "Should health insurance pay for rent? Under what conditions?",
+     "Can a state cap the growth of health spending without saying what to cut?"
+    ]
+   },
+   {
+    "title": "Who is left out",
+    "question": "Better for whom?",
+    "topics": [
+     "When the average improves and the gap grows",
+     "Rural care, language, transport and time off work",
+     "Mental health as the test case"
+    ],
+    "readings": [
+     [
+      "chapter-10",
+      "§10.1 to §10.4"
+     ],
+     [
+      "chapter-08",
+      "§8.3 The Behavioral Health Crisis"
+     ]
+    ],
+    "tools": [
+     "equity-studio",
+     "population-modeler"
+    ],
+    "activity": "Rewrite one goal from your adopted proposal so that it names who should benefit, by how much and by when.",
+    "discuss": [
+     "Is it acceptable for a reform to help most people and leave some worse off?",
+     "What does fairness mean when a clinic is ninety minutes away?"
+    ]
+   },
+   {
+    "title": "Will it survive an election?",
+    "question": "What makes a reform last?",
+    "topics": [
+     "Laws, budgets and habits: what is hard to undo",
+     "Early signs that support is slipping",
+     "Student presentations"
+    ],
+    "readings": [
+     [
+      "chapter-14",
+      "§14.1 to §14.3"
+     ],
+     [
+      "chapter-13",
+      "§13.6 Vermont as National Template"
+     ]
+    ],
+    "tools": [
+     "htr-simulator"
+    ],
+    "activity": "Present your adopted proposal in four minutes: what it changes, what it skipped, and whether you would vote for it.",
+    "discuss": [
+     "Which of the four states would you bet on in ten years?",
+     "What is one thing you now believe that you did not believe in week 1?"
+    ]
+   }
+  ],
+  "sources": [
+   [
+    "HCAI, statewide health care spending target",
+    "https://hcai.ca.gov/affordability/ohca/slow-spending-growth/"
+   ],
+   [
+    "DHCS, CalAIM",
+    "https://www.dhcs.ca.gov/calaim"
+   ]
+  ]
+ },
+ {
+  "slug": "health-care-cybersecurity",
+  "title": "Health Care Cybersecurity and Privacy",
+  "subtitle": "Protecting patients when the computers go down",
+  "format": "Five weekly sessions of two hours",
+  "audience": "Health care managers, IT staff, board members and career changers. No security background is needed.",
+  "why": "On February 21, 2024, ransomware shut down Change Healthcare, a company most patients had never heard of, and pharmacies and clinics across the country could not bill. This course uses that attack to explain how health data is protected, where the weak points are, and what a small organization can do with little money.",
+  "outcomes": [
+   "Explain why health records are a target and what an outage does to patients",
+   "Trace how the Change Healthcare attack unfolded, and name the control that was missing",
+   "Tell what HIPAA requires today from what is only proposed",
+   "List the first five protections a small clinic should put in place",
+   "Take part in a tabletop exercise and write the lessons down"
+  ],
+  "assessment": "Students write a two-page incident plan for an organization they know, and test it in the week 5 exercise.",
+  "weeks": [
+   {
+    "title": "What is worth stealing",
+    "question": "Why would anyone attack a clinic?",
+    "topics": [
+     "What is in a health record and why it keeps its value",
+     "Confidentiality, integrity and availability, in patient terms",
+     "Every vendor is a door"
+    ],
+    "readings": [
+     [
+      "chapter-04",
+      "§4.1 Why Data Infrastructure Is the Foundation; §4.3 The Vermont HIE"
+     ]
+    ],
+    "tools": [
+     "emr-ehr-lab"
+    ],
+    "activity": "Draw a map of every organization that held your health data in the past year.",
+    "discuss": [
+     "Which would harm a patient more: a leaked record, a changed record or a record nobody can open?",
+     "Who on your map would tell you if something went wrong?"
+    ]
+   },
+   {
+    "title": "The Change Healthcare attack",
+    "question": "How did one login stop a country's claims?",
+    "topics": [
+     "The way in: a stolen password and a remote access service without multifactor authentication",
+     "What stopped working, and for whom",
+     "A $22 million ransom that did not secure the data; about 192.7 million people affected"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.5 Cybersecurity in Rural Health Infrastructure"
+     ]
+    ],
+    "tools": [],
+    "activity": "Build the timeline on the board. Mark each point where a different decision would have changed the outcome.",
+    "discuss": [
+     "Would you have paid?",
+     "Is it safe for so much of health care to run through one company?"
+    ]
+   },
+   {
+    "title": "What the rules require",
+    "question": "Is compliant the same as safe?",
+    "topics": [
+     "The HIPAA Security Rule in one page",
+     "The January 2025 proposal to strengthen it, not final as of December 2026",
+     "Sharing data on purpose: national exchange and California's Data Exchange Framework"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.5; §5.6 Implementation Matrix"
+     ],
+     [
+      "chapter-04",
+      "§4.5 FHIR Interoperability"
+     ]
+    ],
+    "tools": [
+     "fhir-implementation-guide"
+    ],
+    "activity": "Read one page of the current rule. Rewrite one requirement so a front-desk worker would understand it.",
+    "discuss": [
+     "What is lost when an organization shares too little?",
+     "Should a small clinic face the same rule as a national company?"
+    ]
+   },
+   {
+    "title": "Security on a small budget",
+    "question": "What do you do first?",
+    "topics": [
+     "Multifactor login, tested backups, updates, vendor lists and training",
+     "Making the case to a board",
+     "Working on paper: what a Vermont medical center learned in 2020"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.5 Cybersecurity in Rural Health Infrastructure"
+     ],
+     [
+      "chapter-04",
+      "§4.3.9, the 2020 attack on UVM Health Network"
+     ],
+     [
+      "chapter-15",
+      "§15.10 The Portfolio Risk Register"
+     ]
+    ],
+    "tools": [],
+    "activity": "You have $20,000 and one part-time technician. Rank ten protections and defend your top three.",
+    "discuss": [
+     "Which protection do staff work around, and why?",
+     "How do you explain a risk that has not happened yet?"
+    ]
+   },
+   {
+    "title": "The tabletop exercise",
+    "question": "It is 6 a.m. and the screens are locked. Now what?",
+    "topics": [
+     "Roles: clinical lead, IT, communications, legal, finance",
+     "Decisions under uncertainty",
+     "Writing down what you learned"
+    ],
+    "readings": [
+     [
+      "chapter-05",
+      "§5.5.1 Shared Services, on incident response planning"
+     ]
+    ],
+    "tools": [],
+    "activity": "Run a 75-minute ransomware exercise using your own incident plan. New information arrives every ten minutes.",
+    "discuss": [
+     "Who had the authority to divert ambulances? Did everyone agree?",
+     "What will you change in your plan on Monday?"
+    ]
+   }
+  ],
+  "sources": [
+   [
+    "HHS, Change Healthcare cybersecurity incident questions and answers",
+    "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html"
+   ],
+   [
+    "HIPAA Journal, Change Healthcare timeline",
+    "https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/"
+   ],
+   [
+    "California Data Exchange Framework",
+    "https://dxf.chhs.ca.gov/"
+   ]
+  ]
+ }
+]

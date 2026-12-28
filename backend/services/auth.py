@@ -96,6 +96,11 @@ async def require_signed_in(request: Request) -> AuthedUser:
 
 async def require_subscriber(request: Request) -> AuthedUser:
     user = await get_auth_user(request)
+    # The .org domains have no plans (frontend/lib/brand.ts isLearningHost):
+    # any signed-in account gets what a subscriber gets.
+    host = request.headers.get("x-htr-host", "").lower().split(":")[0]
+    if host.endswith(".org"):
+        return user
     if ROLE_HIERARCHY.index(user.role) < ROLE_HIERARCHY.index("subscriber"):
         raise HTTPException(
             status_code=403,

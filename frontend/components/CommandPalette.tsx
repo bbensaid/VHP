@@ -6,7 +6,7 @@
 
 "use client";
 import { useBrand } from "@/components/BrandContext";
-import { isAdvisoryPath } from "@/lib/brand";
+import { isVisibleHref } from "@/lib/brand";
 import { PILLARS } from "@/lib/taxonomy/pillars";
 
 import React, { useEffect, useState, useMemo, useCallback, useRef } from "react";
@@ -75,6 +75,8 @@ export const COMMANDS: CommandItem[] = [
   { id: "nav-9", title: "Go to Community", category: "Navigation", href: "/community", icon: GlobeAmericasIcon },
   { id: "nav-10", title: "Go to Account", category: "Navigation", href: "/account", icon: UserCircleIcon },
   { id: "nav-11", title: "Go to Pricing", category: "Navigation", href: "/pricing", icon: CreditCardIcon, aliases: ["Upgrade plan"] },
+  { id: "nav-12", title: "Free Pro Bono Help", category: "Navigation", href: "/pro-bono", icon: ScaleIcon, aliases: ["Advisory", "Request help", "Nonprofit", "Public sector"] },
+  { id: "nav-13", title: "Teach with HTR", category: "Navigation", href: "/teach", icon: DocumentTextIcon, aliases: ["Instructor guide", "Syllabus", "Courses to teach"] },
   // State
   { id: "st-1", title: "Vermont Profile", category: "State", href: "/dashboard/vermont", icon: MapPinIcon },
   { id: "st-2", title: "Texas Profile", category: "State", href: "/dashboard/texas", icon: MapPinIcon },
@@ -171,13 +173,12 @@ export default function CommandPalette() {
   }, []);
 
   const filteredCommands = useMemo(() => {
-    // Advisory/Connect/Community are Solutions-only; the Review brand blocks them.
-    const available = COMMANDS.filter((c) => brand.showAdvisory || !isAdvisoryPath(c.href));
+    const available = COMMANDS.filter((c) => isVisibleHref(c.href, brand));
     if (!query) return available;
     return available.filter((c) =>
       [c.title, ...(c.aliases ?? [])].some((n) => n.toLowerCase().includes(query.toLowerCase()))
     );
-  }, [query, brand.showAdvisory]);
+  }, [query, brand]);
 
   // Sanity content search — debounced, fires when query ≥ 2 chars
   useEffect(() => {

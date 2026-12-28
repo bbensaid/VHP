@@ -40,6 +40,7 @@ import {
   EQUITY_IMPERATIVE,
 } from "@/lib/taxonomy";
 import { useBrand } from "@/components/BrandContext";
+import { TEACH_LINKS, PRO_BONO_LINKS } from "@/lib/learning-nav";
 
 interface FeaturedCourse {
   slug: string;
@@ -334,6 +335,20 @@ const SECTIONS: Section[] = [
       { href: "/community",                   label: "Community",             icon: UsersIcon },
     ],
   },
+
+  // ── TEACH & PRO BONO — the .org edition's section, in place of Advisory ─────
+  {
+    id: "teach", label: "Teach & Pro Bono",
+    icon: AcademicCapIcon,
+    dot: "bg-sky-500",
+    headerColor: "text-sky-700", headerBg: "bg-sky-100",
+    borderAccent: "border-sky-500", hoverBg: "hover:bg-sky-100",
+    divideColor: "divide-sky-100", activeItemBg: "bg-sky-100",
+    items: [
+      ...PRO_BONO_LINKS.map(({ href, label }) => ({ href, label, icon: HeartIcon })),
+      ...TEACH_LINKS.map(({ href, label }) => ({ href, label, icon: AcademicCapIcon })),
+    ],
+  },
 ];
 
 // ─── ROUTE → SECTION HELPER ───────────────────────────────────────────────────
@@ -370,6 +385,8 @@ function getSectionForPath(path: string, searchParams: URLSearchParams | null): 
   const toolsPrefixes = ["/htr-simulator", "/medicaid-eligibility-simulator", "/hti-dashboard", "/the-wire", "/investment-tracker", "/transformation-friction-index", "/portfolio-sequencing-test", "/impact-simulation", "/multimedia", "/trending-topics"];
   if (toolsPrefixes.some((p) => path === p || path.startsWith(p + "/"))) return "tools";
 
+  if (/^\/(teach|pro-bono)(\/|$)/.test(path)) return "teach";
+
   const advisoryPrefixes = ["/advisory", "/connect", "/community"];
   if (advisoryPrefixes.some((p) => path === p || path.startsWith(p + "/"))) return "advisory";
 
@@ -383,8 +400,8 @@ export default function HomeSidebar({ onNavigate }: HomeSidebarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { config: brand } = useBrand();
-  // On the "review" brand the advisory section is removed entirely.
-  const sections = SECTIONS.filter((s) => brand.showAdvisory || s.id !== "advisory");
+  // Advisory shows on solutions.com only; Teach & Pro Bono on the .org edition only.
+  const sections = SECTIONS.filter((s) => (s.id === "advisory" ? brand.showAdvisory : s.id === "teach" ? brand.learning : true));
   const [showSetup, setShowSetup] = useState(false);
   const [featuredCourse, setFeaturedCourse] = useState<FeaturedCourse | null>(null);
 

@@ -5,7 +5,7 @@ import React from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 import { useBrand } from "@/components/BrandContext";
-import { CONTACT_LINK } from "@/lib/brand";
+import { CONTACT_LINK, isVisibleHref } from "@/lib/brand";
 
 const pillars = [
   {
@@ -93,6 +93,8 @@ const companyLinks = [
 const platformLinks = [
   { label: "State Performance Dashboard", href: "/dashboard" },
   { label: "HTR Academy", href: "/academy" },
+  { label: "Free Pro Bono Help", href: "/pro-bono" },
+  { label: "Teach with HTR", href: "/teach" },
   { label: "Advisory Services", href: "/advisory" },
   { label: "Multimedia & Podcasts", href: "/multimedia" },
   { label: "Trending Topics", href: "/trending-topics" },
@@ -102,9 +104,7 @@ const platformLinks = [
 const Footer: React.FC = () => {
   const { config: brand, contactEmail } = useBrand();
   const contactHref = `mailto:${contactEmail}`;
-  const visiblePlatformLinks = platformLinks.filter(
-    (l) => brand.showAdvisory || l.href !== "/advisory"
-  );
+  const visiblePlatformLinks = platformLinks.filter((l) => isVisibleHref(l.href, brand));
   return (
     <footer className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mt-auto">
       

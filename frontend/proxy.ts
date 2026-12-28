@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isLearningHost, isLearningOnlyPath, learningRedirect } from "./lib/brand";
 
 // ─── Simple in-process rate limiter for /verify/* ────────────────────────────
 // 20 requests per IP per 60-second window. Resets on cold start (acceptable
@@ -112,6 +113,16 @@ if (BYPASS_AUTH && process.env.NODE_ENV === "production") {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // ── The .org learning edition sells nothing (lib/brand.ts) ───────────────────
+  const learning = isLearningHost(request.headers.get("host"));
+  if (learning) {
+    if (pathname.startsWith("/api/stripe")) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    const to = learningRedirect(pathname);
+    if (to) return NextResponse.redirect(new URL(to, request.url));
+  }
+
   // ── Beta gate — block all page navigation until access code entered ──────────
   // Exemptions: the gate page itself, all API routes (auth/data still works),
   // the studio, crawler files (robots.txt, sitemap.xml) and the social-share
@@ -131,7 +142,10 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/studio") ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
-    pathname === "/opengraph-image";
+    pathname === "/opengraph-image" ||
+    // Course companions and the pro bono page are written for people who have no
+    // access code: university reviewers, students, agencies and nonprofits.
+    (learning && isLearningOnlyPath(pathname));
 
   if (!betaExempt && !request.cookies.get(BETA_COOKIE)?.value) {
     const gateUrl = new URL("/beta", request.url);
@@ -198,6 +212,9 @@ export async function proxy(request: NextRequest) {
 
   if (BYPASS_AUTH) return response;
 
+  // On .org there are no plans: any signed-in account opens everything but admin.
+  if (learning && match.protection.type === "role" && match.protection.role !== "admin") return response;
+
   if (match.protection.type === "role") {
     const requiredIdx = HIERARCHY.indexOf(match.protection.role);
     const roleSecret = process.env.MIDDLEWARE_ROLE_SECRET;
@@ -259,6 +276,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|pdf)$|studio).*)",
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|pdf|docx)$|studio).*)",
   ],
 };

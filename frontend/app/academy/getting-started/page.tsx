@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { RESEARCH_LAB_TOOL_COUNT } from "@/lib/taxonomy/tools";
-import { getBrandConfig, isAdvisoryPath } from "@/lib/brand";
-import { currentBrand } from "@/lib/brand-server";
+import { isVisibleHref } from "@/lib/brand";
+import { currentConfig } from "@/lib/brand-server";
 import { ArrowRightIcon, BookOpenIcon, BeakerIcon, SparklesIcon, MicrophoneIcon, AcademicCapIcon } from "@heroicons/react/24/outline";
 
 export const metadata = {
@@ -90,8 +90,7 @@ const FIRST_STEPS = [
 ];
 
 export default async function GettingStartedPage() {
-  // Advisory/Connect are Solutions-only; the Review brand blocks those pages.
-  const { showAdvisory } = getBrandConfig(await currentBrand());
+  const edition = await currentConfig();
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900">
 
@@ -215,13 +214,15 @@ export default async function GettingStartedPage() {
               { label: "Personalized Learning", url: "/academy/personalized-learning" },
               { label: "Glossary", url: "/academy/glossary" },
               { label: "My Library (bookmarks)", url: "/saved" },
+              { label: "Free Pro Bono Help", url: "/pro-bono" },
+              { label: "Teach with HTR", url: "/teach" },
               { label: "HTR Connect (community)", url: "/connect" },
               { label: "Advisory Hub", url: "/advisory-hub" },
               { label: "Global Search", url: "/search" },
               { label: "Five-Pillar Framework", url: "/about/framework" },
-              { label: "Account & Subscription", url: "/account" },
+              { label: edition.learning ? "My Account" : "Account & Subscription", url: "/account" },
               { label: "FAQ", url: "/faq" },
-            ].filter(({ url }) => showAdvisory || !isAdvisoryPath(url)).map(({ label, url }) => (
+            ].filter(({ url }) => isVisibleHref(url, edition)).map(({ label, url }) => (
               <div key={url} className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-700">
                 <span className="text-sm text-slate-700 dark:text-slate-300">{label}</span>
                 <Link href={url} className="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline">

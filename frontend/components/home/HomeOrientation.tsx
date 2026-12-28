@@ -14,9 +14,11 @@ import IntroVideo from "@/components/home/IntroVideo";
 import { readVisit, VISIT_LABEL, type LastVisit } from "@/lib/last-visit";
 import { readRole, ROLES, ROLE_HOME, type RoleId } from "@/lib/user-role";
 import { getTool } from "@/lib/taxonomy/tools";
+import { useBrand } from "@/components/BrandContext";
 import type { PillarId } from "@/lib/taxonomy/pillars";
 
 export default function HomeOrientation({ selected, onSelect }: { selected: PillarId; onSelect: (id: PillarId) => void }) {
+  const { config: { learning } } = useBrand();
   const [visit, setVisit] = useState<LastVisit | null>(null);
   const [role, setRole] = useState<RoleId | null>(null);
   useEffect(() => { setVisit(readVisit()); setRole(readRole()); }, []);
@@ -63,6 +65,14 @@ export default function HomeOrientation({ selected, onSelect }: { selected: Pill
             </Link>
             <IntroVideo />
           </div>
+          {learning && (
+            <p className="mt-2.5 text-sm text-slate-600">
+              Everything here is free.{" "}
+              <Link href="/pro-bono" className="font-bold text-emerald-700 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">Pro bono help for public agencies and nonprofits</Link>
+              {" · "}
+              <Link href="/teach" className="font-bold text-sky-700 underline decoration-sky-300 underline-offset-2 hover:text-sky-900">Course material for instructors</Link>
+            </p>
+          )}
           {forYou && roleLabel && (
             <p className="mt-2.5 text-xs text-slate-500">
               <span className="font-semibold text-slate-400">For a {roleLabel}:</span>{" "}

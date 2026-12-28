@@ -29,7 +29,7 @@ const HistoryMessageSchema = z.object({
 // pillar was rejected by this schema outright.
 const VALID_PILLARS = ["Policy", "Technology", "Economics", "Clinical", "Operations", "Equity"] as const;
 
-const VALID_USER_ROLES = ["executive", "policy", "clinician", "economist", "tech", "compliance", "researcher", "investor", "all"] as const;
+const VALID_USER_ROLES = ["executive", "policy", "clinician", "economist", "tech", "compliance", "researcher", "instructor", "investor", "all"] as const;
 
 const ChatRequestSchema = z.object({
   message: z.string().min(1).max(2000),

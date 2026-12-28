@@ -120,14 +120,29 @@ function AccordionItem({ q, a }: { q: string; a: string }) {
   );
 }
 
+// The .org edition has no plans or prices (lib/brand.ts isLearningHost).
+const LEARNING_FAQS = faqs.map((section) => ({
+  ...section,
+  items: section.items.flatMap((item) =>
+    item.q === "What does it cost?"
+      ? [
+          { q: item.q, a: "Nothing. The book, the Academy, the Research Lab and the AI Analyst are free. There are no plans, no advertising and no paid services. The AI Analyst asks you to sign in with a free account." },
+          { q: "Can HTR help my organization?", a: "Yes, if you work for a public agency or a nonprofit. HTR offers free pro bono help with health IT, program management, policy, payment reform, security planning, AI governance, grants and staff training. See the Free Pro Bono Help page. HTR does not take work from companies." },
+          { q: "Can I use this in a class?", a: "Yes. The Teach with HTR page has week-by-week course companions, and the Instructor Guide has discussion questions and an exercise for every chapter. Use and adapt them freely for teaching." },
+        ]
+      : [item]
+  ),
+}));
+
 export default function FAQPage() {
-  const { contactEmail } = useBrand();
+  const { contactEmail, config } = useBrand();
+  const FAQS_SHOWN = config.learning ? LEARNING_FAQS : faqs;
   const contactHref = `mailto:${contactEmail}`;
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const filteredFaqs = activeCategory
-    ? faqs.filter((f) => f.category === activeCategory)
-    : faqs;
+    ? FAQS_SHOWN.filter((f) => f.category === activeCategory)
+    : FAQS_SHOWN;
 
   return (
     <div className="bg-white font-sans text-slate-800 min-h-screen">
@@ -176,7 +191,7 @@ export default function FAQPage() {
                 >
                   All Topics
                 </button>
-                {faqs.map((f) => (
+                {FAQS_SHOWN.map((f) => (
                   <button
                     key={f.category}
                     onClick={() => setActiveCategory(f.category === activeCategory ? null : f.category)}
@@ -201,7 +216,7 @@ export default function FAQPage() {
                   {[
                     { label: "Methodology", href: "/about/methodology" },
                     { label: "Dashboard", href: "/dashboard" },
-                    { label: "Subscribe", href: "/subscribe" },
+                    config.learning ? { label: "Free Pro Bono Help", href: "/pro-bono" } : { label: "Subscribe", href: "/subscribe" },
                     { label: "Contact", href: contactHref },
                   ].map((l) => (
                     <Link
@@ -246,7 +261,9 @@ export default function FAQPage() {
             <div className="bg-indigo-600 rounded-2xl p-8 text-center text-white">
               <h3 className="text-xl font-black mb-2">Still have questions?</h3>
               <p className="text-indigo-200 text-sm mb-6 max-w-md mx-auto">
-                Our advisory team responds to substantive inquiries within 48 business hours. For urgent research needs, note your timeline in the project details field.
+                {config.learning
+                  ? "Write to us. If you work for a public agency or a nonprofit, you can also ask for free pro bono help."
+                  : "Our advisory team responds to substantive inquiries within 48 business hours. For urgent research needs, note your timeline in the project details field."}
               </p>
               <Link
                 href={contactHref}

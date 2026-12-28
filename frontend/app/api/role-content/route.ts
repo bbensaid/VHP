@@ -10,6 +10,7 @@ const ROLE_PILLARS: Record<string, string[]> = {
   tech:       ["Technology"],
   compliance: ["Policy"],
   researcher: ["Policy", "Technology", "Economics", "Clinical", "Operations", "Equity"],
+  instructor: ["Policy", "Technology", "Economics", "Clinical", "Operations", "Equity"],
   investor:   ["Economics"],
   // "all" must mean all five pillars; Operations was silently excluded, so no
   // Operations content ever surfaced for the default role.
@@ -98,6 +99,7 @@ function getLabel(role: string): string {
     tech: "Health Tech Professional",
     compliance: "Compliance Officer",
     researcher: "Researcher",
+    instructor: "Instructor",
     investor: "Investor",
   };
   return labels[role] ?? "healthcare professional";

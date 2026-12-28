@@ -6,7 +6,7 @@ import { brandedMetadata } from "@/lib/brand-server";
 export function generateMetadata() {
   return brandedMetadata(
     "My Account",
-    "Manage your profile, subscription, courses, and bookmarks.",
+    "Manage your profile, courses, and bookmarks.",
     { noIndex: true }
   );
 }

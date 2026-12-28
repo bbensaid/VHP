@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { isVisibleHref } from "@/lib/brand";
+import { PRO_BONO_LINKS, TEACH_LINKS } from "@/lib/learning-nav";
 import { useBrand } from "@/components/BrandContext";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -244,6 +246,13 @@ const SECTIONS: Section[] = [
       { label: "Academy → Medicaid Glossary", href: "/academy/medicaid/glossary", note: "Medicaid-specific terms" },
       { label: "My Courses (Account)", href: "/account/courses", note: "Enrolled courses progress tracker" },
     ],
+  },
+  {
+    id: "teach",
+    title: "Teach & Pro Bono (.org only)",
+    emoji: "🎓",
+    color: "bg-sky-700",
+    pages: [...PRO_BONO_LINKS.slice(0, 1), ...TEACH_LINKS].map((l) => ({ label: l.label, href: l.href, note: l.desc })),
   },
   {
     id: "advisory",
@@ -512,8 +521,12 @@ export default function TesterPage() {
   // domain — so Review testers never see Advisory, and vice versa. This mirrors
   // the real nav filtering in HomeSidebar / Header / Footer.
   const sections = React.useMemo(
-    () => SECTIONS.filter((s) => !s.brand || s.brand === brand),
-    [brand]
+    () =>
+      SECTIONS
+        .filter((s) => !s.brand || (s.brand === brand && config.showAdvisory))
+        .map((s) => ({ ...s, pages: s.pages.filter((p) => isVisibleHref(p.href, config)) }))
+        .filter((s) => s.pages.length > 0),
+    [brand, config]
   );
 
   const [feedback, setFeedback] = useState<Record<string, FeedbackEntry>>({});

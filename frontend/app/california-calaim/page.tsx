@@ -527,6 +527,44 @@ export default function CaliforniaCalAIMPage() {
         </div>
       </section>
 
+      {/* ── BEYOND MEDI-CAL ──────────────────────────────────────────────── */}
+      <section id="beyond-medi-cal" className="mb-16 scroll-mt-20">
+        <SectionHeader label="Beyond Medi-Cal" title="California's Other Three Bets" />
+        <p className="ty-body text-slate-600 leading-relaxed mb-6 max-w-3xl">
+          CalAIM changes what Medi-Cal pays for. Three other state efforts work on price, data and coverage. Read
+          against the five pillars, they cover Economics, Technology and Policy, and like Vermont&apos;s they depend on each other.
+        </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 className="font-bold text-slate-900 mb-2">Economics: a limit on spending growth</h3>
+            <p className="ty-body text-slate-600 leading-relaxed mb-3">
+              The Office of Health Care Affordability sets a statewide target for how fast health spending per person may
+              grow: 3.5% in 2025 and 2026, 3.2% in 2027 and 2028, and 3.0% in 2029. Seven hospitals the state
+              identified as high-cost have lower targets, starting at 1.8% in 2026. Enforcement is step by step and can begin with the 2026 target year.
+            </p>
+            <ExternalLink href="https://hcai.ca.gov/affordability/ohca/slow-spending-growth/">HCAI: spending targets</ExternalLink>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 className="font-bold text-slate-900 mb-2">Technology: one agreement to share data</h3>
+            <p className="ty-body text-slate-600 leading-relaxed mb-3">
+              The Data Exchange Framework, created by AB 133, is one data sharing agreement with common rules for health and
+              social services information. Most large hospitals had to start exchanging by January 31, 2024; many
+              small practices and rural hospitals followed on January 31, 2026. It is not a single state database.
+            </p>
+            <ExternalLink href="https://dxf.chhs.ca.gov/faq/">Data Exchange Framework: questions and answers</ExternalLink>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 className="font-bold text-slate-900 mb-2">Policy: keeping people covered</h3>
+            <p className="ty-body text-slate-600 leading-relaxed mb-3">
+              Covered California is the state&apos;s insurance marketplace. The enhanced federal tax credits ended after 2025.
+              Preliminary 2027 rates rose 9.9% on average, and sign-ups for 2026 were already down 8 to 9 percent from 2025.
+              The state set aside $300 million to soften the change for lower-income households.
+            </p>
+            <ExternalLink href="https://themercedfocus.org/higher-premiums-tax-credit-loss-hamper-covered-california-enrollment-for-2027/">The Merced FOCUS: 2027 enrollment</ExternalLink>
+          </div>
+        </div>
+      </section>
+
       {/* ── PRESS COVERAGE ───────────────────────────────────────────────── */}
       <section className="mb-16">
         <SectionHeader label="Press Coverage" title="How California Media Covered CalAIM" />

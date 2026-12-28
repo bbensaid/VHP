@@ -1,14 +1,15 @@
-import { currentContactEmail } from "@/lib/brand-server";
+import { currentConfig, currentContactEmail } from "@/lib/brand-server";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
   title: "Privacy Policy | HTR",
   description:
-    "HTR's privacy policy — how we collect, use, and protect your data as a subscriber or visitor to the Health Transformation Review platform.",
+    "HTR's privacy policy — how we collect, use, and protect your data as a member or visitor to the Health Transformation Review platform.",
 };
 
 export default async function PrivacyPage() {
   const contactEmail = await currentContactEmail();
+  const { learning } = await currentConfig();
   return (
     <LegalPage title="Privacy Policy">
       <p>
@@ -23,10 +24,17 @@ export default async function PrivacyPage() {
           <strong>Account information you provide:</strong> name, email address, organization,
           profession, and role.
         </li>
-        <li>
-          <strong>Subscription/payment information:</strong> processed by Stripe; we receive billing
-          status and limited transaction data, not full card numbers.
-        </li>
+        {learning ? (
+          <li>
+            <strong>Help requests:</strong> if you email us for pro bono help, what you choose to tell
+            us. We collect no payment information.
+          </li>
+        ) : (
+          <li>
+            <strong>Subscription/payment information:</strong> processed by Stripe; we receive billing
+            status and limited transaction data, not full card numbers.
+          </li>
+        )}
         <li>
           <strong>Usage and content data:</strong> account activity, courses accessed, saved items,
           notes, AI Analyst queries, and similar.
@@ -43,7 +51,7 @@ export default async function PrivacyPage() {
       <h2>2. How We Use Information</h2>
       <p>
         To provide and improve the Service; create and manage accounts; deliver courses,
-        certifications, and the email digest you opt into; process subscriptions and payments;
+        certifications, and the email digest you opt into; {learning ? "answer pro bono requests;" : "process subscriptions and payments;"}
         respond to support requests; ensure security and prevent abuse; and comply with law.
       </p>
 
@@ -58,7 +66,7 @@ export default async function PrivacyPage() {
       <p>
         We share information with service providers (subprocessors) that operate the Service on our
         behalf, under contract: <strong>Supabase</strong> (database/auth/hosting),{" "}
-        <strong>Stripe</strong> (payments), <strong>Sanity</strong> (content management),{" "}
+        {!learning && <><strong>Stripe</strong> (payments), </>}<strong>Sanity</strong> (content management),{" "}
         <strong>Sentry</strong> (error monitoring), and <strong>AI model providers</strong> (AI
         features). We may also share to comply with law, enforce our Terms, or in a business
         transfer. <strong>We do not sell your personal information.</strong>

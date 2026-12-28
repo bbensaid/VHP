@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 
 import { consumeChatStream, type Citation } from "@/lib/ai/stream";
 import AiSignInRequired, { useSignedIn } from "@/components/AiSignInRequired";
+import { isLearningHost } from "@/lib/brand";
 import { AI_PLAN_MESSAGE, AI_SIGN_IN_MESSAGE } from "@/lib/ai/signin";
 
 interface Message {
@@ -114,6 +115,8 @@ function classifyError(status: number | null, message: string): string {
     return `**Sign in to use the AI Analyst.** ${AI_SIGN_IN_MESSAGE} [Sign in](/login) · [Create account](/signup)`;
   }
   if (status === 403) {
+    // .org has no plans, so a refusal there means the session is stale, not unpaid.
+    if (isLearningHost(window.location.hostname)) return `**Sign in again to continue.** Your session may have expired. [Sign in](/login)`;
     return `**Subscriber plan required.** ${AI_PLAN_MESSAGE} [See plans](/pricing)`;
   }
   if (status === 429) {

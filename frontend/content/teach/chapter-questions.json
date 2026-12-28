@@ -1,0 +1,189 @@
+[
+ {
+  "slug": "preface",
+  "title": "Preface",
+  "questions": [
+   "The preface calls the system structurally failing, not just expensive. What evidence would you need to agree?",
+   "Who gains when change is slow?"
+  ],
+  "exercise": "Ask three people what they paid for health care last year. Compare how sure each of them is."
+ },
+ {
+  "slug": "introduction",
+  "title": "Introduction",
+  "questions": [
+   "The book sets out the strongest case against its own argument. Which objection do you find hardest to answer?",
+   "What does your state share with Vermont, and what makes the comparison weak?"
+  ],
+  "exercise": "Pick one claim from the introduction and write the best 100-word rebuttal you can."
+ },
+ {
+  "slug": "chapter-01",
+  "title": "1. The Five-Pillar Framework and the Execution Sequence",
+  "questions": [
+   "Did OneCare fail because of its design, its order of steps, or something outside its control?",
+   "The dependency matrix leaves some cells empty. Choose one and argue that it should be filled.",
+   "The critics in §1.10 say real reform is messier than a sequence. When are they right?"
+  ],
+  "exercise": "Map a project you have worked on to the five pillars. Mark the first one that was missing."
+ },
+ {
+  "slug": "chapter-02",
+  "title": "2. The Policy Pillar",
+  "questions": [
+   "Act 167 paid for a diagnosis and Act 68 ordered a treatment. Could Vermont have skipped the first?",
+   "What does a mandate achieve that an incentive cannot? What does it cost?",
+   "How should a legislature weigh a consultant's report against public testimony?"
+  ],
+  "exercise": "Write a two-minute statement for a public hearing, for or against closing a service at a small hospital."
+ },
+ {
+  "slug": "chapter-03",
+  "title": "3. The Policy Pillar in Practice",
+  "questions": [
+   "Why are federal models so often extended when the savings are modest?",
+   "A state can ask for a waiver or work inside the standard rules. What decides the choice?",
+   "Who should bear the cost of proving that a Medicaid enrollee meets a work requirement?"
+  ],
+  "exercise": "Run one current proposal through the Policy Impact Assessment Framework and report its weakest step."
+ },
+ {
+  "slug": "chapter-04",
+  "title": "4. The Technology Pillar",
+  "questions": [
+   "Why does the book put technology before economics? Try to argue the reverse.",
+   "Should patients have to opt in to a health information exchange, or opt out?",
+   "What can a claims database show that medical records cannot, and the other way round?"
+  ],
+  "exercise": "Draw the route one lab result takes from the hospital to a family doctor. Circle every place it can stop."
+ },
+ {
+  "slug": "chapter-05",
+  "title": "5. The Technology Pillar in Practice",
+  "questions": [
+   "Who should be able to switch off an AI tool in a hospital, and on what evidence?",
+   "Why do clinicians override so many alerts? Is the answer fewer alerts or better ones?",
+   "Should small hospitals share a security team? What might they give up?"
+  ],
+  "exercise": "Hold a 30-minute AI governance meeting on a real product, using the lab's checklist."
+ },
+ {
+  "slug": "chapter-06",
+  "title": "6. The Economics Pillar",
+  "questions": [
+   "What behavior does paying for each service reward? Is any of it good?",
+   "If prices are set as a percentage of Medicare, what are you assuming about Medicare's prices?",
+   "What did Maryland give up to keep its global budgets for so long?"
+  ],
+  "exercise": "Run a hospital through the Global Budget Transition Modeler and explain your result to someone who has never seen one."
+ },
+ {
+  "slug": "chapter-07",
+  "title": "7. The Economics Pillar in Practice",
+  "questions": [
+   "Which contract term does the most to decide who carries the risk?",
+   "When should an organization walk away from a value-based contract?",
+   "How would you build a financial case for a benefit that arrives after the contract ends?"
+  ],
+  "exercise": "Read a sample contract with the VBC Contract Review Checklist. List three terms you would refuse to sign."
+ },
+ {
+  "slug": "chapter-08",
+  "title": "8. The Clinical Pillar",
+  "questions": [
+   "The chapter separates the clinical pillar from clinical quality. Is the difference useful?",
+   "The Blueprint for Health has lasted about two decades. What has kept it alive?",
+   "Why does behavioral health expose weaknesses that other services hide?"
+  ],
+  "exercise": "Follow one fictional patient with depression and diabetes through your local system. Count the handoffs."
+ },
+ {
+  "slug": "chapter-09",
+  "title": "9. The Clinical Pillar in Practice",
+  "questions": [
+   "What has to change in a clinic's day before a new care model is real?",
+   "When does measuring quality improve care, and when does it only improve measurement?",
+   "Who owns the patient in the days after discharge?"
+  ],
+  "exercise": "Write the first-week checklist for a practice starting the Collaborative Care Model."
+ },
+ {
+  "slug": "chapter-10",
+  "title": "10. The Equity Imperative",
+  "questions": [
+   "Can a program raise the average and still fail?",
+   "Why does the book treat equity as a test on every pillar and not as a sixth pillar? Do you agree?",
+   "How small a group is too small to report on? What do you do instead?"
+  ],
+  "exercise": "Take a published quality score and list the ways you would want to see it broken down."
+ },
+ {
+  "slug": "chapter-11",
+  "title": "11. The Operations Pillar",
+  "questions": [
+   "Is regional specialization a cut or an improvement? For whom?",
+   "Which operating metric would you show a legislature, and which would you keep for managers?",
+   "What would make a nurse stay at a rural hospital for ten years?"
+  ],
+  "exercise": "Use the Workforce Modeler to staff one service for a year, then remove two people and explain what gives."
+ },
+ {
+  "slug": "chapter-12",
+  "title": "12. Infrastructure for Knowledge Transfer",
+  "questions": [
+   "Why do people who understand a change still not make it?",
+   "When is outside help worth having, and when does it create dependence?",
+   "How would you know that a training program had worked?"
+  ],
+  "exercise": "Choose one skill your team lacks. Decide whether to train, hire or partner, and defend it in one paragraph."
+ },
+ {
+  "slug": "chapter-13",
+  "title": "13. The Future of Healthcare Transformation",
+  "questions": [
+   "Which of the five forces will matter most where you live?",
+   "What would count as proof that Vermont's approach works? By when?",
+   "What would make you change your mind?"
+  ],
+  "exercise": "Write the headline you expect to read about Vermont in 2035, and the one you hope to read."
+ },
+ {
+  "slug": "chapter-14",
+  "title": "14. Political Sustainability",
+  "questions": [
+   "Is it right to design a reform so that later voters find it hard to undo?",
+   "Which early-warning sign is easiest to explain away?",
+   "How should a public servant act when a new administration opposes the program they run?"
+  ],
+  "exercise": "Score a current reform for political risk using the signals in §14.3."
+ },
+ {
+  "slug": "chapter-15",
+  "title": "15. Transformation as Portfolio Management",
+  "questions": [
+   "What does a portfolio manager see that five good project managers do not?",
+   "Which parts of a reform suit fixed plans, and which suit short cycles?",
+   "Who should be allowed to stop a project that is on time but no longer needed?"
+  ],
+  "exercise": "Build a ten-line risk register for a reform in the news. Name one owner for each risk."
+ },
+ {
+  "slug": "chapter-16",
+  "title": "16. The AHS Restructuring Roadmap",
+  "questions": [
+   "Can an agency plan a health system and also run part of it?",
+   "What should be reorganized first: people, money or data?",
+   "What would your own state agency have to stop doing?"
+  ],
+  "exercise": "Redraw the organization chart of an agency you know so that one person answers for one outcome."
+ },
+ {
+  "slug": "conclusion",
+  "title": "Conclusion",
+  "questions": [
+   "Which of the three open decisions would you make first?",
+   "Who is missing from this book?"
+  ],
+  "exercise": "Write a one-page letter to the person who could act on one idea from the book."
+ }
+]

@@ -248,6 +248,12 @@ const ROLE_STARTERS: Record<string, { prompt: string; label: string; color: stri
     { prompt: "Explain the AHEAD model and why Vermont withdrew from it", label: "AHEAD model explained", color: "bg-rose-50 border-rose-200 hover:bg-rose-100 text-rose-800" },
     { prompt: "What simulation tools can I use for a research project on health transformation?", label: "Research tools", color: "bg-amber-50 border-amber-200 hover:bg-amber-100 text-amber-800" },
   ],
+  instructor: [
+    { prompt: "Suggest a 90-minute class on why OneCare Vermont failed, with one activity.", label: "Plan a class session", color: "bg-indigo-50 border-indigo-200 hover:bg-indigo-100 text-indigo-800" },
+    { prompt: "Which Research Lab tool works best for students new to health care payment?", label: "Pick a classroom tool", color: "bg-emerald-50 border-emerald-200 hover:bg-emerald-100 text-emerald-800" },
+    { prompt: "Compare Maryland's global budgets with Oregon's coordinated care organizations for a class discussion.", label: "Compare two states", color: "bg-rose-50 border-rose-200 hover:bg-rose-100 text-rose-800" },
+    { prompt: "Explain the five pillars and the Equity Imperative to first-year students.", label: "Introduce the framework", color: "bg-amber-50 border-amber-200 hover:bg-amber-100 text-amber-800" },
+  ],
   investor: [
     { prompt: "What are the biggest M&A and PE trends in healthcare right now?", label: "M&A & PE trends", color: "bg-indigo-50 border-indigo-200 hover:bg-indigo-100 text-indigo-800" },
     { prompt: "Which health systems are most financially stressed and why?", label: "Financial stress analysis", color: "bg-rose-50 border-rose-200 hover:bg-rose-100 text-rose-800" },
@@ -264,6 +270,7 @@ const ROLE_LABELS: Record<string, string> = {
   tech: "Health Tech Professional",
   compliance: "Medicaid / Compliance Officer",
   researcher: "Student / Researcher",
+  instructor: "Instructor",
   investor: "Investor / Consultant",
 };
 

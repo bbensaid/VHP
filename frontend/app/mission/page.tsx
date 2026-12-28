@@ -1,4 +1,4 @@
-import { currentContactEmail } from "@/lib/brand-server";
+import { currentConfig, currentContactEmail } from "@/lib/brand-server";
 import Link from "next/link";
 
 export const metadata = {
@@ -89,6 +89,7 @@ const values = [
 
 
 export default async function MissionPage() {
+  const { learning } = await currentConfig();
   const contactEmail = await currentContactEmail();
   const contactHref = `mailto:${contactEmail}`;
   return (
@@ -275,7 +276,7 @@ export default async function MissionPage() {
               The mission begins with intelligence.
             </h2>
             <p className="text-indigo-200 text-lg mb-8 max-w-xl mx-auto">
-              Explore our methodology, study the state performance index, or connect with our advisory team.
+              Explore our methodology, study the state performance index, {learning ? "or ask for free pro bono help if you work for a public agency or nonprofit." : "or connect with our advisory team."}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link

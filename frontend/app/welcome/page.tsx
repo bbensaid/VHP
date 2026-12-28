@@ -13,6 +13,7 @@ const ROLE_GREETINGS: Record<string, string> = {
   tech:       "Welcome. I see you're a Health Tech Professional. What are you working on — AI governance, FHIR interoperability, digital health ROI, or something else?",
   compliance: "Welcome. I see you're a Medicaid / Compliance Officer. What do you need — Vermont Medicaid eligibility rules, Act 167 compliance, regulatory updates, or something else?",
   researcher: "Welcome. I see you're a Student or Researcher. What are you studying — health policy, economics, technology, clinical outcomes, or something else?",
+  instructor: "Welcome. I see you're an Instructor. What are you teaching — a policy, health IT, economics or clinical course — and what do your students need: a case study, a tool to try, or discussion questions?",
   investor:   "Welcome. I see you're an Investor or Consultant. What are you analyzing — market trends, M&A activity, financial benchmarks, or something else?",
 };
 

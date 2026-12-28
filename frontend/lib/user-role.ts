@@ -11,6 +11,7 @@ export const ROLES = [
   { id: "tech",       label: "Health Tech Professional",             icon: "💻" },
   { id: "compliance", label: "Medicaid / Compliance Officer",        icon: "📋" },
   { id: "researcher", label: "Student / Researcher",                 icon: "🎓" },
+  { id: "instructor", label: "Instructor / Teacher",                 icon: "🧑‍🏫" },
   { id: "investor",   label: "Investor / Consultant",                icon: "💼" },
 ] as const;
 
@@ -25,6 +26,7 @@ export const ROLE_HOME: Record<RoleId, { pillar: PillarId; tool: string }> = {
   tech:       { pillar: "technology", tool: "fhir-lab" },
   compliance: { pillar: "policy",     tool: "medicaid-wr-calculator" },
   researcher: { pillar: "policy",     tool: "evidence-library" },
+  instructor: { pillar: "policy",     tool: "framework-map" },
   investor:   { pillar: "economics",  tool: "investment-tracker" },
 };
 

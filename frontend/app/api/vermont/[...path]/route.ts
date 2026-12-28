@@ -25,6 +25,7 @@ async function forward(req: NextRequest, ctx: { params: Promise<{ path: string[]
     method: req.method,
     headers: {
       "Content-Type": "application/json",
+      "X-HTR-Host": req.headers.get("x-forwarded-host") || req.headers.get("host") || "",
       ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
     },
     cache: "no-store",

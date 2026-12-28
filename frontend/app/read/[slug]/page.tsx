@@ -18,8 +18,8 @@ import {
 import { resolvePlatformLink, PILLARS } from "@/lib/taxonomy";
 import BookmarkChapterButton from "@/components/BookmarkChapterButton";
 import ChapterNotes from "@/components/ChapterNotes";
-import { getBrandConfig, isAdvisoryPath } from "@/lib/brand";
-import { currentBrand } from "@/lib/brand-server";
+import { isVisibleHref } from "@/lib/brand";
+import { currentConfig } from "@/lib/brand-server";
 import "./book-reader.css";
 
 // ─── Static params (generates one page per chapter at build time) ───────────
@@ -103,9 +103,8 @@ export default async function ChapterReaderPage(
   const { slug } = await params;
   const track = getTrackBySlug(slug);
   if (!track) notFound();
-  // Advisory links are Solutions-only; the Review brand blocks those pages.
-  const { showAdvisory } = getBrandConfig(await currentBrand());
-  const platformLinks = track.chapter.platformLinks.map((e) => resolvePlatformLink(e)).filter((l) => showAdvisory || !isAdvisoryPath(l.href));
+  const edition = await currentConfig();
+  const platformLinks = track.chapter.platformLinks.map((e) => resolvePlatformLink(e)).filter((l) => isVisibleHref(l.href, edition));
 
   const book = await readBookChapter(track.slug);
   const text = book ? null : await readNarrationText(track);

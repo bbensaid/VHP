@@ -25,6 +25,7 @@ import { MicrophoneIcon } from "@heroicons/react/24/outline";
 import { useVoice } from "@/components/VoiceContext";
 import { useBrand } from "@/components/BrandContext";
 import { CONTACT_LINK } from "@/lib/brand";
+import { TEACH_LINKS, PRO_BONO_LINKS } from "@/lib/learning-nav";
 
 // ─── COMPANY DROPDOWN (top bar) ─────────────────────────────────────────────
 const companyItems = [
@@ -105,7 +106,7 @@ const pillars = PILLARS.map((p) => ({
   items: PILLAR_MENU_ITEMS[p.id],
 }));
 
-type MegaMenuType = "intelligence" | "learn" | "tools" | "states" | "advise" | null;
+type MegaMenuType = "intelligence" | "learn" | "tools" | "states" | "advise" | "teach" | null;
 
 // ─── MEGA-MENU PANELS ────────────────────────────────────────────────────────
 
@@ -572,6 +573,35 @@ function AdvisePanel({ onClose }: { onClose: () => void }) {
   );
 }
 
+// The .org edition's replacement for AdvisePanel: teaching material and free help.
+function TeachPanel({ onClose }: { onClose: () => void }) {
+  const link = (item: { href: string; label: string; desc: string }) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      onClick={onClose}
+      className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group"
+    >
+      <span className="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300">{item.label}</span>
+      <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</span>
+    </Link>
+  );
+  return (
+    <div className="max-w-7xl mx-auto px-6 py-6">
+      <div className="grid grid-cols-3 gap-8">
+        <div className="col-span-2">
+          <p className="text-xs font-black uppercase tracking-widest text-sky-700 dark:text-sky-400 mb-3">Teach &amp; Learn</p>
+          <div className="grid grid-cols-2 gap-1">{TEACH_LINKS.map(link)}</div>
+        </div>
+        <div>
+          <p className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-3">Free Pro Bono Help</p>
+          <div className="space-y-1">{PRO_BONO_LINKS.map(link)}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── MAIN HEADER COMPONENT ───────────────────────────────────────────────────
 
 const Header = () => {
@@ -683,8 +713,9 @@ const Header = () => {
     { type: "tools", label: "TOOLS", activeCheck: "/htr-simulator,/hti-dashboard,/trending-topics,/multimedia,/the-wire,/investment-tracker,/medicaid-eligibility-simulator,/transformation-friction-index,/impact-simulation" },
     { type: "states", label: "STATES & PROGRAMS", activeCheck: "/states,/vermont-act-167,/vermont-act-68,/vermont-medicaid,/vermont-rht-program,/rht-review,/vermont-blueprint,/vermont-vcci,/vermont-sash,/vermont-sdoh,/vermont-designated-agencies,/vermont-legislative-resources,/california-calaim,/oregon-cco,/dashboard,/ahead-model,/bed-capacity" },
     { type: "advise", label: "ADVISORY SERVICES", activeCheck: "/advisory,/connect,/community" },
+    { type: "teach", label: "TEACH & PRO BONO", activeCheck: "/teach,/pro-bono" },
   ] as { type: MegaMenuType; label: string; activeCheck: string }[])
-    .filter((item) => brand.showAdvisory || item.type !== "advise");
+    .filter((item) => (item.type === "advise" ? brand.showAdvisory : item.type === "teach" ? brand.learning : true));
 
   const isMenuActive = (activeCheck: string) =>
     activeCheck.split(",").some((p) => {
@@ -745,10 +776,10 @@ const Header = () => {
               <SignOutLink className="text-[10px] font-bold tracking-wider uppercase text-zinc-400 hover:text-white transition-colors" />
             )}
             <Link
-              href="/pricing"
+              href={brand.learning ? "/pro-bono" : "/pricing"}
               className="bg-white text-black px-3 py-0.5 rounded-sm hover:bg-zinc-100 transition-colors"
             >
-              Subscribe
+              {brand.learning ? "Free Help" : "Subscribe"}
             </Link>
           </div>
         </div>
@@ -823,6 +854,7 @@ const Header = () => {
                       {type === "learn" && <LearnPanel onClose={() => setActiveMegaMenu(null)} />}
                       {type === "tools" && <ToolsPanel onClose={() => setActiveMegaMenu(null)} />}
                       {type === "advise" && <AdvisePanel onClose={() => setActiveMegaMenu(null)} />}
+                      {type === "teach" && <TeachPanel onClose={() => setActiveMegaMenu(null)} />}
                     </div>
                   )}
                 </div>
@@ -1094,7 +1126,13 @@ const Header = () => {
                   { label: "HTR Connect", href: "/connect", sub: [] },
                 ],
               },
-            ].filter((section) => brand.showAdvisory || section.key !== "advise").map((section) => (
+              {
+                key: "teach",
+                label: "Teach & Pro Bono",
+                emoji: "🤝",
+                children: [...PRO_BONO_LINKS.slice(0, 1), ...TEACH_LINKS].map(({ label, href }) => ({ label, href, sub: [] })),
+              },
+            ].filter((section) => (section.key === "advise" ? brand.showAdvisory : section.key === "teach" ? brand.learning : true)).map((section) => (
               <div key={section.key} className="border-b border-slate-100 dark:border-slate-700">
                 <button
                   onClick={() => setMobileSection(mobileSection === section.key ? null : section.key)}
@@ -1154,11 +1192,11 @@ const Header = () => {
                   />
                 )}
                 <Link
-                  href="/pricing"
+                  href={brand.learning ? "/pro-bono" : "/pricing"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold py-3 rounded-xl transition-colors min-h-12 flex items-center justify-center"
                 >
-                  Subscribe
+                  {brand.learning ? "Free Pro Bono Help" : "Subscribe"}
                 </Link>
               </div>
               <div className="flex items-center justify-center gap-5 text-xs text-slate-400 dark:text-slate-500 pt-1">

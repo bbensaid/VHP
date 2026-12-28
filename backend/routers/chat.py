@@ -147,7 +147,7 @@ class HistoryMessage(BaseModel):
         return v.strip()[:4000]
 
 
-VALID_USER_ROLES = {"executive", "policy", "clinician", "economist", "tech", "compliance", "researcher", "investor", "all"}
+VALID_USER_ROLES = {"executive", "policy", "clinician", "economist", "tech", "compliance", "researcher", "instructor", "investor", "all"}
 
 USER_ROLE_LABELS = {
     "executive":  "a Hospital / Health System Executive",
@@ -157,6 +157,7 @@ USER_ROLE_LABELS = {
     "tech":       "a Health Tech Professional",
     "compliance": "a Medicaid or Compliance Officer",
     "researcher": "a Student or Researcher",
+    "instructor": "an Instructor preparing or teaching a course",
     "investor":   "an Investor or Consultant",
     "all":        None,
 }
@@ -701,6 +702,16 @@ async def chat(
         system_prompt = system_prompt.replace(
             "Health Transformation Review (HTR)",
             "Health Transformation Solutions (HTR)",
+        )
+
+    # The .org domains are the non-commercial edition (frontend/lib/brand.ts isLearningHost).
+    if _base_url.endswith(".org"):
+        system_prompt += (
+            f"\n\nTHIS SITE IS FREE AND NON-COMMERCIAL. HTR sells nothing here: no plans, no pricing, no paid "
+            f"consulting. Never suggest a purchase, an upgrade or a paid engagement. When the user wants hands-on help, "
+            f"say that HTR offers free pro bono help to public-sector and nonprofit organizations and link "
+            f"{_base_url}/pro-bono. When the user is teaching or planning a class, link {_base_url}/teach "
+            f"(course companions) or {_base_url}/teach/instructor-guide (discussion questions for every chapter)."
         )
 
     async def generate():

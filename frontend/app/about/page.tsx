@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brandedMetadata } from "@/lib/brand-server";
+import { brandedMetadata, currentConfig } from "@/lib/brand-server";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -104,7 +104,8 @@ const stats = [
 ];
 
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { learning } = await currentConfig();
   return (
     <div className="bg-white font-sans text-slate-800 min-h-screen">
       
@@ -372,7 +373,7 @@ export default function AboutPage() {
             },
             {
               icon: "🤝",
-              title: "Advisory Consultants",
+              title: "Consultants and Advisors",
               desc: "Management consultants, strategy advisors, and expert witnesses who require rigorous, non-partisan intelligence that can withstand scrutiny at the board level and in regulatory proceedings.",
             },
           ].map((a) => (
@@ -384,6 +385,29 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      {/* ── AUTHOR (.org edition) ─────────────────────────────────────────── */}
+      {learning && (
+        <section className="py-16 bg-slate-50 border-y border-slate-200">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="ty-h2 font-black tracking-tight text-slate-900 mb-4">Who wrote this</h2>
+            <p className="ty-body text-slate-700 leading-relaxed mb-4">
+              HTR is the work of Bechir BenSaid, author of <em>Transforming Healthcare</em>. He has spent about ten
+              years in health IT for the State of Vermont, running its health information exchange program and then its
+              health reform IT portfolio, after a career in software, operations and supply chain. He has taught economics, accounting, mathematics and programming.
+            </p>
+            <p className="ty-body text-slate-700 leading-relaxed mb-6">
+              The platform is free. It carries no advertising and sells no services. Public-sector and nonprofit
+              organizations can ask for help at no cost.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+              <Link href="/teach/instructor" className="text-indigo-700 hover:underline">Background and teaching →</Link>
+              <Link href="/teach" className="text-indigo-700 hover:underline">Teach with HTR →</Link>
+              <Link href="/pro-bono" className="text-indigo-700 hover:underline">Free pro bono help →</Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── CTA ───────────────────────────────────────────────────────────── */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -397,9 +421,15 @@ export default function AboutPage() {
           <Link href="/dashboard" className="inline-flex items-center gap-2 bg-indigo-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-indigo-700 transition-colors">
             Launch Dashboard
           </Link>
-          <Link href="/pricing" className="inline-flex items-center gap-2 bg-indigo-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-indigo-700 transition-colors">
-            Choose Your Intelligence Level
-          </Link>
+          {learning ? (
+            <Link href="/pro-bono" className="inline-flex items-center gap-2 bg-emerald-700 text-white px-8 py-4 rounded-lg font-bold hover:bg-emerald-800 transition-colors">
+              Get free pro bono help
+            </Link>
+          ) : (
+            <Link href="/pricing" className="inline-flex items-center gap-2 bg-indigo-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-indigo-700 transition-colors">
+              Choose Your Intelligence Level
+            </Link>
+          )}
         </div>
       </section>
     </div>

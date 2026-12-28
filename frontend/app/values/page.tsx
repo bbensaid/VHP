@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentConfig } from "@/lib/brand-server";
 
 export const metadata = {
   title: "Our Values | HTR",
@@ -94,7 +95,8 @@ const values = [
   },
 ];
 
-export default function ValuesPage() {
+export default async function ValuesPage() {
+  const { learning } = await currentConfig();
   return (
     <div className="bg-white font-sans text-slate-800 min-h-screen">
 
@@ -173,14 +175,16 @@ export default function ValuesPage() {
                 The healthcare intelligence market is saturated with analysis that is funded by, shaped by, or distributed through the very industries it purports to evaluate. Vendor-sponsored research, industry-funded think tanks, and conference-circuit consensus masquerade as independent insight.
               </p>
               <p className="ty-hero text-slate-600 leading-relaxed">
-                HTR was built as a structural corrective to that problem. Our values are not a brand positioning exercise — they are the operational architecture of a business model that is deliberately designed to produce intelligence that the industry cannot buy, suppress, or spin.
+                HTR was built as a structural corrective to that problem. Our values are not a brand positioning exercise — {learning
+                  ? "they are the reason the platform is free: analysis nobody pays for is analysis nobody can buy, suppress, or spin."
+                  : "they are the operational architecture of a business model that is deliberately designed to produce intelligence that the industry cannot buy, suppress, or spin."}
               </p>
             </div>
             <div className="space-y-4">
               {[
                 {
                   label: "Who funds us",
-                  value: "Subscribers, advisory clients, Academy enrollees",
+                  value: learning ? "Its author. HTR charges no fees and takes no advertising or sponsorship" : "Subscribers, advisory clients, Academy enrollees",
                   status: "clean",
                 },
                 {
@@ -190,7 +194,7 @@ export default function ValuesPage() {
                 },
                 {
                   label: "Who reviews our analysis before publication",
-                  value: "Internal multi-pillar editorial review — never external industry partners",
+                  value: learning ? "The author, against primary sources. No industry partner sees it first" : "Internal multi-pillar editorial review — never external industry partners",
                   status: "clean",
                 },
                 {

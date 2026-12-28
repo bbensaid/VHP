@@ -1,5 +1,6 @@
 import { getUser, roleAtLeast } from "@/lib/auth";
 import UpgradePrompt from "@/components/UpgradePrompt";
+import { currentConfig } from "@/lib/brand-server";
 
 export const metadata = {
   title: "50-State Dashboard | HTR",
@@ -12,7 +13,8 @@ export const revalidate = 3600;
 
 export default async function DashboardIndex() {
   const user = await getUser();
-  const isSubscriber = user ? roleAtLeast(user.role, "subscriber") : false;
+  const { learning } = await currentConfig();
+  const isSubscriber = learning || (user ? roleAtLeast(user.role, "subscriber") : false);
 
   return (
     <>

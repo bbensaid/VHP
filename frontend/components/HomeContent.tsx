@@ -7,7 +7,7 @@ import Link from "next/link";
 import PillarHero from "@/components/home/PillarHero";
 import { PILLARS, EQUITY_IMPERATIVE } from "@/lib/taxonomy";
 import { useBrand } from "@/components/BrandContext";
-import { isAdvisoryPath } from "@/lib/brand";
+import { isVisibleHref } from "@/lib/brand";
 import { type EnrichedWireItem } from "@/lib/wire/tag";
 
 interface HomeContentProps {
@@ -119,6 +119,24 @@ const CAPABILITIES = [
     tag: "Premium",
     tagColor: "bg-slate-100 text-slate-600",
   },
+  {
+    href: "/pro-bono",
+    emoji: "🤝",
+    title: "Free Pro Bono Help",
+    desc: "Planning, health IT, payment reform and training support for public agencies, community health centers and other nonprofits. Always free.",
+    accent: "border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50",
+    tag: "Free",
+    tagColor: "bg-emerald-100 text-emerald-700",
+  },
+  {
+    href: "/teach",
+    emoji: "🎓",
+    title: "Teach with HTR",
+    desc: "Week-by-week course companions, discussion questions and case studies for instructors and students.",
+    accent: "border-sky-200 hover:border-sky-400 hover:bg-sky-50",
+    tag: "Free",
+    tagColor: "bg-sky-100 text-sky-700",
+  },
 ];
 
 // ─── TRENDING BY PILLAR ───────────────────────────────────────────────────────
@@ -151,8 +169,7 @@ const TRENDING_PILLARS = PILLARS.map((p) => ({
 export default function HomeContent({ feed }: HomeContentProps) {
   const [pillarFilter, setPillarFilter] = useState("all");
   const { config: brand } = useBrand();
-  // Advisory is Solutions-only; the Review brand blocks those pages.
-  const showLink = (href: string) => brand.showAdvisory || !isAdvisoryPath(href);
+  const showLink = (href: string) => isVisibleHref(href, brand);
 
   // Equity is a cross-cutting flag on any pillar, not a pillar value.
   const filteredFeed = feed
@@ -190,6 +207,13 @@ export default function HomeContent({ feed }: HomeContentProps) {
               label: "Talk to an Advisor",
               desc: "Strategic consulting & custom research",
               bg: "bg-indigo-50 hover:bg-indigo-100 border-indigo-200 hover:border-indigo-300",
+            },
+            {
+              href: "/pro-bono",
+              emoji: "🤝",
+              label: "Get Free Pro Bono Help",
+              desc: "For public-sector and nonprofit organizations. No fee, no contract.",
+              bg: "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 hover:border-emerald-300",
             },
           ].filter((card) => showLink(card.href)).map((card) => (
             <Link

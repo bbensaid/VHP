@@ -1,7 +1,7 @@
 import { RHT_STATES } from "@/lib/rht-review";
 import { MetadataRoute } from "next";
 import { headers } from "next/headers";
-import { resolveBrand } from "@/lib/brand";
+import { configForHost, isVisibleHref } from "@/lib/brand";
 import { BRIEFINGS } from "@/lib/briefings/briefings";
 import { getAllTracks } from "@/lib/narration";
 import { db } from "@/lib/db/client";
@@ -9,9 +9,9 @@ import { db } from "@/lib/db/client";
 const FALLBACK_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://htr.vercel.app";
 
 // Static routes with their change frequency and priority.
-// `advisoryOnly` paths are excluded from the sitemap on the "review" brand,
-// where the advisory section does not exist.
-const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; advisoryOnly?: boolean }[] = [
+// Paths the requesting edition does not have (paid advisory, pricing on .org;
+// /teach and /pro-bono on .com) are dropped by isVisibleHref below.
+const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   // Core
   { path: "/",                    priority: 1.0, changeFrequency: "daily" },
   { path: "/mission",             priority: 0.8, changeFrequency: "monthly" },
@@ -79,12 +79,12 @@ const staticRoutes: { path: string; priority: number; changeFrequency: MetadataR
   { path: "/academy/faculty",     priority: 0.6, changeFrequency: "monthly" },
 
   // Advisory & tools
-  { path: "/advisory",            priority: 0.8, changeFrequency: "monthly", advisoryOnly: true },
-  { path: "/connect",             priority: 0.8, changeFrequency: "monthly", advisoryOnly: true },
-  { path: "/advisory/research",   priority: 0.7, changeFrequency: "weekly",  advisoryOnly: true },
-  { path: "/advisory/consulting", priority: 0.7, changeFrequency: "monthly", advisoryOnly: true },
-  { path: "/advisory/contact",    priority: 0.7, changeFrequency: "monthly", advisoryOnly: true },
-  { path: "/community",           priority: 0.6, changeFrequency: "weekly",  advisoryOnly: true },
+  { path: "/advisory",            priority: 0.8, changeFrequency: "monthly" },
+  { path: "/connect",             priority: 0.8, changeFrequency: "monthly" },
+  { path: "/advisory/research",   priority: 0.7, changeFrequency: "weekly" },
+  { path: "/advisory/consulting", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/advisory/contact",    priority: 0.7, changeFrequency: "monthly" },
+  { path: "/community",           priority: 0.6, changeFrequency: "weekly" },
   // /dashboard, /hti-dashboard and /chat are role-gated in proxy.ts (subscriber)
   // and /search is a results page — none belong in the index.
   { path: "/trending-topics",     priority: 0.8, changeFrequency: "daily" },
@@ -123,6 +123,15 @@ const staticRoutes: { path: string; priority: number; changeFrequency: MetadataR
   { path: "/vermont-uhds",                    priority: 0.7, changeFrequency: "monthly" },
   { path: "/vermont-vcci",                    priority: 0.7, changeFrequency: "monthly" },
 
+  // Teaching material and free help (.org edition)
+  { path: "/pro-bono",                             priority: 0.9, changeFrequency: "monthly" },
+  { path: "/teach",                                priority: 0.9, changeFrequency: "monthly" },
+  { path: "/teach/ai-in-health-care",              priority: 0.8, changeFrequency: "monthly" },
+  { path: "/teach/why-health-care-is-hard-to-fix", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/teach/health-care-cybersecurity",      priority: 0.8, changeFrequency: "monthly" },
+  { path: "/teach/instructor-guide",               priority: 0.8, changeFrequency: "monthly" },
+  { path: "/teach/instructor",                     priority: 0.7, changeFrequency: "monthly" },
+
   // Pricing & conversion
   { path: "/pricing",             priority: 0.9, changeFrequency: "monthly" },
 
@@ -156,7 +165,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const proto = (await headers()).get("x-forwarded-proto") ?? "https";
   const baseUrl = host ? `${proto}://${host}` : FALLBACK_URL;
 
-  const brand = resolveBrand(host);
+  const edition = configForHost(host);
 
   const dynamicRoutes: typeof staticRoutes = [
     ...RHT_STATES.map((s) => ({ path: `/rht-review/${s.slug}`, priority: s.slug === "vermont" ? 0.8 : 0.6, changeFrequency: "monthly" as const })),
@@ -166,7 +175,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return [...staticRoutes, ...dynamicRoutes]
-    .filter((r) => brand !== "review" || !r.advisoryOnly)
+    .filter((r) => isVisibleHref(r.path, edition))
     .map(({ path, priority, changeFrequency }) => ({
       url: `${baseUrl}${path}`,
       lastModified: now,

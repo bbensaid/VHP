@@ -225,12 +225,14 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     num: "12",
     title: "Infrastructure for Knowledge Transfer and Implementation",
-    desc: "How health systems build the internal capacity to execute transformation — learning infrastructure, workforce development, the HTR Platform toolkit, and a framework for selecting advisory support.",
+    desc: "How health systems build the internal capacity to execute transformation — learning infrastructure, workforce development, the HTR Platform toolkit, and how to decide whether to train, hire or partner.",
     group: "Future & Strategy",
     pillar: null,
     platformLinks: [
       { label: "Academy Hub", href: "/academy" },
       { label: "Learning Tracks", href: "/academy/tracks" },
+      { label: "Free Pro Bono Help", href: "/pro-bono" },
+      { label: "Teach with HTR", href: "/teach" },
       { label: "Advisory & Services", href: "/advisory" },
     ],
   },

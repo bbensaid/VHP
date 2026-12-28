@@ -1,7 +1,7 @@
 import { currentContactEmail } from "@/lib/brand-server";
 import Link from "next/link";
-import { CONTACT_LINK, getBrandConfig, isAdvisoryPath } from "@/lib/brand";
-import { currentBrand } from "@/lib/brand-server";
+import { CONTACT_LINK, isVisibleHref } from "@/lib/brand";
+import { currentConfig } from "@/lib/brand-server";
 
 export const metadata = {
   title: "Site Map | HTR",
@@ -26,6 +26,9 @@ const sections = [
     links: [
       { label: "State Dashboards", href: "/dashboard" },
       { label: "HTR Academy", href: "/academy" },
+      { label: "Free Pro Bono Help", href: "/pro-bono" },
+      { label: "Teach with HTR", href: "/teach" },
+      { label: "Instructor Guide", href: "/teach/instructor-guide" },
       { label: "Advisory Services", href: "/advisory" },
       { label: "Multimedia", href: "/multimedia" },
       { label: "Trending Topics", href: "/trending-topics" },
@@ -54,8 +57,7 @@ const sections = [
 
 export default async function SitemapPage() {
   const contactHref = `mailto:${await currentContactEmail()}`;
-  // Advisory links are Solutions-only; the Review brand blocks those pages.
-  const { showAdvisory } = getBrandConfig(await currentBrand());
+  const edition = await currentConfig();
   return (
     <div className="max-w-4xl mx-auto px-4 py-24">
       <div className="mb-12 border-b border-slate-200 pb-8">
@@ -69,7 +71,7 @@ export default async function SitemapPage() {
               {section.title}
             </h2>
             <ul className="space-y-2.5">
-              {section.links.filter((link) => showAdvisory || !isAdvisoryPath(link.href)).map((link) => (link.href === CONTACT_LINK ? { ...link, href: contactHref } : link)).map((link) => (
+              {section.links.filter((link) => isVisibleHref(link.href, edition)).map((link) => (link.href === CONTACT_LINK ? { ...link, href: contactHref } : link)).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "@/components/SidebarContext";
 import { useBrand } from "@/components/BrandContext";
+import { isVisibleHref } from "@/lib/brand";
 import {
   HomeIcon,
   AcademicCapIcon,
   BeakerIcon,
   BriefcaseIcon,
+  HeartIcon,
   SparklesIcon,
 } from "@heroicons/react/24/outline";
 import {
@@ -16,6 +18,7 @@ import {
   AcademicCapIcon as AcademicCapIconSolid,
   BeakerIcon as BeakerIconSolid,
   BriefcaseIcon as BriefcaseIconSolid,
+  HeartIcon as HeartIconSolid,
   SparklesIcon as SparklesIconSolid,
 } from "@heroicons/react/24/solid";
 
@@ -24,14 +27,14 @@ const NAV_ITEMS = [
   { href: "/academy", label: "Academy", Icon: AcademicCapIcon, IconActive: AcademicCapIconSolid, matchExact: false },
   { href: "/research-lab", label: "Tools", Icon: BeakerIcon, IconActive: BeakerIconSolid, matchExact: false },
   { href: "/advisory", label: "Advisory", Icon: BriefcaseIcon, IconActive: BriefcaseIconSolid, matchExact: false },
+  { href: "/pro-bono", label: "Free Help", Icon: HeartIcon, IconActive: HeartIconSolid, matchExact: false },
 ];
 
 export default function BottomNav() {
   const pathname = usePathname() ?? "";
   const { isRightOpen, setRightOpen } = useSidebar();
   const { config: brand } = useBrand();
-  // Advisory is a Solutions-only section; the Review brand blocks its pages.
-  const navItems = NAV_ITEMS.filter((i) => brand.showAdvisory || i.href !== "/advisory");
+  const navItems = NAV_ITEMS.filter((i) => isVisibleHref(i.href, brand));
 
   const isActive = (href: string, exact: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");

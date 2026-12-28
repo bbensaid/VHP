@@ -15,8 +15,10 @@ export interface BrandConfig {
   logoWord: string;
   /** Full brand name for <title>, metadata, footer copyright. */
   displayName: string;
-  /** Whether the "Advisory Services" nav section is available. */
+  /** Whether the paid "Advisory Services" nav section is available. */
   showAdvisory: boolean;
+  /** True on the non-commercial .org edition (see isLearningHost). */
+  learning: boolean;
 }
 
 export const BRAND_CONFIG: Record<Brand, BrandConfig> = {
@@ -24,11 +26,13 @@ export const BRAND_CONFIG: Record<Brand, BrandConfig> = {
     logoWord: "SOLUTIONS",
     displayName: "Health Transformation Solutions",
     showAdvisory: true,
+    learning: false,
   },
   review: {
     logoWord: "REVIEW",
     displayName: "Health Transformation Review",
     showAdvisory: false,
+    learning: false,
   },
 };
 
@@ -49,6 +53,44 @@ export function resolveBrand(host: string | null | undefined): Brand {
 
 export function getBrandConfig(brand: Brand): BrandConfig {
   return BRAND_CONFIG[brand];
+}
+
+// ─── THE LEARNING EDITION (.org) ──────────────────────────────────────────────
+// Author's decision, 2026-12-28: the .org domains are the non-commercial arm.
+// They sell nothing — no plans, no payments, no paid advisory — and offer
+// teaching material plus free pro bono help for public-sector and nonprofit
+// organizations. The .com domains are left exactly as they were, so nothing
+// commercial is deleted from the code; it is switched off by host.
+
+/** True on every host except the .com domains (so localhost and previews show
+ *  the .org edition). Preview the .com edition with a "Host: …com" header. */
+export function isLearningHost(host: string | null | undefined): boolean {
+  return !normalizeHost(host).endsWith(".com");
+}
+
+/** The config for a request host: brand identity plus the edition's rules.
+ *  Use this, not getBrandConfig, wherever showAdvisory or learning matters. */
+export function configForHost(host: string | null | undefined): BrandConfig {
+  const base = BRAND_CONFIG[resolveBrand(host)];
+  return isLearningHost(host) ? { ...base, showAdvisory: false, learning: true } : base;
+}
+
+/** Where a commercial path goes on the learning edition; null if it is not one.
+ *  Temporary redirects (proxy.ts), so the decision stays reversible. */
+export function learningRedirect(pathname: string): string | null {
+  const at = (p: string) => pathname === p || pathname.startsWith(p + "/");
+  if (at("/advisory/training")) return "/teach";
+  if (at("/advisory/reports")) return "/briefings";
+  if (at("/advisory") || at("/advisory-hub") || at("/connect") || at("/connect-hub") || at("/community")) return "/pro-bono";
+  if (at("/pricing") || at("/subscribe") || at("/upgrade")) return "/academy";
+  if (at("/billing-policy")) return "/terms";
+  if (at("/account/billing") || at("/account/subscription") || at("/account/referrals")) return "/account";
+  return null;
+}
+
+/** True for paths that exist only on the learning edition. */
+export function isLearningOnlyPath(pathname: string): boolean {
+  return /^\/(teach|pro-bono)(\/|$|\?|#)/.test(pathname);
 }
 
 // ─── CONTACT ──────────────────────────────────────────────────────────────────
@@ -73,9 +115,22 @@ export function contactEmailFor(host: string | null | undefined): string {
   return `contact@${isAccessDomain(h) ? h : PRIMARY_DOMAIN}`;
 }
 
-/** True for any path inside the Advisory section, which the Review brand blocks. */
+/** True for any path inside the Advisory section, blocked on the Review brand and on .org. */
 export function isAdvisoryPath(href: string): boolean {
   return /^\/(advisory|advisory-hub|connect|connect-hub|community)(\/|$|\?|#)/.test(href);
+}
+
+/** True for plan, payment and billing pages, which the .org edition does not have. */
+export function isCommercialPath(href: string): boolean {
+  return /^\/(pricing|subscribe|upgrade|billing-policy|account\/(billing|subscription|referrals))(\/|$|\?|#)/.test(href);
+}
+
+/** The single rule for whether a nav link is shown on the current edition. */
+export function isVisibleHref(href: string, config: Pick<BrandConfig, "showAdvisory" | "learning">): boolean {
+  if (isAdvisoryPath(href)) return config.showAdvisory;
+  if (isCommercialPath(href)) return !config.learning;
+  if (isLearningOnlyPath(href)) return config.learning;
+  return true;
 }
 
 // ─── DOMAIN-SCOPED ACCESS ─────────────────────────────────────────────────────

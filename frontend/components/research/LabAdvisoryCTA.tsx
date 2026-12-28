@@ -21,7 +21,32 @@ export default function LabAdvisoryCTA({
   toolParam,
 }: LabAdvisoryCTAProps) {
   const { config: brand } = useBrand()
-  // Advisory is Solutions-only; the Review brand blocks those pages.
+  if (brand.learning) {
+    return (
+      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 mt-4">
+        <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-3">Free pro bono help</p>
+        <h3 className="ty-h3 font-black text-slate-900 mb-2">Working on this at a public agency or nonprofit?</h3>
+        <p className="text-sm text-slate-600 mb-5 leading-relaxed max-w-prose">
+          If you used these {category} for a real decision, you can ask for help with the next step: checking the
+          assumptions, reading the results, or planning the work. There is no fee and nothing to buy.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href={`/pro-bono?from=${encodeURIComponent(toolParam)}#request`}
+            className="inline-flex items-center px-5 py-2.5 bg-emerald-700 text-white font-bold text-sm rounded-xl hover:bg-emerald-800 transition-colors"
+          >
+            Request free help
+          </Link>
+          <Link
+            href="/teach"
+            className="inline-flex items-center px-5 py-2.5 bg-white border border-slate-300 text-slate-700 font-semibold text-sm rounded-xl hover:border-emerald-400 transition-colors"
+          >
+            Use this tool in a class
+          </Link>
+        </div>
+      </div>
+    )
+  }
   if (!brand.showAdvisory) return null
   const contactHref = `/advisory/contact?from=research-lab&category=${encodeURIComponent(toolParam)}&practice=${encodeURIComponent(practiceLabel)}`
 

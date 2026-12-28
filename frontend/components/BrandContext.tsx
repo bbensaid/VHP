@@ -19,14 +19,17 @@ const BrandContext = createContext<BrandContextValue | null>(null);
 
 export function BrandProvider({
   brand,
+  config,
   contactEmail,
   children,
 }: {
   brand: Brand;
+  /** configForHost(host): brand identity plus the edition's rules */
+  config: BrandConfig;
   contactEmail: string;
   children: React.ReactNode;
 }) {
-  const value: BrandContextValue = { brand, config: BRAND_CONFIG[brand], contactEmail };
+  const value: BrandContextValue = { brand, config, contactEmail };
   return <BrandContext.Provider value={value}>{children}</BrandContext.Provider>;
 }
 
@@ -34,8 +37,8 @@ export function useBrand(): BrandContextValue {
   const ctx = useContext(BrandContext);
   if (!ctx) {
     // Safe fallback for any component rendered outside the provider (e.g. the
-    // beta gate, error pages). Default to the full-functionality variant.
-    return { brand: "solutions", config: BRAND_CONFIG.solutions, contactEmail: ADMIN_EMAIL };
+    // beta gate, error pages). Never show anything commercial by accident.
+    return { brand: "solutions", config: { ...BRAND_CONFIG.solutions, showAdvisory: false, learning: true }, contactEmail: ADMIN_EMAIL };
   }
   return ctx;
 }

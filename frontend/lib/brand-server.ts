@@ -7,11 +7,21 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { contactEmailFor, getBrandConfig, resolveBrand, type Brand } from "./brand";
+import { configForHost, contactEmailFor, getBrandConfig, resolveBrand, type Brand, type BrandConfig } from "./brand";
 
 /** Resolve the brand for the current request from the Host header. */
 export async function currentBrand(): Promise<Brand> {
   return resolveBrand((await headers()).get("host"));
+}
+
+/** Brand identity plus edition rules (.org learning edition vs .com) for this request. */
+export async function currentConfig(): Promise<BrandConfig> {
+  return configForHost((await headers()).get("host"));
+}
+
+/** 404 on the .com domains: /teach and /pro-bono belong to the .org edition only. */
+export async function requireLearningEdition(): Promise<void> {
+  if (!(await currentConfig()).learning) notFound();
 }
 
 /** contact@<domain of the current request> (see contactEmailFor). */
@@ -25,8 +35,7 @@ export async function currentContactEmail(): Promise<string> {
  * and /community — the sections filtered from nav on the review brand.
  */
 export async function requireAdvisoryBrand(): Promise<void> {
-  const brand = await currentBrand();
-  if (!getBrandConfig(brand).showAdvisory) notFound();
+  if (!(await currentConfig()).showAdvisory) notFound();
 }
 
 /**

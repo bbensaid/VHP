@@ -28,6 +28,8 @@ export async function POST(req: Request) {
         headers: {
           "Content-Type": "application/json",
           ...authHeaders,
+          // The backend has no plan check for .org visitors (services/auth.py).
+          "X-HTR-Host": req.headers.get("x-forwarded-host") || req.headers.get("host") || "",
         },
         body: JSON.stringify(body),
         // Allow up to 90 seconds — LLM generation of multi-week curriculum takes time

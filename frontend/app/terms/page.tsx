@@ -1,15 +1,16 @@
-import { currentContactEmail } from "@/lib/brand-server";
+import { currentConfig, currentContactEmail } from "@/lib/brand-server";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
   title: "Terms of Service | HTR",
   description:
-    "Terms of service governing use of the Health Transformation Review platform, including subscriber access, content licensing, and acceptable use.",
+    "Terms of service governing use of the Health Transformation Review platform, including account access, content licensing, and acceptable use.",
 };
 
 export default async function TermsPage() {
   const contactEmail = await currentContactEmail();
+  const { learning } = await currentConfig();
   const contactHref = `mailto:${contactEmail}`;
   return (
     <LegalPage title="Terms of Service">
@@ -50,6 +51,19 @@ export default async function TermsPage() {
         make based on the Service.
       </p>
 
+      {learning ? (
+      <>
+      <h2>5. No Fees; Pro Bono Help</h2>
+      <p>
+        The Service is free. HTR charges no fees on this site and collects no payment information.
+        Pro bono help offered to public-sector and nonprofit organizations is voluntary, is provided
+        without charge, may be declined or ended by either side at any time, and is subject to
+        section 4: it is educational support and not legal, actuarial, clinical, financial, or other
+        licensed professional advice.
+      </p>
+      </>
+      ) : (
+      <>
       <h2>5. Subscriptions and Payment</h2>
       <p>
         Certain features require a paid subscription (Student, Subscriber, Professional, or Team).
@@ -58,10 +72,12 @@ export default async function TermsPage() {
         incorporated by reference. Payments are processed by Stripe; we do not store full
         payment-card numbers.
       </p>
+      </>
+      )}
 
       <h2>6. License to You</h2>
       <p>
-        Subject to these Terms and your subscription, HTR grants you a limited, non-exclusive,
+        Subject to these Terms{learning ? "" : " and your subscription"}, HTR grants you a limited, non-exclusive,
         non-transferable, revocable license to access and use the Service and its content for your
         own professional and educational use.
       </p>
@@ -69,8 +85,8 @@ export default async function TermsPage() {
       <h2>7. Acceptable Use</h2>
       <p>You agree not to:</p>
       <ul>
-        <li>copy, scrape, resell, or redistribute paid content except as expressly permitted;</li>
-        <li>share account access in violation of your subscription;</li>
+        <li>copy, scrape, resell, or redistribute {learning ? "" : "paid "}content except as expressly permitted;</li>
+        <li>{learning ? "share your account credentials;" : "share account access in violation of your subscription;"}</li>
         <li>reverse-engineer or disrupt the Service;</li>
         <li>misuse AI features to generate unlawful, infringing, or harmful content;</li>
         <li>upload unlawful content or violate others&rsquo; rights; or</li>
@@ -102,7 +118,7 @@ export default async function TermsPage() {
 
       <h2>11. Third-Party Services</h2>
       <p>
-        The Service integrates third-party providers (e.g., Supabase, Stripe, Sanity, Sentry, and AI
+        The Service integrates third-party providers (e.g., Supabase, {learning ? "" : "Stripe, "}Sanity, Sentry, and AI
         model providers). Their services are governed by their own terms.
       </p>
 
@@ -129,8 +145,7 @@ export default async function TermsPage() {
 
       <h2>15. Termination</h2>
       <p>
-        We may suspend or terminate your access for violation of these Terms. You may cancel at any
-        time as described in the Billing Policy.
+        We may suspend or terminate your access for violation of these Terms. {learning ? "You may close your account at any time." : "You may cancel at any time as described in the Billing Policy."}
       </p>
 
       <h2>16. Changes</h2>
