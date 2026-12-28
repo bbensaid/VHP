@@ -61,3 +61,6 @@ book-print/rounds_v42/*.docx
 ChatGPT Content/
 book-print/rounds_v45_first/*.pdf
 book-print/rounds_v45_first/*.docx
+
+# Private teaching applications (CV, letters)
+docs/teaching/
