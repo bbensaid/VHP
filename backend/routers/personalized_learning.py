@@ -15,11 +15,9 @@ from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response as FastAPIResponse
-from services.llm import groq_with_openai_fallback
 from pydantic import BaseModel, field_validator
 
 from config import (
-    GROQ_API_KEY,
     MODEL_SUBSCRIBER,
     OPENAI_API_KEY,
     SANITY_API_TOKEN,
@@ -28,6 +26,7 @@ from config import (
     SANITY_PROJECT_ID,
 )
 from services.auth import AuthedUser, require_subscriber
+from services.llm import groq_with_openai_fallback
 
 log = logging.getLogger("htr-brain")
 router = APIRouter()

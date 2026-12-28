@@ -5,10 +5,10 @@ backend/routers/chat.py
 /api/suggest — follow-up question suggestions (signed-in accounts)
 """
 
-import re
 import asyncio
 import json
 import logging
+import re
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -44,6 +44,7 @@ from services.retrieval import (
     trim_llm_metadata,
 )
 from services.tools import ALL_TOOLS
+
 
 def _function_calling_llm(llm):
     """First model in a FallbackLLM chain (or the LLM itself) that supports

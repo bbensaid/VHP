@@ -247,9 +247,25 @@ test.describe("free-tier user (throwaway)", () => {
     expect(body).toMatch(/\bfree\b/i);
   });
 
-  test("/bed-capacity backend refuses a free user (subscriber tool)", async () => {
+  // The .org sites have no plans: any signed-in account opens the subscriber
+  // tools (services/auth.py require_subscriber). The .com sites still refuse.
+  test("/bed-capacity backend: open to a free user on .org, refused elsewhere", async ({ baseURL }) => {
     const r = await page.request.get("/api/vermont/bed-capacity");
-    expect([401, 403]).toContain(r.status());
+    if (new URL(baseURL!).hostname.endsWith(".org")) expect(r.status()).toBe(200);
+    else expect([401, 403]).toContain(r.status());
+  });
+
+  test("personalized learning builds a path for a free user on .org", async ({ baseURL }) => {
+    test.skip(!new URL(baseURL!).hostname.endsWith(".org"), ".org only: .com needs the Subscriber plan");
+    test.setTimeout(120_000);
+    const r = await page.request.post("/api/personalized-learning", {
+      data: { role: "Student", experience_years: "0-2", topics: ["Health IT"], difficulty: "beginner",
+        format_preference: "mixed", time_per_week_hours: 2, timeline_weeks: 2, goals: ["Learn the basics"] },
+      timeout: 100_000,
+    });
+    const text = await r.text();
+    expect(r.status(), text.slice(0, 500)).toBe(200);
+    expect(text.length).toBeGreaterThan(500);
   });
 
   test("/admin is refused to a free user", async () => {
