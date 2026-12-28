@@ -56,7 +56,7 @@ export default function ProBonoPage() {
             </p>
             <p className="mt-3">
               HTR is a small effort led by the author of <em>Transforming Healthcare</em>, so time is limited. We also decline requests that
-              would conflict with his public service duties, including matters he has worked on for the State of Vermont.
+              would conflict with the author&rsquo;s public service duties, including matters the author has worked on for the State of Vermont.
             </p>
           </div>
         </div>

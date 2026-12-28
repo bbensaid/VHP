@@ -37,7 +37,7 @@ export default function InstructorPage() {
           <Link href="/teach" className="text-sm font-bold text-sky-200 hover:text-white">← Teach with HTR</Link>
           <h1 className="ty-h1 font-black tracking-tight mt-3">Bechir BenSaid</h1>
           <p className="ty-hero text-sky-100 mt-3 max-w-2xl leading-relaxed">
-            He has taught economics, accounting, mathematics and programming, and has worked inside a state trying to rebuild its health system. He lives in San Francisco.
+            Teacher of economics, accounting, mathematics and programming, with about ten years inside a state trying to rebuild its health system. Based in San Francisco.
           </p>
         </div>
       </section>

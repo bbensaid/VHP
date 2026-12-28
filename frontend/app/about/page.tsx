@@ -392,9 +392,9 @@ export default async function AboutPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="ty-h2 font-black tracking-tight text-slate-900 mb-4">Who wrote this</h2>
             <p className="ty-body text-slate-700 leading-relaxed mb-4">
-              HTR is the work of Bechir BenSaid, author of <em>Transforming Healthcare</em>. He has spent about ten
+              HTR is the work of Bechir BenSaid, author of <em>Transforming Healthcare</em>. That background is about ten
               years in health IT for the State of Vermont, running its health information exchange program and then its
-              health reform IT portfolio, after a career in software, operations and supply chain. He has taught economics, accounting, mathematics and programming.
+              health reform IT portfolio, after a career in software, operations and supply chain, along with teaching economics, accounting, mathematics and programming.
             </p>
             <p className="ty-body text-slate-700 leading-relaxed mb-6">
               The platform is free. It carries no advertising and sells no services. Public-sector and nonprofit
