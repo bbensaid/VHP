@@ -386,7 +386,7 @@ Table of Contents
 >
 > [14.3 Early-Warning Signals of Political Risk 227](#early-warning-signals-of-political-risk)
 >
-> [14.4 Organizational Strategies for Political Risk Management 229](#organizational-strategies-for-political-risk-management)
+> [14.4 Organizational Strategies for Political Risk Management 228](#organizational-strategies-for-political-risk-management)
 >
 > [14.5 Vermont's Reform Cascade as Political-Sustainability Architecture 230](#vermonts-reform-cascade-as-political-sustainability-architecture)
 >
@@ -460,7 +460,7 @@ Table of Contents
 >
 > [The Three Decisions That Are Not Yet Made 262](#the-three-decisions-that-are-not-yet-made)
 >
-> [What Vermont Has Proved --- As of July 2026 264](#what-vermont-has-proved-as-of-july-2026)
+> [What Vermont Has Proved --- As of July 2026 263](#what-vermont-has-proved-as-of-july-2026)
 >
 > [The People This Book Cannot Reach 264](#the-people-this-book-cannot-reach)
 >
@@ -484,7 +484,7 @@ Table of Contents
 >
 > [A.7 Healthcare Workforce 272](#a.7-healthcare-workforce)
 >
-> [A.8 Clinical Quality Indicators 273](#a.8-clinical-quality-indicators)
+> [A.8 Clinical Quality Indicators 272](#a.8-clinical-quality-indicators)
 
 [**Appendix B --- Act 68 Statutory Timeline and Milestones 274**](#appendix-b-act-68-statutory-timeline-and-milestones)
 
@@ -7388,7 +7388,7 @@ The Stage 5 question: *Is operational capacity keeping pace with the statutory t
 
 # **Figure Index**
 
-*Figure 1.1 --- The OneCare Failure Cascade. Source: HTR Analysis (2026). Based on GMCB records, AHS November 2025 Transformation Report, and OneCare Vermont public filings.*
+*Figure 1.1 --- The OneCare Failure Cascade. Source: HTR Analysis (2026). Based on GMCB records, AHS November 2025 Transformation Report, OneCare Vermont public filings, Gobeille v. Liberty Mutual Ins. Co., 577 U.S. 312 (2016), and VTDigger reporting (Dec. 20, 2022; Mar. 13, 2026).*
 
 *Figure 1.2 --- The five pillars: diagnostic questions and structural roles. Sources: Acts 167 (2022) and 68 (2025).*
 
@@ -7558,7 +7558,7 @@ The Stage 5 question: *Is operational capacity keeping pace with the statutory t
 
 *Figure 11.10 --- Hands-on platform tools for the Operations Pillar.*
 
-*Figure 12.1 --- technical infrastructure framework components and intended users. Source: technical infrastructure framework documentation.*
+*Figure 12.1 --- The four components of the HTR platform. Source: HTR platform, healthtransformationreview.org.*
 
 *Figure 12.2 --- Kotter's change management framework applied to Vermont's healthcare transformation. Sources: HTR analysis; Kotter (1996); Vermont transformation documentation.*
 
@@ -7582,7 +7582,7 @@ The Stage 5 question: *Is operational capacity keeping pace with the statutory t
 
 *Figure 14.3 --- Hands-on platform tools for Chapter 14: monitoring political risk.*
 
-*Figure 15.1 --- The project-management gap. Sources: PMBOK Guide, 6th ed. (2017); Figures 15.3 and 15.6; Act 68 of 2025.*
+*Figure 15.1 --- The project-management gap. Sources: PMBOK Guide, 6th ed. (2017); Figures 15.3 and 15.8; Act 68 of 2025.*
 
 *Figure 15.2 --- PMI hierarchy applied to Vermont's transformation. Sources: PMI Standard for Portfolio Management (4th ed., 2017); PMBOK Guide, 7th ed.; PMI Standard for Program Management (4th ed., 2017).*
 

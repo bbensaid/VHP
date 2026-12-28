@@ -154,13 +154,7 @@
 <p>Two statutory changes made this possible, and one of them is easy to miss. Act 68 (2025), §10 directed AHS to develop the UHDS and to decide whether to integrate clinical, claims, and SDOH data into a single record — integration may not begin before January 1, 2027, and only on a majority vote of the HIE Steering Committee — and required AHS to report to the legislature by January 15, 2026 on the advantages of that integration — a deadline AHS met. But the enabling change came earlier and quieter: <strong>Act 167 repealed 18 V.S.A. § 9410(e)</strong>, which had prevented the use of direct patient identifiers for record matching. Accurate identity resolution across organizations is the foundation every other capability rests on. Until that repeal, Vermont’s own statute forbade the technique its integration mandate requires.</p>
 <h3 id="the-three-layer-architecture">4.3.6 <strong>The Three-Layer Architecture</strong></h3>
 <p>The UHDS is best understood as three layers, each depending on the one beneath it.</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 7%" />
-<col style="width: 11%" />
-<col style="width: 34%" />
-<col style="width: 46%" />
-</colgroup>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Layer</strong></th>
@@ -168,28 +162,28 @@
 <th style="text-align: left;"><strong>Components</strong></th>
 <th style="text-align: left;"><strong>What it establishes</strong></th>
 </tr>
-<tr>
-<th style="text-align: left;">3</th>
-<th style="text-align: left;">End-User Services</th>
-<th style="text-align: left;">VITLAccess provider portal; real-time ADT event notifications; Advanced Analytics Layer</th>
-<th style="text-align: left;">What clinicians and state leaders actually touch — including the analytics used for regionalization and global-budget modeling</th>
-</tr>
-<tr>
-<th style="text-align: left;">2</th>
-<th style="text-align: left;">Exchange Services</th>
-<th style="text-align: left;">FHIR APIs; Clinical Data Repository</th>
-<th style="text-align: left;">Moves and stores data as a single source of truth, prioritized around the MDWAS pipeline rather than the lagging VHCURES feed</th>
-</tr>
-<tr>
-<th style="text-align: left;">1</th>
-<th style="text-align: left;">Foundational Services</th>
-<th style="text-align: left;">Master Patient Index (Verato); Terminology Services (Term Atlas); Rhapsody integration engine</th>
-<th style="text-align: left;">Establishes <em>who a patient is</em> and ensures every system speaks the same clinical vocabulary (SNOMED CT, LOINC). Without it, nothing above is trustworthy</th>
-</tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">End-User Services</td>
+<td style="text-align: left;">VITLAccess provider portal; real-time ADT event notifications; Advanced Analytics Layer</td>
+<td style="text-align: left;">What clinicians and state leaders actually touch — including the analytics used for regionalization and global-budget modeling</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Exchange Services</td>
+<td style="text-align: left;">FHIR APIs; Clinical Data Repository</td>
+<td style="text-align: left;">Moves and stores data as a single source of truth, prioritized around the MDWAS pipeline rather than the lagging VHCURES feed</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Foundational Services</td>
+<td style="text-align: left;">Master Patient Index (Verato); Terminology Services (Term Atlas); Rhapsody integration engine</td>
+<td style="text-align: left;">Establishes <em>who a patient is</em> and ensures every system speaks the same clinical vocabulary (SNOMED CT, LOINC). Without it, nothing above is trustworthy</td>
+</tr>
 </tbody>
-</table>
+</table></div>
 <p class="figure-caption">Figure 4.4 — The UHDS three-layer architecture. Each layer is dependent on the one below it. Sources: VITL Platform RFP (May 2025); AHS Act 68 §10 report (January 2026); DVHA HIE program documentation.</p>
 <h3 id="why-integration-is-the-load-bearing-element">4.3.7 <strong>Why Integration Is the Load-Bearing Element</strong></h3>
 <p>The argument for merging these data types is often made in the abstract. It is more persuasive stated as three specific blind spots, each of which the others close.</p>
