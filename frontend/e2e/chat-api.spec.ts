@@ -29,19 +29,14 @@ test("chat API rejects empty message with 400", async ({ request }) => {
   expect(res.status()).toBe(400);
 });
 
-test("chat API accepts valid request (200 or 503 if backend down)", async ({ request }) => {
+test("chat API refuses a valid request from someone who is not signed in", async ({ request }) => {
+  // The AI Analyst needs an account (free on the .org sites) since 2026-11-27.
   const res = await request.post("/api/chat", {
     data: { message: "Hello, smoke test." },
     headers: { "Content-Type": "application/json" },
   });
-  // Acceptable outcomes:
-  //   200 — backend up, response streaming
-  //   503 — backend down, proxy returned the friendly "cannot reach" body
-  expect([200, 503]).toContain(res.status());
-  if (res.status() === 503) {
-    const body = await res.json();
-    expect(body.error).toMatch(/backend|reach/i);
-  }
+  //   401 — not signed in;  503 — backend down, proxy returned the friendly "cannot reach" body
+  expect([401, 503]).toContain(res.status());
 });
 
 test("health API reports backend status", async ({ request }) => {

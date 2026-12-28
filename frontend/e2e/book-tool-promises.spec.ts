@@ -128,7 +128,7 @@ test.describe("HTI dashboard five-pillar view (/hti-dashboard)", () => {
     }
 
     // And the tab must say why a rising trend is not an open gate.
-    await expect(page.getByText(/A rising trend is not an open gate/i)).toBeVisible();
+    await expect(page.getByText(/A rising trend is not an open gate/i).first()).toBeVisible();
   });
 
   // The honesty constraint from lib/framework/pillar-mapping.ts: Policy is sourced
