@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, ci-e2e-fix]
+    branches: [main]
   pull_request:
     branches: [main]
 
