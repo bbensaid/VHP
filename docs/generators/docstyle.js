@@ -82,7 +82,9 @@ function titlePage(title, subtitle, intro, prepared = "14 November 2026") {
   ];
 }
 
-function build(out, docTitle, footerText, children, footerDate = "14 November 2026") {
+// opts.font / opts.size: body type for book-style documents (default Arial 10.5pt).
+function build(out, docTitle, footerText, children, footerDate = "14 November 2026", opts = {}) {
+  const FONT = opts.font || "Arial", SIZE = opts.size || 21;
   // Two tables with nothing between them are merged into ONE table by Google
   // Docs on import: a note box after a table became a squeezed first column
   // (author's screenshots, 28 Nov). Always separate adjacent tables.
@@ -91,14 +93,14 @@ function build(out, docTitle, footerText, children, footerDate = "14 November 20
   const doc = new Document({
     creator: process.env.DOC_AUTHOR || "Claude", title: docTitle,
     styles: {
-      default: { document: { run: { font: "Arial", size: 21, color: INK } } },
+      default: { document: { run: { font: FONT, size: SIZE, color: INK } } },
       paragraphStyles: [
         { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
-          run: { font: "Arial", size: 32, bold: true, color: NAVY }, paragraph: { spacing: { before: 240, after: 160 }, keepNext: true, outlineLevel: 0 } },
+          run: { font: FONT, size: 32, bold: true, color: NAVY }, paragraph: { spacing: { before: 240, after: 160 }, keepNext: true, outlineLevel: 0 } },
         { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
-          run: { font: "Arial", size: 26, bold: true, color: NAVY }, paragraph: { spacing: { before: 280, after: 120 }, keepNext: true, outlineLevel: 1 } },
+          run: { font: FONT, size: 26, bold: true, color: NAVY }, paragraph: { spacing: { before: 280, after: 120 }, keepNext: true, outlineLevel: 1 } },
         { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true,
-          run: { font: "Arial", size: 22, bold: true, color: NAVY }, paragraph: { spacing: { before: 200, after: 80 }, keepNext: true, outlineLevel: 2 } },
+          run: { font: FONT, size: 22, bold: true, color: NAVY }, paragraph: { spacing: { before: 200, after: 80 }, keepNext: true, outlineLevel: 2 } },
       ],
     },
     numbering: { config: [

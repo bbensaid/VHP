@@ -67,3 +67,6 @@ docs/teaching/
 
 book-print/rounds_v45_final/*.pdf
 book-print/rounds_v45_final/*.docx
+
+# Unpublished drafts of the general-reader book (v47)
+docs/book-v47/
