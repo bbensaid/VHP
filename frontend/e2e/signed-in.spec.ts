@@ -18,18 +18,10 @@
  *   HTR_ADMIN_EMAIL=<admin email> npx playwright test e2e/signed-in.spec.ts --project=chromium
  */
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
-import fs from "fs";
+import { HAS_LIVE_DB, NO_LIVE_DB, admin, SUPABASE_URL, SUPABASE_ANON_KEY } from "./support/live-db";
 
-const env: Record<string, string> = Object.fromEntries(
-  fs.readFileSync(".env.local", "utf8").split("\n")
-    .filter((l) => l.includes("=") && !l.startsWith("#"))
-    .map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^"|"$/g, "")]; })
-);
-const URL_ = env.NEXT_PUBLIC_SUPABASE_URL;
-const ANON = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const admin = createClient(URL_, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+test.skip(!HAS_LIVE_DB, NO_LIVE_DB);
 const ADMIN_EMAIL = process.env.HTR_ADMIN_EMAIL ?? "";
 const TEST_EMAIL = `htr-e2e-${Date.now()}@example.com`;
 let testUserId = "";
@@ -41,7 +33,7 @@ async function sessionCookies(email: string, baseURL: string) {
   const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
   if (error) throw error;
   const jar: { name: string; value: string }[] = [];
-  const sb = createServerClient(URL_, ANON, {
+  const sb = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: { getAll: () => jar, setAll: (c) => c.forEach(({ name, value }) => {
       const i = jar.findIndex((x) => x.name === name); if (i >= 0) jar.splice(i, 1);
       if (value) jar.push({ name, value });

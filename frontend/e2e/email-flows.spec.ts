@@ -20,15 +20,10 @@
  * account to Supabase but lands in that inbox.
  */
 import { test, expect, type Page } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
 import fs from "fs";
+import { HAS_LIVE_DB, NO_LIVE_DB, admin } from "./support/live-db";
 
-const env: Record<string, string> = Object.fromEntries(
-  fs.readFileSync(".env.local", "utf8").split("\n")
-    .filter((l) => l.includes("=") && !l.startsWith("#"))
-    .map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^"|"$/g, "")]; })
-);
-const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+test.skip(!HAS_LIVE_DB, NO_LIVE_DB);
 
 const STEP = process.env.EMAIL_FLOW_STEP ?? "";
 const STATE_FILE = process.env.EMAIL_FLOW_STATE ?? "";

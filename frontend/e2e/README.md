@@ -8,6 +8,8 @@ End-to-end smoke tests for the HTR platform. They catch render-time crashes, mis
 - **launch-readiness.spec.ts** — robots.txt, sitemap.xml (host-rooted, gated routes absent), title/description/og:site_name on key pages, noindex on auth pages, security headers incl. CSP `media-src` for Supabase-hosted narration, branded 404.
 - **chat-api.spec.ts** — `/api/chat` contract: rejects invalid bodies, accepts valid ones, gracefully reports backend-down state. `/api/health` returns the expected shape.
 
+- **signed-in / email-flows / crawl-signed-in** — sign in as real users against the live database, so they need `SUPABASE_SERVICE_ROLE_KEY` from `.env.local` (loaded by [support/live-db.ts](support/live-db.ts)). In CI they are reported as **skipped**: the repository is public and that key must not be a CI secret. Run them locally before a release.
+
 ## First-time setup
 
 ```bash
