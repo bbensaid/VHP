@@ -33,6 +33,12 @@ def stranded(pdf, blocks):
              if pc.is_heading(b) and pc.style(b) != "Title" and len(measure._norm(pc.text(b))) >= 6]
     first = heads[0][1][:40]
     cur = s.find(first, s.find(first) + 1)
+    # A heading is also stranded when it is the last body text on its page, however
+    # high it sits (found 2026-12-28: a heading above FOOT with nothing under it).
+    last = {}
+    for pg, y in where:
+        if y < 612 - 43.2 + 4:            # ignore the folio
+            last[pg] = max(last.get(pg, 0), y)
     out = []
     for j, t in heads:
         k = s.find(t[:40], cur, cur + 40000)
@@ -40,6 +46,6 @@ def stranded(pdf, blocks):
             continue
         cur = k + 1
         e = min(k + len(t) - 1, len(where) - 1)
-        if where[e][1] > FOOT:
+        if where[e][1] > FOOT or last.get(where[e][0], 0) - where[e][1] < 3:
             out.append((j, where[e][0] + 1, pc.text(blocks[j])[:60]))
     return out, n

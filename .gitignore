@@ -64,3 +64,6 @@ book-print/rounds_v45_first/*.docx
 
 # Private teaching applications (CV, letters)
 docs/teaching/
+
+book-print/rounds_v45_final/*.pdf
+book-print/rounds_v45_final/*.docx

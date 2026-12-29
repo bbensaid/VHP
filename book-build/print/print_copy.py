@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Build the 7 x 8.5 in PRINT COPY of HTR_Book_v42 (hand-bound edition).
+"""Build the 7 x 8.5 in PRINT COPY of the master book (hand-bound edition).
 
-READS the master HTR_Book_v42.docx; NEVER writes it. Output is a separate file.
+READS the master (book-build/BOOK_STEM); NEVER writes it. Output is a separate file.
 
 What it changes, in the copy only:
   * page size 7 x 8.5 in, margins 0.6 in top/bottom, 0.75 in sides (the binding
@@ -235,7 +235,9 @@ def rebalance_columns(xml):
         copies = 2 if "<w:tblGridChange" in pre else 1
         n = len(allw) // copies
         widths = allw[:n]
-        assert allw == widths * copies, ("grid copies differ", allw)
+        # The copy in tblGridChange is only the pre-edit record; it may differ after a
+        # surgical width fix (v46 round 5). The first grid is the live one.
+        assert len(allw) == n * copies, ("grid column counts differ", allw)
         need = [0] * n
         for tr in re.findall(r"<w:tr[\s>].*?</w:tr>", t, re.S):
             col = 0
@@ -374,6 +376,13 @@ def arrange(blocks, groups, moves, markers=False, breaks=(), hbreaks=()):
             brk_before[g["start"] - 1] = True
     for j in hbreaks:            # stranded headings: start them on a fresh page
         brk_before[j] = True
+    # stacked headings (4.1 directly over 4.1.1) stay together: break above the top one
+    lifted = {}
+    for j in brk_before:
+        while j > 0 and is_heading(blocks[j]) and is_heading(blocks[j - 1]) and j - 1 not in moved_to:
+            j -= 1
+        lifted[j] = True
+    brk_before = lifted
     starts = {g["start"]: g for g in groups}
     out = []
     for j in order:
@@ -435,7 +444,7 @@ def build(out_path, moves=None, markers=False, master=MASTER, breaks=(), hbreaks
 
 
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "book-print", "HTR_Book_v42_print_7x8.5.docx")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "book-print", os.path.basename(MASTER)[:-5] + "_print_7x8.5.docx")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     groups, counts = build(out, markers="--markers" in sys.argv)
     print("groups", len(groups), "scaled tblW/gridCol/tcW", counts, "->", out)
